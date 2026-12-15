@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willow Whispers - Your space</title>
+<meta name="description" content="Your Willow Whispers space: credits, messages, support and account settings.">
+<meta name="theme-color" content="#F7F4EA">
+
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23164D43'/%3E%3Cpath d='M16 25c-4.4 0-8-3.4-8-7.7C8 12.6 16 7 16 7s8 5.6 8 10.3C24 21.6 20.4 25 16 25Z' fill='%23F7F4EA'/%3E%3C/svg%3E">
+</head>
+<body class="space-page">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-head" id="site-head">
+  <div class="container site-head__inner">
+    <a class="brand" href="index.html" aria-label="Willow Whispers, home">
+      <img class="brand__logo" src="assets/img/logo.png" alt="" width="480" height="452">
+      <span class="brand__name">Willow Whispers</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+      <span class="sr-only">Menu</span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a href="index.html#consultants">Consultants</a></li>
+        <li><a href="book.html">Book a session</a></li>
+        <li><a href="letter.html">Written consultation</a></li>
+        <li><a href="index.html#pricing">Pricing</a></li>
+        <li><a href="index.html#voices">Blog</a></li>
+      </ul>
+      <div class="site-nav__actions">
+        <a class="avatar-chip" href="space.html" aria-label="Your account" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <a class="link-quiet" href="space.html" aria-current="page">Your space</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================================================
+       HERO
+       The photograph is the same coastline as the homepage, washed
+       down to cream so the account copy and balance stay legible.
+       ============================================================ -->
+  <section class="space-hero" aria-labelledby="space-title">
+    <div class="space-hero__media" aria-hidden="true">
+      <img src="assets/img/hero-coast.jpg" alt="" width="1024" height="526" fetchpriority="high">
+    </div>
+
+    <div class="container space-hero__inner">
+      <div class="space-hero__copy">
+        <p class="eyebrow">Your quiet corner</p>
+        <h1 class="space-hero__title" id="space-title">Welcome back, <span data-space-name>Isa</span>.</h1>
+        <p class="space-hero__lede">Your credits, conversations and a little space for what comes next.</p>
+      </div>
+
+      <aside class="space-balance" aria-labelledby="balance-title">
+        <p class="eyebrow" id="balance-title">Ready when you are</p>
+        <p class="space-balance__amount">
+          <span data-space-credits>200.00</span>
+          <span class="space-balance__unit">credits</span>
+        </p>
+        <p class="space-balance__note">Available for your next reading.</p>
+        <div class="space-balance__actions">
+          <a class="btn btn--primary btn--block" href="index.html#consultants">Find your advisor</a>
+          <a class="btn btn--ghost btn--block" href="#credits">Add credits</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MESSAGES AND PROFILE
+       The inbox and the admin form are one panel with two halves,
+       rather than two bare columns. The profile is a sticky sidebar
+       on desktop and follows the messages on a phone.
+       ============================================================ -->
+  <section class="section space-tools" id="messages" aria-labelledby="messages-title">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Your space</p>
+        <h2 class="h2" id="messages-title">Messages and support</h2>
+        <p class="section__lede">Replies, questions and the practical things, all in one quiet place.</p>
+      </div>
+
+      <div class="space-messages">
+        <div class="space-messages__row">
+          <a class="space-messages__item" href="letter.html">
+            <span class="space-messages__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="5.5" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M4.5 7l7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="space-messages__text">
+              <span class="space-messages__title">Inbox</span>
+              <span class="space-messages__meta">0 unread</span>
+            </span>
+            <svg class="space-messages__arrow" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <button class="space-messages__item" type="button" data-contact-toggle
+                  aria-expanded="false" aria-controls="space-contact-panel">
+            <span class="space-messages__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M4.5 5.5h15a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H11l-4.5 3v-3H4.5A1.5 1.5 0 0 1 3 15V7a1.5 1.5 0 0 1 1.5-1.5Z"
+                      fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7 10h10M7 13h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="space-messages__text">
+              <span class="space-messages__title">Contact admin</span>
+              <span class="space-messages__meta">Send a private message</span>
+            </span>
+            <svg class="space-messages__arrow" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="space-contact" id="space-contact-panel" data-contact-panel hidden>
+          <form class="space-messages__form" data-space-contact novalidate>
+            <label class="field__label" for="space-message">Your message</label>
+            <textarea class="input input--area" id="space-message" rows="3" maxlength="800"
+                      placeholder="Ask us anything. We read every message." required></textarea>
+            <p class="field__error" data-contact-error role="alert"></p>
+            <button class="btn btn--primary btn--block" type="submit">Send message</button>
+            <p class="space-messages__status" data-contact-status role="status"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CREDITS
+       The same package cards the homepage sells. The band is sage
+       rather than forest so the client space stays a quiet page;
+       the featured card and the promo get light variants.
+       ============================================================ -->
+  <section class="section section--calm space-credits" id="credits" aria-labelledby="credits-title">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <p class="eyebrow">Credits</p>
+        <h2 class="h2" id="credits-title">Add a little more time</h2>
+        <p class="section__lede">Choose a credit package. Every reader's rate is shown before you connect.</p>
+      </div>
+
+      <div class="packages">
+        <div class="packages__list">
+          <article class="pack">
+            <p class="pack__tag">A first conversation</p>
+            <p class="pack__credits"><span class="pack__amount">25</span> credits</p>
+            <p class="pack__price">$25.00 <span aria-hidden="true">·</span> $1.00 per credit</p>
+            <button class="btn btn--primary btn--block pack__buy" type="button"
+                    data-buy-inline data-buy-credits="25">Buy credits</button>
+          </article>
+
+          <article class="pack pack--featured">
+            <p class="pack__tag">20% package saving</p>
+            <p class="pack__credits"><span class="pack__amount">100</span> credits</p>
+            <p class="pack__price">$80.00 <span aria-hidden="true">·</span> $0.80 per credit</p>
+            <button class="btn btn--primary btn--block pack__buy" type="button"
+                    data-buy-inline data-buy-credits="100">Buy credits</button>
+          </article>
+
+          <article class="pack">
+            <p class="pack__tag">25% package saving</p>
+            <p class="pack__credits"><span class="pack__amount">200</span> credits</p>
+            <p class="pack__price">$150.00 <span aria-hidden="true">·</span> $0.75 per credit</p>
+            <button class="btn btn--primary btn--block pack__buy" type="button"
+                    data-buy-inline data-buy-credits="200">Buy credits</button>
+          </article>
+        </div>
+
+        <aside class="promo promo--light" aria-labelledby="space-promo-title">
+          <p class="promo__eyebrow" id="space-promo-title">A little extra</p>
+          <p class="promo__text">Try <span class="promo__code">SAGE20</span> for 20% off Silver Sage's credit rate. You can combine this with your package savings.</p>
+        </aside>
+      </div>
+
+      <p class="space-credits__note">One credit is US$1. Your balance does not expire.</p>
+      <p class="space-credits__status" data-credits-status role="status"></p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONVERSATIONS
+       The history of everything the visitor has had with a
+       consultant: chat and written, with filters, a transcript
+       drawer and a review.
+       ============================================================ -->
+  <section class="section space-conversations" id="conversations" aria-labelledby="conversations-title">
+    <div class="container">
+      <div class="space-conversations__head">
+        <p class="eyebrow">History</p>
+        <h2 class="h2" id="conversations-title">Your conversations</h2>
+      </div>
+
+      <div class="space-conversations__tools" data-conv-tools hidden>
+        <div class="space-conversations__search">
+          <label class="sr-only" for="conv-search">Search conversations</label>
+          <input class="input" id="conv-search" type="search"
+                 placeholder="Search by conversation, reader or date"
+                 data-conv-search autocomplete="off">
+        </div>
+
+        <div class="select-wrap space-conversations__filter">
+          <label class="sr-only" for="conv-consultant">Filter by consultant</label>
+          <select class="select" id="conv-consultant" data-conv-consultant>
+            <option value="all">All consultants</option>
+          </select>
+          <svg class="select__chev" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="select-wrap space-conversations__filter">
+          <label class="sr-only" for="conv-type">Filter by type</label>
+          <select class="select" id="conv-type" data-conv-type>
+            <option value="all">All types</option>
+            <option value="chat">Chat</option>
+            <option value="written">Written</option>
+          </select>
+          <svg class="select__chev" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="conv-table" data-conv-table>
+        <div class="conv-head" aria-hidden="true">
+          <span>Conversation</span>
+          <span>Consultant</span>
+          <span>Date</span>
+          <span>Credits used</span>
+          <span>Actions</span>
+        </div>
+        <ul class="conv-list" data-conv-list></ul>
+      </div>
+
+      <div class="space-conversations__empty" data-conv-empty hidden>
+        <svg class="space-conversations__spark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 4c1.5 10.5 8 17.5 20 20-12 2.5-18.5 9.5-20 20-1.5-10.5-8-17.5-20-20 12-2.5 18.5-9.5 20-20Z"
+                fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+        <h3 class="space-conversations__empty-title">Your story starts here</h3>
+        <p class="space-conversations__empty-text">Your conversations will be saved here after your first reading.</p>
+      </div>
+
+      <div class="space-conversations__empty" data-conv-noresults hidden>
+        <h3 class="space-conversations__empty-title">No conversations match.</h3>
+        <p class="space-conversations__empty-text">Try a different search, or clear the filters.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section space-purchases" aria-labelledby="purchases-title">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">History</p>
+        <h2 class="h2" id="purchases-title">Your credit purchases</h2>
+        <p class="section__lede">Older credits are used first. Package savings stay attached to your purchase.</p>
+      </div>
+
+      <div class="space-purchases__table">
+        <div class="purchase-head" aria-hidden="true">
+          <span>Purchase date</span>
+          <span>Credits purchased</span>
+          <span>Amount paid</span>
+          <span>Price per credit</span>
+        </div>
+        <ul class="purchase-list" data-purchase-list></ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="container site-foot__inner">
+
+    <div class="site-foot__left">
+      <a class="site-foot__brand" href="index.html">Willow Whispers</a>
+
+      <nav class="site-foot__cols" aria-label="Footer">
+        <ul>
+          <li><a href="index.html#faq">FAQs</a></li>
+          <li><a href="index.html#join">Contact</a></li>
+          <li><a href="index.html#birth">Birth tarot cards</a></li>
+        </ul>
+        <ul>
+          <li><a href="index.html#faq">Terms</a></li>
+          <li><a href="index.html#faq">Privacy</a></li>
+          <li><a href="index.html#faq">Cookie settings</a></li>
+        </ul>
+      </nav>
+
+      <p class="site-foot__disclaimer">For adults 18+. Readings offer guidance and reflection; they are not a substitute for professional medical, legal, financial or psychological advice.</p>
+    </div>
+
+    <div class="site-foot__news">
+      <h2 class="site-foot__letter-title">Willow's seasonal letter</h2>
+      <p class="site-foot__letter-text">Eight short letters a year, one for each turn of the Celtic wheel. A reflection, a question to sit with, nothing to sell.</p>
+      <form class="news-form" data-news-form novalidate>
+        <label class="sr-only" for="news-email">Your email address</label>
+        <input class="input" id="news-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+        <button class="btn btn--primary news-form__submit" type="submit">Subscribe</button>
+        <p class="news-form__msg" data-news-msg role="status"></p>
+      </form>
+      <p class="site-foot__letter-note">Unsubscribe any time. We never share your address.</p>
+    </div>
+  </div>
+
+  <div class="site-foot__water">
+    <img src="assets/img/water-footer-1600.jpg"
+         srcset="assets/img/water-footer-1600.jpg 1600w, assets/img/water-footer-2400.jpg 2400w"
+         sizes="100vw"
+         alt="" width="2400" height="782" loading="lazy" decoding="async">
+    <div class="container site-foot__base">
+      <p>© 2026 Willow Whispers.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     CONVERSATION DRAWER
+     The transcript itself, plus the review form.
+     ============================================================ -->
+<div class="drawer" id="conversation-drawer" hidden>
+  <div class="drawer__scrim" data-conv-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="conv-drawer-title">
+    <div class="drawer__head">
+      <p class="drawer__step">Your conversation</p>
+      <button class="icon-btn" type="button" data-conv-close aria-label="Close">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer__scroll">
+      <h2 class="h2 drawer__title" id="conv-drawer-title"></h2>
+      <p class="drawer__lede" data-conv-meta></p>
+      <div class="conv-detail" data-conv-detail></div>
+      <div class="conv-review" data-conv-review></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PROFILE DRAWER
+     The profile summary stays small; everything editable lives
+     here, in a sidebar that opens only when it is needed.
+     ============================================================ -->
+<div class="drawer space-drawer" id="profile-drawer" hidden>
+  <div class="drawer__scrim" data-profile-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="profile-drawer-title">
+    <div class="drawer__head">
+      <p class="drawer__step">Your account</p>
+      <button class="icon-btn" type="button" data-profile-close aria-label="Close">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer__scroll">
+      <h2 class="h2 drawer__title" id="profile-drawer-title">Edit your profile</h2>
+      <p class="drawer__lede">Update how you appear, and how we reach you.</p>
+
+      <div class="space-headshot">
+        <span class="space-headshot__preview" data-headshot-preview>
+          <span data-headshot-initial aria-hidden="true">I</span>
+          <img data-headshot-image alt="" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" hidden>
+        </span>
+        <div class="space-headshot__copy">
+          <label class="field__label" for="space-headshot">Headshot</label>
+          <input class="input space-headshot__input" id="space-headshot" type="file"
+                 accept="image/*" data-headshot>
+          <p class="field__hint">JPG or PNG. Saved in this browser for the prototype.</p>
+          <p class="field__error" data-headshot-error role="alert"></p>
+        </div>
+      </div>
+
+      <form class="space-profile__form" data-profile-form novalidate>
+        <div class="field field--flush">
+          <label class="field__label" for="space-username">Display name</label>
+          <input class="input" id="space-username" type="text" name="username"
+                 autocomplete="username" value="Isa" required>
+        </div>
+        <div class="field field--flush">
+          <label class="field__label" for="space-email">Email address</label>
+          <input class="input" id="space-email" type="email" name="email"
+                 autocomplete="email" value="isa@example.com" readonly aria-readonly="true">
+          <p class="field__hint">This is the address you sign in with. Contact admin to change it.</p>
+        </div>
+        <div class="field field--flush">
+          <label class="field__label" for="space-gender">Gender <span class="field__hint">optional</span></label>
+          <div class="select-wrap">
+            <select class="select" id="space-gender" name="gender">
+              <option value="">Prefer not to say</option>
+              <option value="female">Female</option>
+              <option value="male">Male</option>
+              <option value="nonbinary">Non-binary</option>
+            </select>
+            <svg class="select__chev" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="field field--flush">
+          <label class="field__label" for="space-phone">Phone number <span class="field__hint">optional</span></label>
+          <input class="input" id="space-phone" type="tel" name="phone"
+                 autocomplete="tel" placeholder="Your phone number">
+        </div>
+        <div class="field field--flush">
+          <label class="field__label" for="space-birthday">Birth date <span class="field__hint">optional</span></label>
+          <input class="input" id="space-birthday" type="date" name="birthday"
+                 autocomplete="bday" value="1990-03-14">
+        </div>
+        <div class="field field--flush">
+          <label class="field__label" for="space-timezone">Time zone</label>
+          <div class="select-wrap">
+            <select class="select" id="space-timezone" name="timezone" required>
+              <option value="America/Toronto">Toronto</option>
+              <option value="America/Vancouver">Vancouver</option>
+              <option value="America/New_York">New York</option>
+              <option value="America/Chicago">Chicago</option>
+              <option value="America/Los_Angeles">Los Angeles</option>
+              <option value="Europe/London">London</option>
+              <option value="Europe/Paris">Paris</option>
+              <option value="Europe/Berlin">Berlin</option>
+              <option value="Asia/Seoul">Seoul</option>
+              <option value="Asia/Shanghai">Shanghai</option>
+              <option value="Asia/Tokyo">Tokyo</option>
+              <option value="Australia/Sydney">Sydney</option>
+              <option value="Pacific/Auckland">Auckland</option>
+              <option value="UTC">UTC</option>
+            </select>
+            <svg class="select__chev" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="field__hint">Used for bookings and session times.</p>
+        </div>
+        <p class="field__error" data-profile-error role="alert"></p>
+        <button class="btn btn--primary btn--block" type="submit">Save changes</button>
+        <p class="space-profile__status" data-profile-status role="status"></p>
+      </form>
+
+      <div class="space-profile__divider"></div>
+
+      <button class="btn btn--ghost btn--block" type="button" data-password-toggle
+              aria-expanded="false" aria-controls="space-password-panel">Change password</button>
+      <form class="space-profile__panel" id="space-password-panel" data-password-form novalidate hidden>
+        <div class="field field--flush">
+          <label class="field__label" for="space-new-password">New password</label>
+          <input class="input" id="space-new-password" type="password"
+                 autocomplete="new-password" minlength="8" required>
+        </div>
+        <div class="field field--flush">
+          <label class="field__label" for="space-confirm-password">Confirm new password</label>
+          <input class="input" id="space-confirm-password" type="password"
+                 autocomplete="new-password" minlength="8" required>
+          <p class="field__error" data-password-error role="alert"></p>
+        </div>
+        <button class="btn btn--ghost btn--block" type="submit">Update password</button>
+        <p class="space-profile__status" data-password-status role="status"></p>
+      </form>
+
+      <div class="space-close">
+        <h3 class="space-close__title">Close your account</h3>
+        <p class="space-close__copy">Remove your profile, revoke your login and erase your chat contents for both sides. Separate financial records are retained without your profile identifier. Your account cannot be recovered through the application.</p>
+        <p class="space-close__credits">You have <strong data-close-credits>200.00 credits</strong> remaining. If you close your account, unused credit is retained by Willow.</p>
+        <button class="btn space-profile__danger-btn btn--block" type="button" data-close-toggle
+                aria-expanded="false" aria-controls="space-close-panel">Close account</button>
+        <div class="space-profile__panel" id="space-close-panel" data-close-panel hidden>
+          <label class="space-close__ack">
+            <input type="checkbox" data-close-ack>
+            <span>I understand that my profile, login and chat contents will be removed, my unused credit will be retained by Willow, and my account cannot be recovered.</span>
+          </label>
+          <button class="btn space-profile__danger-btn btn--block" type="button"
+                  data-close-confirm disabled>Close my account</button>
+          <button class="space-link" type="button" data-close-cancel>Keep my account</button>
+          <p class="space-profile__status" data-close-status role="status"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/space.js" defer></script>
+</body>
+</html>
