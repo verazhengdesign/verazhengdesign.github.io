@@ -1,0 +1,343 @@
+---
+layout: default
+lang: zh
+ref: willow-whispers
+title: "Willow Whispers — 在第一次开口之前，先建立信任 · Vera Zheng"
+description: "为一个注册率和转化率偏低的付费对话 marketplace 重新设计首页和用户流程。"
+permalink: /zh/work/willow-whispers.html
+---
+
+<main class="wrap">
+  <article class="case">
+    <h1>Willow Whispers —<br>在第一次开口之前，先建立信任</h1>
+    <p class="case-summary">一个付费对话 marketplace 的重设计。客户的问题是注册率低、转化率低。我重新设计了首页，把从落地到付费对话的路径简化成四步，并完成了前端原型。</p>
+    <div class="case-tags">
+      <span class="tag tag-main">产品设计</span>
+      <span class="tag">网页设计</span>
+      <span class="tag">UX Audit</span>
+      <span class="tag">设计系统</span>
+    </div>
+
+    <div class="case-cover">
+      <img src="{{ '/assets/willow/cover-redesign.jpg?v=2' | relative_url }}" width="2400" height="1091" alt="封面：Willow Whispers — Web Redesign Project，右侧显示器里是重设计后的首页。" />
+    </div>
+
+    <div class="case-meta meta-five wg-meta">
+      <div class="meta-item">
+        <span class="meta-label">角色</span>
+        <span class="meta-text"><span class="meta-line">产品设计师</span></span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">贡献</span>
+        <span class="meta-text">
+          <span class="meta-line">UX Audit</span>
+          <span class="meta-line">首页</span>
+          <span class="meta-line">预约与书面流程</span>
+          <span class="meta-line">设计系统</span>
+          <span class="meta-line">前端原型</span>
+        </span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">团队</span>
+        <span class="meta-text"><span class="meta-line">Vera Zheng — 设计与原型</span></span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">工具</span>
+        <span class="meta-text"><span class="meta-line">Figma / Claude / Cursor</span></span>
+      </div>
+    </div>
+
+    <p class="wg-prototype-link"><a href="{{ '/work/willow-whispers/demo/index.html' | relative_url }}" target="_blank" rel="noopener">查看原型 ↗</a></p>
+  </article>
+
+  <div class="case-body">
+    <nav class="toc" aria-label="页面章节">
+      <span class="toc-label">本页内容</span>
+      <a href="#overview">概览</a>
+      <a href="#requirements">需求</a>
+      <a href="#audit">UX Audit</a>
+      <a href="#design">设计</a>
+      <a href="#improvements">关键改进</a>
+      <a href="#prototyping">AI 原型</a>
+      <a href="#reflection">反思</a>
+    </nav>
+
+    <div class="case-content">
+      <section class="case-section" id="overview">
+        <span class="kicker">01 — 项目概览</span>
+        <h2>项目概览</h2>
+        <p>Willow Whispers 是一个早期创业公司，他们找到我合作一个网站重设计项目，希望提升整体用户体验，并提高咨询转化率。</p>
+        <p>现有网站的 user journey 比较碎片化：用户要完成 consultation booking，需要经过太多步骤和不必要的页面跳转。这些摩擦贯穿整个体验，也导致转化率偏低。</p>
+        <p>我的目标是找出关键的 UX 痛点，重新设计整个体验，让 consultation journey 更简单、更直观，并且更聚焦转化。</p>
+      </section>
+
+      <section class="case-section" id="requirements">
+        <span class="kicker">02 — Stakeholder 需求</span>
+        <h2>Stakeholder 需求</h2>
+        <p>两个 stakeholder 提出了各自的要求。我把它们整合成一个 brief，再进入下一步。</p>
+        <div class="wg-dialogue">
+          <div class="wg-dialogue-row">
+            <div class="wg-person wg-person--one">
+              <span class="wg-person-label"><b>01</b> Stakeholder 1</span>
+              <div class="wg-person-art"><img src="{{ '/assets/willow/peep-2.svg' | relative_url }}" alt="Stakeholder 1 的插图" /></div>
+            </div>
+            <div class="wg-bubble wg-bubble--one">
+              <ul>
+                <li>更简单的 user flow</li>
+                <li>更有互动感、gamification</li>
+                <li>easy to use</li>
+                <li>welcoming 的风格</li>
+              </ul>
+            </div>
+            <div class="wg-bubble wg-bubble--two">
+              <ul>
+                <li>更有吸引力的 homepage</li>
+                <li>更高的 conversion rate</li>
+                <li>更多人注册和付费</li>
+              </ul>
+            </div>
+            <div class="wg-person wg-person--two">
+              <span class="wg-person-label"><b>02</b> Stakeholder 2</span>
+              <div class="wg-person-art"><img src="{{ '/assets/willow/peep-13.svg' | relative_url }}" alt="Stakeholder 2 的插图" /></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" id="audit">
+        <span class="kicker">03 — UX Audit 与关键发现</span>
+        <h2>UX Audit 与关键发现</h2>
+        <p>我对平台的关键区域做了一次 <strong>heuristic evaluation</strong>，包括首页、登录、顾问详情、预约、credit 购买、书面咨询、实时对话和 client space。</p>
+
+        <div class="wg-audit">
+          <div class="wg-audit-item">
+            <h3>01 — 导航与信息架构</h3>
+            <span class="wg-audit-theme">导航一致性</span>
+            <ul>
+              <li>导航元素重复，内容分类重叠。</li>
+              <li>命名不一致，信息结构不清晰。</li>
+            </ul>
+          </div>
+          <div class="wg-audit-item">
+            <h3>02 — 首页与视觉层级</h3>
+            <span class="wg-audit-theme">可发现性</span>
+            <ul>
+              <li>多个 CTA 视觉权重接近，互相竞争。</li>
+              <li>主要咨询服务没有得到足够强调。</li>
+            </ul>
+          </div>
+          <div class="wg-audit-item">
+            <h3>03 — 预约与支付流程</h3>
+            <span class="wg-audit-theme">任务完成</span>
+            <ul>
+              <li>步骤太多，页面跳转不必要。</li>
+              <li>credit 定价和咨询选项不清楚。</li>
+            </ul>
+          </div>
+          <div class="wg-audit-item">
+            <h3>04 — 表单与交互设计</h3>
+            <span class="wg-audit-theme">可用性</span>
+            <ul>
+              <li>缺少表单控件和导航选项。</li>
+              <li>交互反馈不一致，导航失效。</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="wg-audit-summary">这次评估发现平台里反复出现一些可用性问题，主要集中在导航一致性、信息层级和任务完成上。</p>
+      </section>
+
+      <section class="case-section" id="design">
+        <span class="kicker">04 — 设计方法</span>
+        <h2>设计方法</h2>
+        <h3>AI-Assisted Prototyping</h3>
+        <p>我没有只依赖静态的 design mockup，而是尝试了一套 AI-assisted prototyping 的工作流，把 UX 概念转化成可以运行的 HTML 原型。</p>
+        <p>我和 AI 工具一起开发和修改 HTML/CSS，用原型来演示 interaction pattern、navigation behaviour，以及重新设计后的 consultation journey。</p>
+        <p>这样 stakeholder 可以在更接近真实的情境里体验改动，直接 review 交互，并在进入开发前给反馈。</p>
+
+        <div class="wg-workflow-label">Workflow</div>
+        <div class="wg-process">
+          <div class="wg-process-step"><span class="n">01</span><b>UX Design</b><small>识别问题，定义解决方案。</small></div>
+          <div class="wg-process-arrow" aria-hidden="true">→</div>
+          <div class="wg-process-step"><span class="n">02</span><b>AI-assisted Development</b><small>把设计翻译成 HTML/CSS 原型。</small></div>
+          <div class="wg-process-arrow" aria-hidden="true">→</div>
+          <div class="wg-process-step"><span class="n">03</span><b>Stakeholder Review</b><small>演示交互，收集反馈。</small></div>
+        </div>
+
+        <p>这个项目只有我一个人，时间也很紧。AI 工具让我可以在不加人的情况下做出一个能跑的原型。</p>
+      </section>
+
+      <section class="case-section" id="improvements">
+        <span class="kicker">05 — 关键 UX 改进</span>
+        <h2>关键 UX 改进</h2>
+        <h3>User flow</h3>
+        <p>Happy path 很简单：先选 consultant，再给他们发消息。首页有三个入口通向 consultant 列表，也就是最后产生付费对话的地方。</p>
+
+        <figure class="figure wg-annotated">
+          <img src="{{ '/assets/willow/homepage-entry-points.jpg' | relative_url }}" width="1800" height="917" alt="Willow Whispers 首页，标出三个入口：导航里的 Consultants、在线顾问卡片，以及 Start a chat。" loading="lazy" />
+          <span class="wg-pin" aria-hidden="true" style="left:43%;top:5.5%">1</span>
+          <span class="wg-pin" aria-hidden="true" style="left:63%;top:55%">2</span>
+          <span class="wg-pin" aria-hidden="true" style="left:7%;top:71%">3</span>
+        </figure>
+        <ul class="wg-legend">
+          <li><span class="n">1</span><div><strong>导航。</strong>Consultants。</div></li>
+          <li><span class="n">2</span><div><strong>在线卡片。</strong>现在谁在线。</div></li>
+          <li><span class="n">3</span><div><strong>Start a chat。</strong>首页的主按钮。</div></li>
+        </ul>
+
+        <div class="wg-userflow" aria-label="Happy path">
+          <div class="wg-userflow-step"><span class="n">01</span><b>选择 consultant</b></div>
+          <div class="wg-userflow-arrow" aria-hidden="true">→</div>
+          <div class="wg-userflow-step"><span class="n">02</span><b>Chat now</b></div>
+          <div class="wg-userflow-arrow" aria-hidden="true">→</div>
+          <div class="wg-userflow-step"><span class="n">03</span><b>时长 + 第一条消息</b></div>
+          <div class="wg-userflow-arrow" aria-hidden="true">→</div>
+          <div class="wg-userflow-step wg-userflow-step--commit"><span class="n">04</span><b>注册</b></div>
+          <div class="wg-userflow-arrow" aria-hidden="true">→</div>
+          <div class="wg-userflow-step wg-userflow-step--commit"><span class="n">05</span><b>付费</b></div>
+          <div class="wg-userflow-arrow" aria-hidden="true">→</div>
+          <div class="wg-userflow-step wg-userflow-step--commit"><span class="n">06</span><b>对话</b></div>
+        </div>
+        <p class="wg-note">第一条消息发生在注册和付费之前。</p>
+
+        <figure class="figure">
+          <img src="{{ '/assets/willow/chat-drawer.jpg' | relative_url }}" width="1800" height="972" alt="对话抽屉：选择 10、20 或 30 分钟，并写下第一条消息。" loading="lazy" />
+          <figcaption>侧边栏让他们先选时长、写下第一条消息，再注册和付费。</figcaption>
+        </figure>
+
+        <p>新用户还没体验过，就会犹豫要不要花钱。新的 flow 给了他们一个零成本的第一步：选 consultant、选时长、写一条消息。</p>
+        <p>消息发出去之后，他们已经有了继续下去的理由。第一条消息就是沉没成本；注册和付费放在它后面。目标是提高注册转化率，同时不隐藏价格。</p>
+      </section>
+
+      <section class="case-section" id="prototyping">
+        <span class="kicker">06 — Prototyping 与 Review</span>
+        <h2>AI-Assisted Prototyping 与 Stakeholder Review</h2>
+        <p>Stakeholder 直接在浏览器里 review HTML 原型。我用他们的反馈继续迭代 flow，再进入实现。</p>
+
+        <h3>Stakeholder review</h3>
+        <div class="wg-placeholder-grid two">
+          <div class="wg-placeholder">
+            <span class="k">待补充</span>
+            <p>Stakeholder 看了什么、测试了什么。</p>
+          </div>
+          <div class="wg-placeholder">
+            <span class="k">待补充</span>
+            <p>哪些反馈改变了下一版。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" id="reflection">
+        <span class="kicker">07 — 反思与下一步</span>
+        <h2>反思与下一步</h2>
+        <div class="wg-placeholder-grid">
+          <div class="wg-placeholder">
+            <span class="k">待补充</span>
+            <p>这个项目里我学到了什么。</p>
+          </div>
+          <div class="wg-placeholder">
+            <span class="k">待补充</span>
+            <p>如果继续做，我会测试什么。</p>
+          </div>
+          <div class="wg-placeholder">
+            <span class="k">待补充</span>
+            <p>下一步是什么。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="case-next">
+    <span class="label">其他项目</span>
+    <div class="grid">
+      <a class="card" href="{{ '/zh/work/maatrx.html' | relative_url }}">
+        <div class="cover"><img src="{{ '/assets/maatrx.jpg' | relative_url }}" alt="MaaTRx 封面" loading="lazy" /><span class="num">01</span></div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag tag-main">UX 设计</span><span class="tag tag-main">网页设计</span><span class="tag">端到端</span></div>
+          <h3>MaaTRx — 药品短缺仪表盘</h3>
+          <p>为健康科技药品短缺平台重新设计 18 个页面，解决 10 个 UX 问题。</p>
+          <span class="card-go">查看案例 <span class="arrow">→</span></span>
+        </div>
+      </a>
+      <a class="card" href="{{ '/zh/work/lemonwise.html' | relative_url }}">
+        <div class="cover"><img src="{{ '/assets/lemonwise.jpg' | relative_url }}" alt="LemonWise 封面" loading="lazy" /><span class="num">07</span></div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag tag-main">UX 设计</span><span class="tag">移动端</span><span class="tag">金融</span><span class="tag">端到端</span></div>
+          <h3>LemonWise — 学生理财应用</h3>
+          <p>8 次访谈 → 围绕真实学生行为设计的习惯养成预算体验。</p>
+          <span class="card-go">查看案例 <span class="arrow">→</span></span>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <img id="lightbox-img" src="" alt="Enlarged project image" draggable="false" />
+  <span class="lightbox-hint">滚动 / 捏合缩放 · Esc 关闭</span>
+</div>
+
+<script>
+  (function () {
+    var mainLinks = Array.prototype.slice.call(document.querySelectorAll('.toc > a, .toc .toc-parent'));
+    var mainSections = mainLinks.map(function (l) { return document.querySelector(l.getAttribute('href')); });
+    function setActive() {
+      var current = 0;
+      mainSections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= 170) current = i; });
+      mainLinks.forEach(function (l, i) { l.classList.toggle('active', i === current); });
+    }
+    window.addEventListener('scroll', setActive, { passive: true });
+    setActive();
+
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lightbox-img');
+    if (!lb || !lbImg) return;
+    var scale = 1, tx = 0, ty = 0, dragging = false, startX = 0, startY = 0, startTx = 0, startTy = 0;
+    function apply() {
+      lbImg.style.transform = 'translate(' + tx + 'px, ' + ty + 'px) scale(' + scale + ')';
+      lbImg.classList.toggle('zoomed', scale > 1);
+    }
+    function reset() { scale = 1; tx = 0; ty = 0; apply(); }
+    function open(src, alt) { lbImg.src = src; lbImg.alt = alt; reset(); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function close() { lb.classList.remove('open'); document.body.style.overflow = ''; reset(); }
+    document.querySelectorAll('.figure:not(.noclick) > img').forEach(function (img) {
+      img.parentElement.addEventListener('click', function () { open(img.currentSrc || img.src, img.alt); });
+    });
+    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+    lb.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var factor = e.ctrlKey ? 0.012 : 0.0018;
+      scale = Math.max(1, Math.min(6, scale * Math.exp(-e.deltaY * factor)));
+      if (scale === 1) { tx = 0; ty = 0; }
+      apply();
+    }, { passive: false });
+    lbImg.addEventListener('pointerdown', function (e) {
+      if (scale <= 1) return;
+      dragging = true; startX = e.clientX; startY = e.clientY; startTx = tx; startTy = ty;
+      lbImg.setPointerCapture(e.pointerId);
+    });
+    lbImg.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      tx = startTx + (e.clientX - startX); ty = startTy + (e.clientY - startY); apply();
+    });
+    lbImg.addEventListener('pointerup', function () { dragging = false; });
+    lbImg.addEventListener('click', function () { if (scale <= 1) close(); });
+    var pinchDist = 0, pinchScale = 1;
+    lb.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 2) {
+        pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        pinchScale = scale;
+      }
+    }, { passive: true });
+    lb.addEventListener('touchmove', function (e) {
+      if (e.touches.length === 2 && pinchDist) {
+        e.preventDefault();
+        var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        scale = Math.max(1, Math.min(6, pinchScale * d / pinchDist)); apply();
+      }
+    }, { passive: false });
+    lb.addEventListener('touchend', function () { pinchDist = 0; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+</script>
