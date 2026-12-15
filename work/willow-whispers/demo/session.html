@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willow Whispers - Conversation</title>
+<meta name="description" content="A conversation with a Willow Whispers consultant, by the minute.">
+<meta name="theme-color" content="#F7F4EA">
+<meta name="robots" content="noindex">
+
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23164D43'/%3E%3Cpath d='M16 25c-4.4 0-8-3.4-8-7.7C8 12.6 16 7 16 7s8 5.6 8 10.3C24 21.6 20.4 25 16 25Z' fill='%23F7F4EA'/%3E%3C/svg%3E">
+</head>
+<body class="session-page">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-head" id="site-head">
+  <div class="container site-head__inner">
+    <a class="brand" href="index.html" aria-label="Willow Whispers, home">
+      <img class="brand__logo" src="assets/img/logo.png" alt="" width="480" height="452">
+      <span class="brand__name">Willow Whispers</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+      <span class="sr-only">Menu</span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a href="index.html#consultants">Consultants</a></li>
+        <li><a href="book.html">Book a session</a></li>
+        <li><a href="letter.html">Written consultation</a></li>
+        <li><a href="index.html#pricing">Pricing</a></li>
+        <li><a href="index.html#voices">Blog</a></li>
+      </ul>
+      <div class="site-nav__actions">
+        <button class="avatar-chip" type="button" data-drawer-open data-mode="signin" aria-label="Your account">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="link-quiet" type="button" data-drawer-open data-mode="signin">Sign in</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="session">
+
+  <!-- ============================================================
+       THE CONVERSATION
+       This is the one part of the flow that is a page rather than a
+       step in the drawer. A chat wants the height of the window, a
+       place to keep the previous messages while you read the replies,
+       and a way back to the site afterwards; a 520px panel gives none
+       of those.
+       ============================================================ -->
+  <div class="container session__inner">
+
+    <div class="session__head">
+      <p class="eyebrow">In conversation</p>
+      <h1 class="session__title" data-session-title>Talk with Isabel</h1>
+      <p class="session__lede" data-session-lede>She is here now.</p>
+    </div>
+
+    <div class="session__panel">
+
+      <!-- Who this is, and how long it has been going. The timer is the
+           promise made concrete: the meter is already running. -->
+      <div class="chat__head">
+        <div class="chat__who">
+          <img class="avatar" data-session-avatar src="assets/img/avatar-isabel.webp" alt="" width="44" height="44">
+          <div>
+            <p class="chat__name" data-session-name>Isabel</p>
+            <p class="chat__meta" data-session-meta>3.0 credits/min</p>
+          </div>
+        </div>
+        <div class="chat__state">
+          <span class="status status--live"><span class="dot" aria-hidden="true"></span>Connected</span>
+          <span class="chat__timer" data-chat-timer>00:00</span>
+        </div>
+      </div>
+
+      <ol class="chat__log" data-chat-log aria-live="polite" aria-relevant="additions">
+        <li class="bubble bubble--in" data-chat-greeting>I am here. Take your time, there is no right way to start this.</li>
+      </ol>
+
+      <form class="chat__form" data-chat-form>
+        <label class="sr-only" for="chat-input">Message</label>
+        <input class="input" id="chat-input" type="text" placeholder="Say what comes first" autocomplete="off" maxlength="600">
+        <button class="btn btn--primary chat__send" type="submit">
+          <span class="chat__send-label">Send</span>
+          <svg class="chat__send-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l12-6-12-6v4.6L12 10l-8 1.4Z" fill="currentColor"/></svg>
+        </button>
+      </form>
+
+      <p class="chat__fine">Prototype. Messages stay in this browser and are not sent anywhere.</p>
+    </div>
+
+    <!-- The meter, and the two promises that matter while the clock runs.
+         Both are the same arithmetic the booking drawer quoted, restated
+         where the minutes are actually being spent. -->
+    <div class="session__foot">
+      <div class="meter" data-meter>
+        <div class="meter__row">
+          <span class="meter__label">This conversation</span>
+          <span class="meter__amount" data-meter-amount>0.0 credits</span>
+        </div>
+        <div class="meter__row meter__row--quiet">
+          <span class="meter__label" data-meter-reserved-label>Reserved for 20 minutes</span>
+          <span data-meter-reserved>60.0 credits</span>
+        </div>
+      </div>
+
+      <div class="promise promise--session">
+        <p class="promise__line">You can end this at any moment.</p>
+        <p class="promise__line">Unused minutes are not charged, and any credits already held for them go straight back to your balance.</p>
+      </div>
+
+      <button class="btn btn--ghost btn--block" type="button" data-end-session>End conversation</button>
+    </div>
+  </div>
+
+  <!-- What the page turns into once the conversation stops. The receipt is
+       the one moment the refund promise has to be stated in real numbers. -->
+  <div class="container session__ended" data-session-ended hidden>
+    <p class="eyebrow">Finished</p>
+    <h1 class="session__title">Conversation ended</h1>
+
+    <div class="dsum">
+      <div class="dsum__row">
+        <span>Time used</span>
+        <strong data-ended-used>Less than a minute</strong>
+      </div>
+      <div class="dsum__row dsum__row--plain">
+        <span>Credits charged</span>
+        <strong data-ended-charged>0.0 credits</strong>
+      </div>
+      <div class="dsum__row dsum__row--plain">
+        <span>Back in your balance</span>
+        <strong data-ended-back>60.0 credits</strong>
+      </div>
+    </div>
+
+    <p class="session__note" data-ended-note></p>
+
+    <div class="promise promise--session">
+      <p class="promise__line">The credits are already back in your balance.</p>
+      <p class="promise__line">Nothing else is charged, and there is nothing to cancel.</p>
+    </div>
+
+    <div class="session__actions">
+      <a class="btn btn--primary" href="index.html#consultants">Back to the consultants</a>
+      <a class="btn btn--ghost" href="index.html">Home</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="container site-foot__inner">
+
+    <!-- Left: who this is, and every way into the site. -->
+    <div class="site-foot__left">
+      <a class="site-foot__brand" href="index.html">Willow Whispers</a>
+
+      <nav class="site-foot__cols" aria-label="Footer">
+        <ul>
+          <li><a href="index.html#faq">FAQs</a></li>
+          <li><a href="index.html#join">Contact</a></li>
+          <li><a href="index.html#birth">Birth tarot cards</a></li>
+        </ul>
+        <ul>
+          <li><a href="index.html#faq">Terms</a></li>
+          <li><a href="index.html#faq">Privacy</a></li>
+          <li><a href="index.html#faq">Cookie settings</a></li>
+        </ul>
+      </nav>
+
+      <p class="site-foot__disclaimer">For adults 18+. Readings offer guidance and reflection; they are not a substitute for professional medical, legal, financial or psychological advice.</p>
+    </div>
+
+    <!-- Right: the letter. A card on the cream, not a band across it. -->
+    <div class="site-foot__news">
+      <h2 class="site-foot__letter-title">Willow's seasonal letter</h2>
+      <p class="site-foot__letter-text">Eight short letters a year, one for each turn of the Celtic wheel. A reflection, a question to sit with, nothing to sell.</p>
+      <form class="news-form" data-news-form novalidate>
+        <label class="sr-only" for="news-email">Your email address</label>
+        <input class="input" id="news-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+        <button class="btn btn--primary news-form__submit" type="submit">Subscribe</button>
+        <p class="news-form__msg" data-news-msg role="status"></p>
+      </form>
+      <p class="site-foot__letter-note">Unsubscribe any time. We never share your address.</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       THE WATER
+       The photograph is the footer's floor, not its background: the
+       cream above it is real content space, and the picture is a band
+       beneath everything, running the full width of the window.
+
+       The band's height is one number, --foot-water-h, so the text
+       above it can never drift into the picture. The file is already
+       cream along its top edge, which is what makes the join read as
+       a shoreline rather than a pasted strip.
+       ============================================================ -->
+  <div class="site-foot__water">
+    <img src="assets/img/water-footer-1600.jpg"
+         srcset="assets/img/water-footer-1600.jpg 1600w, assets/img/water-footer-2400.jpg 2400w"
+         sizes="100vw"
+         alt="" width="2400" height="782" loading="lazy" decoding="async">
+    <div class="container site-foot__base">
+      <p>© 2026 Willow Whispers.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- The drawer still exists on this page, because the header's Sign in
+     button opens it. The chat steps are not reachable from here. -->
+<div class="drawer" id="booking-drawer" hidden>
+  <div class="drawer__scrim" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer__head">
+      <p class="drawer__step" data-drawer-step>Sign in</p>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="Close">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer__scroll">
+      <h2 class="h2 drawer__title" id="drawer-title" data-drawer-title>Welcome back</h2>
+      <p class="drawer__lede" data-drawer-lede></p>
+
+      <div class="drawer__consultant" data-drawer-consultant hidden>
+        <img class="avatar avatar--lg" data-drawer-avatar src="assets/img/avatar-isabel.webp" alt="" width="56" height="56">
+        <div>
+          <p class="drawer__consultant-name" data-drawer-name>Isabel</p>
+          <p class="drawer__consultant-meta" data-drawer-meta>3.0 credits/min</p>
+        </div>
+      </div>
+
+      <div class="dstep" data-step="account">
+        <p class="drawer__fine">No password. We send a link, and nothing else.</p>
+        <form class="dform" data-account-form novalidate>
+          <div class="field field--flush">
+            <label class="field__label" for="drawer-email">Email address</label>
+            <input class="input" id="drawer-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            <p class="field__error" data-email-error role="alert"></p>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">Continue</button>
+        </form>
+      </div>
+
+      <div class="dstep" data-step="signedin" hidden>
+        <p class="drawer__lede">You are signed in as <strong data-signedin-email>you@example.com</strong>.</p>
+        <a class="btn btn--primary btn--block" href="index.html#consultants">Find someone to talk to</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/session.js" defer></script>
+</body>
+</html>
