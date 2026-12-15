@@ -1,0 +1,2156 @@
+/* Willow Whispers case study — page-specific styles.
+   Loaded only on the EN/ZH Willow case pages. */
+
+:root {
+  --accent: #164d43;
+  --accent-ink: #0f3a32;
+  --accent-soft: rgba(22, 77, 67, 0.12);
+  --wg-forest: #164d43;
+  --wg-forest-deep: #0f3a32;
+  --wg-teal: #226b70;
+  --wg-sky: #bdddf0;
+  --wg-sky-soft: #e7f0f4;
+  --wg-cream: #f7f4ea;
+  --wg-cream-deep: #efeada;
+  --wg-sage: #dde8df;
+  --wg-gold: #a48b59;
+  --wg-gold-ink: #756137;
+  --wg-gold-lift: #d3b98a;
+  --wg-stone: #6e7168;
+  --wg-stone-sage: #5c6058;
+}
+
+/* ---------- disclosure ---------- */
+.wg-disclosure {
+  margin: 18px 0 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--accent);
+  max-width: 78ch;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted-d);
+}
+
+/* ---------- demo ---------- */
+.wg-demo-section {
+  margin: clamp(40px, 6vw, 80px) 0 0;
+  padding: clamp(28px, 4vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+}
+.wg-demo-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+.wg-demo-head .kicker {
+  display: block;
+  margin-bottom: 10px;
+  font-family: "Geist Mono", monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-d);
+}
+.wg-demo-head h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.wg-demo-head p {
+  margin: 8px 0 0;
+  max-width: 52ch;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted-d);
+}
+.wg-demo-open {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border: 1px solid var(--line-d);
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.wg-demo-open:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.wg-demo-jump {
+  color: var(--accent);
+  font-weight: 650;
+  white-space: nowrap;
+}
+.wg-demo-jump:hover {
+  opacity: 0.72;
+}
+.wg-demo {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+}
+.wg-demo-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.wg-demo-dots {
+  display: flex;
+  gap: 5px;
+  flex: none;
+}
+.wg-demo-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d7d0c2;
+}
+.wg-demo-url {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-family: "Geist Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted-d);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.wg-demo-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  overflow-x: auto;
+}
+.wg-demo-tab {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted-d);
+  border-radius: 999px;
+  padding: 7px 13px;
+  font-family: "Geist Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.wg-demo-tab:hover {
+  color: var(--ink);
+  border-color: var(--line-d);
+}
+.wg-demo-tab[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--wg-cream);
+}
+.wg-demo-frame {
+  display: block;
+  width: 100%;
+  height: 620px;
+  border: 0;
+  background: #fff;
+}
+.wg-demo-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted-d);
+}
+.wg-demo-note a {
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- before / after ---------- */
+.wg-before {
+  margin-top: clamp(24px, 3vw, 36px);
+}
+.wg-observations {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: clamp(22px, 2.6vw, 32px) 0;
+}
+.wg-observation {
+  display: flex;
+  gap: 12px;
+  padding: 16px 17px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+}
+.wg-observation .n {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: "Geist Mono", monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+.wg-observation p {
+  margin: 0;
+  max-width: none;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #3a372f;
+}
+
+/* ---------- goal cards ---------- */
+.wg-goals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: clamp(24px, 3vw, 36px) 0;
+}
+.wg-goal {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+}
+.wg-goal .k {
+  display: block;
+  margin-bottom: 8px;
+  font-family: "Geist Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.wg-goal h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.wg-goal p {
+  margin: 0;
+  max-width: none;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted-d);
+}
+
+/* ---------- flow ---------- */
+.wg-flow {
+  margin: clamp(24px, 3vw, 38px) 0;
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.wg-flow-row + .wg-flow-row {
+  margin-top: 22px;
+}
+.wg-flow-label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.wg-flow-label span {
+  font-family: "Geist Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-d);
+}
+.wg-flow-label b {
+  font-size: 15px;
+  color: var(--ink);
+}
+.wg-steps-before {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wg-steps-before li {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  border: 1px dashed #d3ccbe;
+  border-radius: 10px;
+  background: #f1ede5;
+  color: #8b8578;
+  font-family: "Geist Mono", monospace;
+  font-size: 11px;
+}
+.wg-steps-after {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wg-steps-after li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px 14px;
+  border-radius: 11px;
+  background: var(--accent);
+  color: var(--wg-cream);
+}
+.wg-steps-after .n {
+  font-family: "Geist Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  opacity: 0.65;
+}
+.wg-steps-after b {
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.wg-steps-after small {
+  font-size: 11.5px;
+  line-height: 1.4;
+  opacity: 0.78;
+}
+.wg-flow-note {
+  margin: 9px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted-d);
+}
+
+/* ---------- page-order map ---------- */
+.wg-map {
+  margin: clamp(24px, 3vw, 38px) 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.wg-band {
+  display: grid;
+  grid-template-columns: 34px 170px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 18px;
+  background: var(--band, #fff);
+  border-top: 1px solid rgba(20, 19, 15, 0.08);
+}
+.wg-band:first-child {
+  border-top: 0;
+}
+.wg-band .n {
+  font-family: "Geist Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  opacity: 0.55;
+}
+.wg-band .label {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.wg-band .note {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--wg-stone-sage);
+}
+.wg-band .tag {
+  justify-self: end;
+  padding: 4px 9px;
+  border: 1px solid rgba(20, 19, 15, 0.16);
+  border-radius: 999px;
+  font-family: "Geist Mono", monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.wg-band--dark {
+  color: var(--wg-cream);
+}
+.wg-band--dark .note {
+  color: rgba(247, 244, 234, 0.76);
+}
+.wg-band--dark .tag {
+  border-color: rgba(247, 244, 234, 0.28);
+  color: var(--wg-cream);
+}
+.wg-band--dark .n {
+  color: rgba(247, 244, 234, 0.6);
+}
+.wg-map-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding: 13px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted-d);
+}
+.wg-map-foot strong {
+  color: var(--ink);
+}
+.wg-map-foot code {
+  font-family: "Geist Mono", monospace;
+  font-size: 10.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(20, 19, 15, 0.06);
+}
+
+/* ---------- two-up ---------- */
+.wg-two-up {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: clamp(24px, 3vw, 38px) 0;
+}
+.wg-two-up .figure {
+  margin: 0;
+}
+.wg-two-up figcaption {
+  padding: 12px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted-d);
+}
+
+/* ---------- annotated figures ---------- */
+.figure.wg-annotated {
+  position: relative;
+  margin: clamp(24px, 3vw, 38px) 0 0;
+  border-radius: 16px;
+  background: var(--panel);
+}
+.figure.wg-annotated img {
+  transition: none;
+}
+.figure.wg-annotated:hover img {
+  transform: none;
+}
+.wg-pin {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: var(--accent);
+  color: var(--wg-cream);
+  font-family: "Geist Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 3px 10px rgba(15, 58, 50, 0.28);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.wg-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 26px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.wg-legend li {
+  display: flex;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted-d);
+}
+.wg-legend .n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  margin-top: 1px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-family: "Geist Mono", monospace;
+  font-size: 9px;
+  font-weight: 700;
+}
+.wg-legend strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+/* ---------- copy table ---------- */
+.wg-table-wrap {
+  margin: clamp(22px, 3vw, 34px) 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--surface);
+}
+.wg-copy-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.wg-copy-table th {
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+  text-align: left;
+  font-family: "Geist Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-d);
+  font-weight: 600;
+}
+.wg-copy-table td {
+  padding: 14px 15px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.wg-copy-table tr:last-child td {
+  border-bottom: 0;
+}
+.wg-copy-table .old {
+  color: var(--muted-d);
+}
+.wg-copy-table .new {
+  color: var(--ink);
+  font-weight: 650;
+}
+.wg-copy-table .why {
+  color: var(--muted-d);
+}
+.wg-copy-table td:first-child {
+  width: 28%;
+}
+
+/* ---------- quote ---------- */
+.wg-quote {
+  margin: clamp(26px, 3vw, 40px) 0;
+  padding: 4px 0 4px 22px;
+  border-left: 3px solid var(--accent);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.55rem, 3vw, 2.35rem);
+  font-style: italic;
+  line-height: 1.18;
+  color: var(--accent);
+}
+.wg-quote cite {
+  display: block;
+  margin-top: 12px;
+  font-family: "Geist Mono", monospace;
+  font-size: 9.5px;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-d);
+}
+
+/* ---------- callout / aside ---------- */
+.wg-callout {
+  margin: clamp(22px, 3vw, 34px) 0;
+  padding: 17px 19px;
+  border: 1px solid rgba(22, 77, 67, 0.2);
+  border-left: 3px solid var(--accent);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #2f3a34;
+}
+.wg-callout strong {
+  color: var(--accent-ink);
+}
+.wg-callout code,
+.wg-aside code {
+  font-family: "Geist Mono", monospace;
+  font-size: 11.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(15, 58, 50, 0.09);
+}
+.wg-aside {
+  margin: clamp(22px, 3vw, 34px) 0;
+  padding: 17px 19px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #3a372f;
+}
+.wg-aside strong {
+  color: var(--ink);
+}
+.wg-note {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted-d);
+}
+
+/* ---------- CTA map ---------- */
+.wg-cta-map {
+  margin: clamp(24px, 3vw, 38px) 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.wg-cta-row {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  padding: 17px 18px;
+  border-top: 1px solid var(--line);
+}
+.wg-cta-row:first-child {
+  border-top: 0;
+}
+.wg-cta-label .k {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.wg-cta-label small {
+  display: block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted-d);
+}
+.wg-cta-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.wg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: "Source Sans 3", "Geist", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.wg-btn--primary {
+  background: var(--wg-forest);
+  color: var(--wg-cream);
+}
+.wg-btn--ghost {
+  border-color: var(--wg-forest);
+  background: #fff;
+  color: var(--wg-forest);
+}
+.wg-btn--warm {
+  border-color: var(--wg-gold);
+  background: #f2e5c9;
+  color: var(--wg-forest-deep);
+}
+.wg-btn--muted {
+  border-color: var(--line-d);
+  background: var(--panel);
+  color: var(--muted-d);
+}
+.wg-cta-arrow {
+  color: var(--muted-d);
+  font-size: 12px;
+}
+.wg-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border: 1px dashed var(--line-d);
+  border-radius: 999px;
+  font-family: "Geist Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--muted-d);
+}
+.wg-link-pill em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* ---------- button inventory ---------- */
+.wg-inventory {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: clamp(24px, 3vw, 36px) 0;
+}
+.wg-inventory > div {
+  padding: 17px 19px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+}
+.wg-inventory .k {
+  display: block;
+  margin-bottom: 7px;
+  font-family: "Geist Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.wg-inventory p {
+  margin: 0;
+  max-width: none;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #3a372f;
+}
+.wg-inventory strong {
+  color: var(--ink);
+}
+
+/* ---------- mobile pair ---------- */
+.wg-mobile-pair {
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 28px);
+  margin: clamp(24px, 3vw, 38px) 0;
+}
+.wg-mobile {
+  width: min(100%, 320px);
+  flex: none;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(20, 19, 15, 0.09);
+}
+.wg-mobile img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.wg-mobile figcaption {
+  padding: 11px 13px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--muted-d);
+}
+
+/* ---------- system ---------- */
+.wg-given {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: clamp(24px, 3vw, 36px) 0;
+}
+.wg-given-col {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.wg-given-col .k {
+  display: block;
+  margin-bottom: 10px;
+  font-family: "Geist Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.wg-given-col ul {
+  margin: 0;
+  padding-left: 17px;
+}
+.wg-given-col li {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #3a372f;
+}
+.wg-given-col li:last-child {
+  margin-bottom: 0;
+}
+
+.wg-tokens {
+  margin: clamp(24px, 3vw, 38px) 0;
+  padding: clamp(18px, 2.4vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.wg-token-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 0 0 12px;
+}
+.wg-token-head:not(:first-child) {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.wg-token-head .k {
+  font-family: "Geist Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-d);
+}
+.wg-token-head .n {
+  font-family: "Geist Mono", monospace;
+  font-size: 9px;
+  color: var(--muted-d);
+  opacity: 0.7;
+}
+.wg-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+}
+.wg-swatch {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+  background: #fff;
+}
+.wg-swatch .chip {
+  height: 42px;
+  border-bottom: 1px solid var(--line);
+}
+.wg-swatch .meta {
+  padding: 7px 8px 8px;
+}
+.wg-swatch .meta b {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.wg-swatch .meta span {
+  display: block;
+  margin-top: 2px;
+  font-family: "Geist Mono", monospace;
+  font-size: 8px;
+  letter-spacing: 0.03em;
+  color: var(--muted-d);
+}
+.wg-type-samples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 24px;
+}
+.wg-type {
+  padding: 14px 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.wg-type .k {
+  display: block;
+  margin-bottom: 7px;
+  font-family: "Geist Mono", monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-d);
+}
+.wg-type .display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.5rem, 2.7vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.02;
+  color: var(--accent-ink);
+}
+.wg-type .h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--accent-ink);
+}
+.wg-type .h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+.wg-type .eyebrow {
+  font-family: "Source Sans 3", "Geist", sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--wg-teal);
+}
+.wg-type .quote {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--accent-ink);
+}
+.wg-type .body {
+  font-family: "Source Sans 3", "Geist", sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #3a372f;
+}
+.wg-space {
+  display: flex;
+  align-items: end;
+  gap: 7px;
+}
+.wg-space span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: "Geist Mono", monospace;
+  font-size: 8px;
+  color: var(--muted-d);
+}
+.wg-space i {
+  display: block;
+  width: 10px;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent);
+  opacity: 0.8;
+}
+.wg-states {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: clamp(24px, 3vw, 36px) 0;
+}
+.wg-states > div {
+  padding: 17px 19px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.wg-states .k {
+  display: block;
+  width: 100%;
+  margin-bottom: 3px;
+  font-family: "Geist Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.wg-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.wg-status--online {
+  background: #1e5f54;
+  color: #f7f4ea;
+}
+.wg-status--busy {
+  border: 1px solid var(--line-d);
+  background: #fff;
+  color: var(--accent-ink);
+}
+.wg-status--offline {
+  border: 1px solid var(--line-d);
+  background: transparent;
+  color: var(--muted-d);
+}
+
+/* ---------- handoff ---------- */
+.wg-spec {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: clamp(24px, 3vw, 36px) 0;
+}
+.wg-spec-col {
+  padding: 18px 19px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.wg-spec-col h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--accent-ink);
+}
+.wg-spec-col ul {
+  margin: 0;
+  padding-left: 16px;
+}
+.wg-spec-col li {
+  margin: 0 0 7px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #3a372f;
+}
+.wg-spec-col li:last-child {
+  margin-bottom: 0;
+}
+.wg-qa {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.6vw, 30px);
+  margin: clamp(24px, 3vw, 38px) 0;
+  padding: clamp(18px, 2.4vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+}
+.wg-qa .n {
+  flex: none;
+  font-size: clamp(2.6rem, 5.6vw, 4.6rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  color: var(--accent);
+}
+.wg-qa .c {
+  max-width: 48ch;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted-d);
+}
+.wg-deliverables {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+  margin: clamp(22px, 3vw, 34px) 0;
+  border-top: 1px solid var(--line);
+}
+.wg-file {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+}
+.wg-file code {
+  font-family: "Geist Mono", monospace;
+  font-size: 10.5px;
+  color: var(--accent-ink);
+}
+.wg-file span {
+  font-size: 11.5px;
+  color: var(--muted-d);
+  text-align: right;
+}
+
+/* ---------- outcome ---------- */
+.wg-next {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 24px;
+  margin: clamp(22px, 3vw, 34px) 0;
+  padding: 0;
+  list-style: none;
+}
+.wg-next li {
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #3a372f;
+}
+.wg-next strong {
+  color: var(--ink);
+}
+.wg-closing {
+  margin: clamp(30px, 4vw, 50px) 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.55rem, 3.2vw, 2.5rem);
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--accent);
+  max-width: 30ch;
+}
+
+/* ---------- responsive ---------- */
+/* Keep the one-column case layout from being widened by the scrolling TOC. */
+.case-body,
+.case-content,
+.toc {
+  min-width: 0;
+}
+.toc {
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .wg-demo-head {
+    display: block;
+  }
+  .wg-demo-open {
+    margin-top: 14px;
+  }
+  .wg-observations,
+  .wg-goals,
+  .wg-given,
+  .wg-inventory,
+  .wg-states,
+  .wg-spec,
+  .wg-next,
+  .wg-type-samples {
+    grid-template-columns: 1fr;
+  }
+  .wg-two-up {
+    grid-template-columns: 1fr;
+  }
+  .wg-band {
+    grid-template-columns: 28px 1fr auto;
+  }
+  .wg-band .note {
+    grid-column: 2 / -1;
+    grid-row: 2;
+  }
+  .wg-band .tag {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .wg-cta-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .wg-deliverables {
+    grid-template-columns: 1fr;
+  }
+  .wg-mobile-pair {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 720px) {
+  .wg-demo-section {
+    padding: 18px;
+    border-radius: 16px;
+  }
+  .wg-demo-frame {
+    height: 500px;
+  }
+  .wg-demo-note {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .wg-steps-before {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .wg-steps-after {
+    grid-template-columns: 1fr 1fr;
+  }
+  .wg-legend {
+    grid-template-columns: 1fr;
+  }
+  .wg-pin {
+    display: none;
+  }
+  .wg-band {
+    grid-template-columns: 24px 1fr;
+    gap: 8px 10px;
+    padding: 13px 14px;
+  }
+  .wg-band .tag {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: start;
+  }
+  .wg-band .note {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .wg-qa {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .wg-space {
+    gap: 5px;
+  }
+  .wg-space i {
+    width: 7px;
+  }
+  .wg-quote {
+    padding-left: 16px;
+  }
+  .wg-closing {
+    max-width: none;
+  }
+}
+
+/* ---------- collapsible mobile screens ---------- */
+.wg-mobile-details {
+  margin: clamp(24px, 3vw, 38px) 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.wg-mobile-details summary {
+  cursor: pointer;
+  padding: 14px 18px;
+  list-style: none;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.wg-mobile-details summary::-webkit-details-marker {
+  display: none;
+}
+.wg-mobile-details summary::before {
+  content: "+";
+  display: inline-block;
+  width: 18px;
+  font-family: "Geist Mono", monospace;
+  font-weight: 700;
+  color: var(--accent);
+}
+.wg-mobile-details[open] summary::before {
+  content: "−";
+}
+.wg-mobile-details[open] summary {
+  border-bottom: 1px solid var(--line);
+}
+.wg-mobile-details .wg-mobile-pair {
+  margin: 0;
+  padding: 20px 18px;
+}
+
+/* keep the card anatomy at a readable, less tall size */
+.wg-card-figure {
+  max-width: 840px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- case meta: give the five items room ---------- */
+.case-meta.meta-five.wg-meta {
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 48px;
+  width: 100%;
+}
+.case-meta.meta-five.wg-meta .meta-item:nth-child(3) {
+  padding-left: 0;
+}
+@media (max-width: 900px) {
+  .case-meta.meta-five.wg-meta {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+@media (max-width: 560px) {
+  .case-meta.meta-five.wg-meta {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    width: 100%;
+  }
+}
+
+/* ---------- v2: flatter, quieter ---------- */
+.case-cover,
+.figure,
+.figure.wg-annotated,
+.wg-mobile {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.case-cover img,
+.figure img,
+.wg-mobile img {
+  border-radius: 0 !important;
+}
+.figure figcaption,
+.wg-two-up figcaption,
+.wg-mobile figcaption {
+  border-top: 0 !important;
+  background: transparent !important;
+  padding-left: 0;
+  padding-right: 0;
+}
+.wg-before {
+  max-width: 760px;
+}
+.wg-flow,
+.wg-cta-map,
+.wg-tokens,
+.wg-spec-col,
+.wg-given-col,
+.wg-qa,
+.wg-callout,
+.wg-aside,
+.wg-inventory > div,
+.wg-next li,
+.wg-states > div,
+.wg-type,
+.wg-swatch,
+.wg-copy-table,
+.wg-mobile-details {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.wg-spec-col,
+.wg-given-col,
+.wg-inventory > div,
+.wg-next li,
+.wg-states > div {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.wg-inventory,
+.wg-states,
+.wg-next,
+.wg-spec,
+.wg-given {
+  gap: 0 40px;
+}
+.wg-callout,
+.wg-aside {
+  background: transparent;
+  border: 0;
+  border-left: 2px solid var(--accent);
+  padding: 4px 0 4px 16px;
+}
+.wg-qa {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+}
+.wg-type {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.wg-swatch {
+  background: transparent;
+}
+.wg-mobile-details {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.wg-mobile-details .wg-mobile-pair {
+  padding-left: 0;
+  padding-right: 0;
+}
+.wg-mobile-details summary {
+  padding-left: 0;
+  padding-right: 0;
+}
+.wg-prototype-link {
+  margin: 20px 0 0;
+  font-size: 14px;
+}
+.wg-prototype-link a {
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 1px solid currentColor;
+}
+.wg-prototype-link a:hover {
+  opacity: 0.7;
+}
+
+/* UX audit */
+.wg-audit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 48px;
+  margin: 28px 0;
+}
+.wg-audit h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0;
+  color: var(--accent-ink);
+}
+.wg-audit ul {
+  margin: 0;
+  padding-left: 17px;
+}
+.wg-audit li {
+  margin: 0 0 5px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #3a372f;
+}
+.wg-audit li:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 760px) {
+  .wg-audit {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* flat flow steps */
+.wg-steps-before li,
+.wg-steps-after li {
+  border-radius: 0 !important;
+}
+
+/* stakeholder requirements */
+.wg-stakeholders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 48px;
+  margin: 28px 0;
+}
+.wg-stakeholders .k {
+  display: block;
+  margin-bottom: 10px;
+  font-family: "Geist Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.wg-stakeholders ul {
+  margin: 0;
+  padding-left: 17px;
+}
+.wg-stakeholders li {
+  margin: 0 0 5px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #3a372f;
+}
+.wg-stakeholders li:last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 760px) {
+  .wg-stakeholders {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* stakeholder requirements -> combined brief */
+.wg-brief-map {
+  margin: 30px 0 0;
+}
+.wg-brief-inputs {
+  display: grid;
+  grid-template-columns: 1fr 36px 1fr;
+  align-items: stretch;
+}
+.wg-brief-input {
+  padding: 16px 22px 4px 0;
+  border-top: 3px solid var(--wg-teal);
+}
+.wg-brief-input--two {
+  padding: 16px 0 4px 22px;
+  border-top-color: var(--wg-gold);
+}
+.wg-brief-top {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.wg-brief-top .num {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 44px;
+  line-height: 0.8;
+  color: var(--accent);
+}
+.wg-brief-top h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+}
+.wg-brief-input ul {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.wg-brief-input li {
+  display: flex;
+  gap: 9px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #3a372f;
+}
+.wg-brief-input li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-top: 6px;
+  flex: none;
+  background: var(--wg-teal);
+}
+.wg-brief-input--two li::before {
+  background: var(--wg-gold);
+}
+.wg-brief-plus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 28px;
+  color: var(--muted-d);
+}
+.wg-brief-arrow {
+  margin: 2px 0 0;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--accent);
+}
+.wg-brief-output {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 20px;
+  align-items: center;
+  margin-top: 10px;
+  padding: 18px 20px;
+  background: var(--accent);
+  color: var(--wg-cream);
+}
+.wg-brief-output .label {
+  font-family: "Geist Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(247, 244, 234, 0.7);
+}
+.wg-brief-output .items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.wg-brief-output .items span {
+  display: flex;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+.wg-brief-output .items b {
+  margin-top: 2px;
+  font-family: "Geist Mono", monospace;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--wg-gold-lift);
+}
+@media (max-width: 760px) {
+  .wg-brief-inputs {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .wg-brief-plus {
+    display: none;
+  }
+  .wg-brief-input,
+  .wg-brief-input--two {
+    padding: 14px 0 4px;
+  }
+  .wg-brief-output {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .wg-brief-output .items {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+/* stakeholder dialogue */
+.wg-dialogue {
+  margin: 30px 0 0;
+}
+.wg-dialogue-row {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr) 160px;
+  gap: 18px;
+  align-items: center;
+}
+.wg-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.wg-person-label {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-bottom: 6px;
+  font-family: "Geist Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-d);
+  white-space: nowrap;
+}
+.wg-person-label b {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+}
+.wg-person-art {
+  position: relative;
+  width: 160px;
+  height: 200px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.wg-person-art::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  left: 5px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: var(--wg-sage);
+  z-index: 0;
+}
+.wg-person--two .wg-person-art::before {
+  background: #f2e5c9;
+}
+.wg-person-art img {
+  position: relative;
+  z-index: 1;
+  width: 148px;
+  height: auto;
+  display: block;
+}
+.wg-person--two .wg-person-art img {
+  transform: scaleX(-1);
+}
+.wg-bubble {
+  position: relative;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--wg-teal);
+  background: var(--surface);
+}
+.wg-bubble--two {
+  border-top-color: var(--wg-gold);
+}
+.wg-bubble::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+}
+.wg-bubble--one::before {
+  left: -10px;
+  border-right: 10px solid var(--surface);
+}
+.wg-bubble--two::before {
+  right: -10px;
+  border-left: 10px solid var(--surface);
+}
+.wg-bubble ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wg-bubble li {
+  display: flex;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.45;
+  color: #3a372f;
+}
+.wg-bubble li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.wg-bubble li:last-child {
+  padding-bottom: 0;
+}
+.wg-bubble li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin-top: 6px;
+  flex: none;
+  background: var(--wg-teal);
+}
+.wg-bubble--two li::before {
+  background: var(--wg-gold);
+}
+.wg-dialogue-arrow {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--accent);
+}
+.wg-credit {
+  margin: 10px 0 0;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--muted-d);
+}
+@media (max-width: 760px) {
+  .wg-dialogue-row {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .wg-person--one { grid-column: 1; grid-row: 1; }
+  .wg-bubble--one { grid-column: 2; grid-row: 1; }
+  .wg-person--two { grid-column: 1; grid-row: 2; }
+  .wg-bubble--two { grid-column: 2; grid-row: 2; }
+  .wg-person-label {
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 8px;
+    white-space: normal;
+    text-align: center;
+  }
+  .wg-person-label b {
+    font-size: 20px;
+  }
+  .wg-person-art {
+    width: 96px;
+    height: 130px;
+  }
+  .wg-person-art::before {
+    top: 16px;
+    left: 3px;
+    width: 90px;
+    height: 90px;
+  }
+  .wg-person-art img {
+    width: 90px;
+  }
+  .wg-bubble--two::before {
+    left: -10px;
+    right: auto;
+    border-left: 0;
+    border-right: 10px solid var(--surface);
+  }
+}
+
+/* design process */
+.wg-process {
+  display: grid;
+  grid-template-columns: 1fr 26px 1fr 26px 1fr;
+  align-items: stretch;
+  margin: 30px 0 0;
+}
+.wg-process-step {
+  padding: 14px 10px 0 0;
+  border-top: 3px solid var(--accent);
+}
+.wg-process-step .n {
+  display: block;
+  font-family: "Geist Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--muted-d);
+}
+.wg-process-step b {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.wg-process-step small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted-d);
+}
+.wg-process-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted-d);
+  font-size: 14px;
+}
+.wg-why {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 28px 0 0;
+}
+.wg-why > div {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.wg-why .k {
+  display: block;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--accent-ink);
+}
+.wg-why p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted-d);
+}
+@media (max-width: 760px) {
+  .wg-process {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .wg-process-step {
+    padding: 12px 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .wg-process-step:first-child {
+    border-top: 3px solid var(--accent);
+  }
+  .wg-process-arrow {
+    display: none;
+  }
+  .wg-why {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.wg-why + p {
+  margin-top: 24px;
+}
+
+.wg-process + p {
+  margin-top: 24px;
+}
+
+/* design system guideline pages */
+.wg-system-pages {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 22px 0 0;
+}
+.wg-system-pages .figure {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.wg-system-pages .figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.wg-system-pages figcaption {
+  padding: 10px 0 0;
+  border-top: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted-d);
+}
+@media (max-width: 760px) {
+  .wg-system-pages {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+.wg-system-pages + p {
+  margin-top: 24px;
+}
+
+#design > h2 + h3 {
+  margin-top: 16px;
+}
+
+/* happy path user flow */
+.wg-userflow {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  margin: 26px 0 0;
+}
+.wg-userflow-step {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 8px 0 0;
+  border-top: 2px solid var(--wg-teal);
+}
+.wg-userflow-step--commit {
+  border-top-color: var(--wg-gold);
+}
+.wg-userflow-step .n {
+  display: block;
+  font-family: "Geist Mono", monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  color: var(--muted-d);
+}
+.wg-userflow-step b {
+  display: block;
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.3;
+  font-weight: 650;
+}
+.wg-userflow-arrow {
+  display: flex;
+  align-items: center;
+  color: var(--muted-d);
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .wg-userflow {
+    display: block;
+  }
+  .wg-userflow-step {
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+  .wg-userflow-step:first-child {
+    border-top: 2px solid var(--wg-teal);
+  }
+  .wg-userflow-step--commit {
+    border-top-color: var(--wg-gold);
+  }
+  .wg-userflow-arrow {
+    display: none;
+  }
+}
+
+/* consistent vertical rhythm */
+.case-content .case-section > * {
+  margin-top: 0;
+}
+.case-content .case-section p {
+  margin: 0 0 16px;
+}
+.case-content .case-section p:last-child {
+  margin-bottom: 0;
+}
+.case-content .case-section > h2 {
+  margin: 0 0 16px;
+}
+.case-content .case-section > h3 {
+  margin: 40px 0 16px;
+}
+.case-content .case-section > h2 + h3 {
+  margin-top: 14px;
+}
+.case-content .case-section > ul {
+  margin: 0 0 16px;
+}
+.case-content .case-section > ul:last-child {
+  margin-bottom: 0;
+}
+.case-content .case-section .figure,
+.case-content .case-section .wg-flow,
+.case-content .case-section .wg-audit,
+.case-content .case-section .wg-process,
+.case-content .case-section .wg-dialogue,
+.case-content .case-section .wg-userflow {
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+.case-content .case-section .figure:last-child,
+.case-content .case-section .wg-flow:last-child,
+.case-content .case-section .wg-audit:last-child,
+.case-content .case-section .wg-process:last-child,
+.case-content .case-section .wg-dialogue:last-child,
+.case-content .case-section .wg-userflow:last-child {
+  margin-bottom: 0;
+}
+.case-content .case-section .wg-legend {
+  margin: 0 0 24px;
+}
+.case-content .case-section .wg-note {
+  margin: 0 0 16px;
+}
+.case-content .case-section .wg-userflow {
+  margin-bottom: 16px;
+}
+.case-content .case-section .wg-dialogue {
+  margin-bottom: 0;
+}
+
+.case-content .case-section li {
+  line-height: 1.6;
+}
+
+/* workflow label and content placeholders */
+.wg-workflow-label {
+  margin: 28px 0 10px;
+  font-family: "Geist Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-d);
+}
+.case-content .case-section > .wg-workflow-label {
+  margin: 28px 0 10px;
+}
+.wg-placeholder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0 0 24px;
+}
+.wg-placeholder-grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.wg-placeholder {
+  padding: 16px 0 0;
+  border-top: 1px dashed var(--line-d);
+}
+.wg-placeholder .k {
+  display: block;
+  margin-bottom: 6px;
+  font-family: "Geist Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-d);
+}
+.wg-placeholder p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted-d);
+}
+@media (max-width: 760px) {
+  .wg-placeholder-grid,
+  .wg-placeholder-grid.two {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* let body copy use the full case column instead of stopping at 66ch */
+.case-content .case-section p,
+.case-content .case-section ul,
+.case-content .case-section .wg-legend,
+.case-content .case-section .wg-flow-note,
+.case-content .case-section .wg-note,
+.case-content .case-section .wg-placeholder p {
+  max-width: none;
+}
+
+/* audit item numbering and UX impact takeaways */
+.wg-audit h3 {
+  line-height: 1.35;
+}
+.wg-audit h3 .n {
+  margin-right: 6px;
+  font-family: "Geist Mono", monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.case-content .case-section .wg-audit-impact {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.5;
+  color: #3a372f;
+}
+.case-content .case-section .wg-audit-impact strong {
+  color: var(--accent-ink);
+  font-weight: 650;
+}
+.case-content .case-section .wg-audit-summary {
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.6;
+  color: #3a372f;
+}
+
+/* simplified audit items */
+.wg-audit h3 {
+  margin-bottom: 4px;
+}
+.wg-audit-theme {
+  display: block;
+  margin: 0 0 8px;
+  font-family: "Geist Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
