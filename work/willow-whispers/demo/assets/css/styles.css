@@ -1,0 +1,5799 @@
+/* ==========================================================================
+   Willow Whispers - redesign prototype
+   Design system: 5 colours, 7 type styles, one 8pt spacing scale.
+   Structure
+     01. Tokens
+     02. Reset and base
+     03. Typography
+     04. Layout primitives
+     05. Buttons and inputs
+     06. Header and navigation
+     07. Hero
+     08. Topic entry (card draw)
+     09. Consultant list
+     10. Steps
+     11. Pause (breathing)
+     12. Pricing and calculator
+     13. Birthday tarot
+     14. Vetting
+     15. Voices
+     16. FAQ
+     17. Strip and footer
+     18. Booking drawer
+     19. Responsive
+     20. Motion and print
+     21. Consultant detail
+     22. The conversation page
+     23. The booking page
+     24. The written consultation
+     25. Client space
+   ========================================================================== */
+
+/* 01. Tokens --------------------------------------------------------------- */
+:root {
+  /* Colour */
+  --forest: #164D43;
+  --forest-deep: #0F3A32;
+  --teal: #226B70;
+  --sky: #BDDDF0;
+  --cream: #F7F4EA;
+  --cream-deep: #EFEADA;
+  --gold: #A48B59;
+  /* Gold at its designed value is 2.97:1 on cream, so it is decoration only.
+     Text that must be gold uses --gold-ink; gold on forest uses --gold-lift. */
+  --gold-ink: #756137;
+  --gold-lift: #D3B98A;
+  /* --stone is 4.52:1 on cream but only 4.38:1 on the pale sage the pause
+     section and the consultant plates use, so those get a slightly darker
+     tone. */
+  --stone-on-sage: #5C6058;
+  --ink: #22302C;
+  --stone: #6E7168;
+
+  --sky-soft: #E7F0F4;      /* sky at low strength over cream */
+  /* The band under the hero. It used to be --cream-deep, which is the same
+     warm off-white the hero photographs dissolve into, so the curve between
+     them had nothing to be seen against and disappeared. A sage in the same
+     family as the birth section gives the curve something to bite into
+     without turning the pause into a colour event. */
+  --sage: #DDE8DF;
+  --forest-wash: #1B574C;    /* one step up from forest, for panels */
+  --line: rgba(22, 77, 67, 0.14);
+
+  /* Type */
+  --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+
+  /* Space (8pt) */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+  --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  --s9: 96px; --s10: 128px;
+
+  /* Section rhythm. Two values, because a band has only two spacing jobs: how
+     much room it keeps from its neighbours, and how far its title sits above
+     its content. Everything that was scattered across seventeen one-off
+     clamps with different vw factors is expressed through these two. */
+  --band: clamp(64px, 7.2vw, 104px);
+  --head-gap: clamp(32px, 3.4vw, 48px);
+
+  /* Radii */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(22, 48, 43, 0.05), 0 2px 8px rgba(22, 48, 43, 0.05);
+  --shadow-md: 0 2px 6px rgba(22, 48, 43, 0.06), 0 12px 32px rgba(22, 48, 43, 0.10);
+  --shadow-lg: 0 24px 64px rgba(15, 58, 50, 0.18);
+
+  /* Layout */
+  --container: 1180px;
+  --container-narrow: 760px;
+  --gutter: 24px;
+  --head-h: 72px;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* 02. Reset and base ------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--head-h) + 16px);
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 26px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body.is-locked { overflow: hidden; }
+
+img { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; }
+
+a { color: inherit; text-decoration: none; }
+
+ul, ol { list-style: none; margin: 0; padding: 0; }
+p { margin: 0; }
+h1, h2, h3, h4 { margin: 0; font-weight: 500; }
+figure { margin: 0; }
+blockquote { margin: 0; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* `hidden` loses to any class that sets display, which silently renders
+   panels meant to be closed. Make the attribute authoritative once. */
+[hidden] { display: none !important; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px; left: 12px;
+  z-index: 200;
+  padding: 12px 20px;
+  background: var(--forest);
+  color: var(--cream);
+  border-radius: var(--r-sm);
+  transform: translateY(-160%);
+  transition: transform 0.2s var(--ease);
+}
+.skip-link:focus-visible { transform: translateY(0); }
+
+/* 03. Typography ----------------------------------------------------------- */
+.display {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(48px, 7.4vw, 84px);
+  line-height: 1.045;
+  letter-spacing: -0.015em;
+  color: var(--forest);
+}
+
+.h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(32px, 3.6vw, 42px);
+  line-height: 1.14;
+  letter-spacing: -0.008em;
+  color: var(--forest);
+}
+
+.h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.004em;
+  color: var(--forest);
+}
+
+.eyebrow {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: var(--s3);
+}
+.eyebrow--light { color: var(--sky); }
+
+.quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.18;
+  color: var(--forest);
+  text-wrap: balance;
+}
+
+.section__lede {
+  font-size: 19px;
+  line-height: 30px;
+  color: var(--stone);
+  max-width: 62ch;
+}
+
+.section__aside {
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--stone);
+  max-width: 34ch;
+  padding-top: var(--s2);
+}
+
+/* 04. Layout primitives ---------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--band);
+  position: relative;
+  /* Explicit rather than inherited, because the curve above each section is
+     painted in this same colour and needs a value to inherit. */
+  background: var(--cream);
+}
+
+/* The first section keeps its curve. The hero dissolves to the page's own
+   cream, and this band is sage, so the curve reads as a shoreline rather
+   than vanishing into a same-colour join. It was hidden while the hero was
+   still ending in a band, because a masked edge landing on top of a gradient
+   band looks like a cut; now that the wash runs to flat cream before the
+   curve starts, the curve has colour to bite into. */
+.hero + .section {
+  padding-top: clamp(40px, 4.4vw, 72px);
+}
+
+/* 04b. Section curves ------------------------------------------------------
+   Every band reaches up into the one above it along a soft asymmetric
+   shoreline, so no two sections meet on a straight line. The curve is a
+   strip of the section's own colour, masked with an inline SVG path: no
+   file, nothing to fail to load over file://, and it inherits the section's
+   background, so recolouring a section recolours its curve.
+
+   Each path is a pair of long cubic sweeps rather than a polygon. A polygon
+   with five points reads as a fold; a cubic reads as a shoreline.
+
+   The hero is the one band with no curve of its own, because its photograph
+   already carries the edge; the curve that shapes the seam under it belongs
+   to the section below and reaches up into the hero. The footer keeps its
+   own dissolve.                                                   */
+.section::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(clamp(44px, 6vw, 84px) * -1);
+  height: clamp(44px, 6vw, 84px);
+  background: inherit;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  pointer-events: none;
+}
+.section::before {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 84' preserveAspectRatio='none'%3E%3Cpath d='M0 46 C 220 8, 380 66, 620 40 S 1000 10, 1200 44 L1200 84 L0 84 Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 84' preserveAspectRatio='none'%3E%3Cpath d='M0 46 C 220 8, 380 66, 620 40 S 1000 10, 1200 44 L1200 84 L0 84 Z' fill='%23000'/%3E%3C/svg%3E");
+}
+.section--tint::before {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 84' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C 260 70, 460 10, 700 44 S 1040 70, 1200 26 L1200 84 L0 84 Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 84' preserveAspectRatio='none'%3E%3Cpath d='M0 30 C 260 70, 460 10, 700 44 S 1040 70, 1200 26 L1200 84 L0 84 Z' fill='%23000'/%3E%3C/svg%3E");
+}
+.section--calm::before {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 84' preserveAspectRatio='none'%3E%3Cpath d='M0 52 C 200 14, 420 62, 660 34 S 1010 16, 1200 50 L1200 84 L0 84 Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 84' preserveAspectRatio='none'%3E%3Cpath d='M0 52 C 200 14, 420 62, 660 34 S 1010 16, 1200 50 L1200 84 L0 84 Z' fill='%23000'/%3E%3C/svg%3E");
+}
+.section--dark::before {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 84' preserveAspectRatio='none'%3E%3Cpath d='M0 24 C 240 62, 450 14, 690 42 S 1030 58, 1200 22 L1200 84 L0 84 Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 84' preserveAspectRatio='none'%3E%3Cpath d='M0 24 C 240 62, 450 14, 690 42 S 1030 58, 1200 22 L1200 84 L0 84 Z' fill='%23000'/%3E%3C/svg%3E");
+}
+.birth::before {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 84' preserveAspectRatio='none'%3E%3Cpath d='M0 44 C 230 10, 430 60, 670 38 S 1000 12, 1200 46 L1200 84 L0 84 Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 84' preserveAspectRatio='none'%3E%3Cpath d='M0 44 C 230 10, 430 60, 670 38 S 1000 12, 1200 46 L1200 84 L0 84 Z' fill='%23000'/%3E%3C/svg%3E");
+}
+.section--tint { background: var(--sky-soft); }
+.section--calm { background: var(--sage); }
+
+/* The breathing band keeps the calm variant's wave path but not its colour.
+   It is cream now, the same as the page, so the band reads as a pause in the
+   page rather than as a coloured block - and the wave above it is cream
+   reaching up into the hero photograph, which is visible against the picture
+   without any band colour at all.
+
+   The FAQ still uses .section--calm as written, because the footer's arc is
+   painted in the colour of the band above it and needs that sage to be seen. */
+#pause { background: var(--cream); }
+
+/* The calm path's second sweep is shallower than the base one, which reads
+   fine where both sides of the seam are pale bands. Against the hero it does
+   not: the photograph is behind the whole crest, so every degree of the curve
+   is visible, and the shallow sweep turns the middle of the wave into a flat
+   shelf. This seam uses the base path instead - the same shoreline as every
+   other section - so the one wave a reader can actually see is the one the
+   rest of the page is drawn from. */
+#pause::before {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 84' preserveAspectRatio='none'%3E%3Cpath d='M0 46 C 220 8, 380 66, 620 40 S 1000 10, 1200 44 L1200 84 L0 84 Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 84' preserveAspectRatio='none'%3E%3Cpath d='M0 46 C 220 8, 380 66, 620 40 S 1000 10, 1200 44 L1200 84 L0 84 Z' fill='%23000'/%3E%3C/svg%3E");
+}
+
+/* The pause band carries three runs of secondary text that were inheriting
+   --stone, which is 4.52:1 on cream but only 3.95:1 on this sage. The
+   darker variant exists for exactly this, and it measures 5.10:1 here. */
+.section--calm .section__lede,
+.section--calm .breath__count { color: var(--stone-on-sage); }
+
+/* The FAQ band is sage, which is why the footer's arc can be seen against it
+   at all - an arc painted in the same colour as the band it dips out of would
+   be invisible. The panel copy moves to the sage-safe grey for the same
+   reason: --stone is 3.95:1 on this green, --stone-on-sage is 5.10:1. */
+.section--calm .accordion__panel p { color: var(--stone-on-sage); }
+.section--calm .accordion__item { border-color: rgba(22, 77, 67, 0.18); }
+/* The footer's arc is painted in the colour of the band that sits above it,
+   so it inherits nothing and has to be told. The footer is outside <main>,
+   which is why this is a modifier on the footer rather than a sibling
+   selector: .section--calm + .site-foot would never match, because the main
+   element is between them. Pages whose last band is cream fall back to cream
+   and need no rule. */
+
+/* Every section opens with a head, and there are four names for it because
+   the sections were built at different times. They are given one gap here
+   rather than four. Before this, section__head and voices__head differed by
+   4px at the small end, and steps__head and faq__head had no margin at all
+   and relied on whatever the next element happened to carry, so the distance
+   under a section title varied by up to 24px between neighbouring bands. */
+.section__head,
+.steps__head,
+.voices__head,
+.faq__head {
+  margin-bottom: var(--head-gap);
+}
+.section__head--center { text-align: center; max-width: 640px; margin-inline: auto; }
+.section__head--center .section__lede { margin-inline: auto; }
+.section__head--split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--s6);
+  align-items: end;
+}
+
+/* 05. Buttons and inputs --------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: var(--r-pill);
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  text-align: center;
+  transition: background-color 0.22s var(--ease), color 0.22s var(--ease),
+              border-color 0.22s var(--ease), transform 0.22s var(--ease),
+              box-shadow 0.22s var(--ease);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+
+.btn--primary {
+  background: var(--forest);
+  color: var(--cream);
+}
+.btn--primary:hover { background: var(--forest-deep); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--forest);
+  border-color: rgba(22, 77, 67, 0.32);
+}
+.btn--ghost:hover {
+  border-color: var(--forest);
+  background: rgba(22, 77, 67, 0.05);
+}
+
+.btn--light {
+  background: var(--cream);
+  color: var(--forest);
+}
+.btn--light:hover { background: #fff; }
+
+/* Secondary action on a tinted band: light plate, dark type. Distinct from
+   --ghost, which is transparent and only works on cream. */
+.btn--soft {
+  background: #FFFFFF;
+  color: var(--forest);
+  border-color: rgba(22, 77, 67, 0.16);
+}
+.btn--soft:hover {
+  background: var(--forest);
+  color: var(--cream);
+  border-color: var(--forest);
+}
+
+/* "Notify me" - waiting, not buying ---------------------------------------------
+   Trudy and Clarke are both away, so their primary slot holds "Notify me"
+   rather than "Chat now". Drawn as a ghost button it looked identical to the
+   "Written consultation" beside it: two outlined pills, no indication which
+   one is the card's main action. Filling it separates them at a glance.
+
+   The fill is warm rather than green. A second forest button would read as
+   "buy now" and compete with the chat button on the two cards above, and the
+   action is not a purchase - it is leaving an address.
+
+   The fill is the page's own --cream at #F7F4EA, which is the lightest warm
+   tone the site already uses. An earlier version stepped it down to #F2E5C9
+   to gain contrast against the white card, but that is 41 degrees of hue at
+   61% saturation, which lands in khaki and reads as a dirty tint next to the
+   clean white pill beside it. At 45% saturation on 94% lightness the same
+   hue stays a warm off-white.
+
+   That leaves the fill only 1.10:1 against the card, so the outline draws the
+   shape. It is set at 1.69:1, close to the ghost sibling's own hairline
+   (1.78:1) rather than the 3.27:1 gold it used to be - the two buttons are
+   told apart by fill versus no fill, not by one having a heavier border than
+   the other. Forest text on the fill is 8.77:1. */
+.btn--warm {
+  background: var(--cream);
+  color: var(--forest);
+  border-color: #CFC7B0;
+}
+.btn--warm:hover { background: #F2EDDF; border-color: var(--gold); }
+
+.btn--sm { min-height: 44px; padding: 0 20px; font-size: 15px; }
+.btn--block { width: 100%; }
+
+.btn .count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: var(--r-pill);
+  background: rgba(247, 244, 234, 0.18);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.link-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  color: var(--forest);
+  font-weight: 600;
+  font-size: 16px;
+  padding: 6px 2px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.link-quiet:hover { border-color: currentColor; }
+.link-quiet svg { width: 16px; height: 16px; transition: transform 0.22s var(--ease); }
+.link-quiet--arrow:hover svg { transform: translateX(3px); }
+
+.icon-btn {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: var(--r-pill);
+  color: var(--forest);
+  transition: background-color 0.2s var(--ease);
+}
+.icon-btn:hover { background: rgba(22, 77, 67, 0.07); }
+.icon-btn svg { width: 20px; height: 20px; }
+
+.field { margin-bottom: var(--s5); }
+.field--flush { margin-bottom: var(--s4); }
+.field__label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: var(--s2);
+}
+.field__label--inline {
+  display: inline-block;
+  margin: 0 var(--s2) 0 0;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 15px;
+  color: var(--ink);
+}
+.field__hint {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--stone);
+}
+.field__error {
+  font-size: 13px;
+  line-height: 18px;
+  color: #8C3B2E;
+  margin-top: var(--s2);
+  min-height: 0;
+}
+
+.input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  background: #fff;
+  border: 1px solid rgba(22, 77, 67, 0.20);
+  border-radius: var(--r-sm);
+  font-size: 16px;
+  color: var(--ink);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.input::placeholder { color: #9AA096; }
+.input:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(34, 107, 112, 0.16);
+}
+.input--area { padding: 14px 16px; line-height: 24px; resize: vertical; min-height: 88px; }
+.input--short { width: 110px; }
+.input[aria-invalid="true"] { border-color: #8C3B2E; }
+
+.select-wrap { position: relative; }
+.select {
+  appearance: none;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 44px 0 16px;
+  background: #fff;
+  border: 1px solid rgba(22, 77, 67, 0.20);
+  border-radius: var(--r-sm);
+  font-size: 16px;
+  color: var(--ink);
+}
+.select:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(34, 107, 112, 0.16);
+}
+.select__chev {
+  position: absolute;
+  right: 16px; top: 50%;
+  width: 16px; height: 16px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--forest);
+}
+
+.chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.chip {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(22, 77, 67, 0.24);
+  background: transparent;
+  color: var(--forest);
+  font-weight: 600;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease),
+              border-color 0.2s var(--ease);
+}
+.chip:hover { border-color: var(--forest); background: rgba(22, 77, 67, 0.05); }
+.chip[aria-pressed="true"] {
+  background: var(--forest);
+  border-color: var(--forest);
+  color: var(--cream);
+}
+
+.custom-minutes {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--stone);
+  white-space: nowrap;
+}
+.status .dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--stone);
+  box-sizing: border-box;
+  flex: none;
+}
+/* Three availability states, each with its own colour and its own dot shape:
+   a filled teal dot means answer now, a gold half ring means mid-session and
+   back shortly, a hollow grey ring means gone for the day. Shape carries the
+   meaning as well as colour, so it survives a greyscale screen. */
+.status--online { color: var(--teal); }
+.status--online .dot {
+  background: var(--teal);
+  box-shadow: 0 0 0 3px rgba(34, 107, 112, 0.16);
+}
+.status--busy { color: var(--gold-ink); }
+.status--busy .dot {
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(164, 139, 89, 0.20);
+}
+.status--offline { color: var(--stone); }
+.status--offline .dot {
+  background: transparent;
+  border: 1.5px solid #A8ADA2;
+  box-shadow: none;
+}
+.status--away .dot { background: var(--gold); }
+.status--live { color: var(--gold-ink); }
+.status--live .dot {
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(164, 139, 89, 0.18);
+}
+
+/* 06. Header --------------------------------------------------------------- */
+.site-head {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  transition: background-color 0.3s var(--ease), box-shadow 0.3s var(--ease),
+              border-color 0.3s var(--ease);
+  border-bottom: 1px solid transparent;
+}
+.site-head__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s5);
+  min-height: var(--head-h);
+}
+
+.site-head.is-stuck {
+  background: rgba(247, 244, 234, 0.92);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  backdrop-filter: saturate(140%) blur(14px);
+  border-bottom-color: var(--line);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--forest);
+}
+/* The supplied artwork is a stacked lockup: knot above, WILLOW beneath.
+   It is used as-is, never redrawn or re-lettered, and scaled only by height
+   so the aspect ratio is preserved. The wordmark beside it is live text, set
+   in the same serif, so "Whispers" can carry ordinary weight against "Willow". */
+.brand__logo { height: 50px; width: auto; flex: none; }
+.brand__name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.12;
+  letter-spacing: 0.006em;
+  white-space: nowrap;
+  color: var(--forest);
+}
+/* The logo no longer needs a plate. It used to sit on a cream tile because
+   the footer behind it was forest; the footer is cream now, so the tile would
+   be invisible and the logo can use the page. */
+.site-foot .brand__logo {
+  height: 84px;
+  padding: 5px 10px;
+  background: transparent;
+}
+.brand__word {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+.brand--light { color: var(--cream); }
+.brand--light .brand__name { color: var(--cream); }
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--s6);
+}
+.site-nav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--s5);
+}
+.site-nav__list a {
+  font-size: 15px;
+  color: var(--ink);
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.site-nav__list a:hover { border-color: var(--forest); color: var(--forest); }
+/* Two nav entries name a task, not a section, so they open the drawer rather
+   than jumping. They have to look exactly like the anchors beside them: same
+   size, same weight, same underline on hover, so the difference is in what the
+   click does rather than in how the entry is drawn. `background: none` and the
+   inherited font undo the button defaults that would otherwise make them a
+   different species. */
+.site-nav__action {
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.site-nav__action:hover { border-color: var(--forest); color: var(--forest); }
+.site-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding-left: var(--s4);
+  border-left: 1px solid var(--line);
+}
+
+/* An empty seat for the signed-in person's face. It keeps its size whether
+   or not there is a photo, so the nav does not shift when someone signs in. */
+.avatar-chip {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(22, 77, 67, 0.18);
+  background: #FFFFFF;
+  color: var(--teal);
+  overflow: hidden;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.avatar-chip:hover {
+  border-color: var(--forest);
+  background: var(--cream);
+}
+.avatar-chip svg { width: 20px; height: 20px; }
+.avatar-chip img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* The signed-in account menu. The avatar and the name are one button, so a
+   click anywhere on the pair opens the same panel. */
+.account-menu { position: relative; }
+.account-menu__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: 0;
+  color: var(--forest);
+  text-align: left;
+}
+.account-menu__who {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+}
+.account-menu__trigger:hover .account-menu__name { color: var(--teal); }
+.account-menu__name {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.account-menu__chev {
+  width: 14px;
+  height: 14px;
+  color: var(--stone);
+  transition: transform 0.2s var(--ease);
+}
+.account-menu__trigger[aria-expanded="true"] .account-menu__chev {
+  transform: rotate(180deg);
+}
+.account-menu__panel {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 2;
+  min-width: 224px;
+  padding: var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: #fff;
+  box-shadow: var(--shadow-md);
+}
+.account-menu__panel[hidden] { display: none; }
+.account-menu__identity {
+  display: grid;
+  gap: 1px;
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+}
+.account-menu__identity:hover { background: var(--cream); }
+.account-menu__identity-name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.2;
+  color: var(--forest);
+}
+.account-menu__identity-email {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--stone);
+  overflow-wrap: anywhere;
+}
+.account-menu__item {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--forest);
+}
+.account-menu__item:hover { background: var(--cream); }
+.account-menu__item--quiet { color: var(--stone); font-weight: 500; }
+.account-menu__identity + .account-menu__item {
+  margin-top: var(--s1);
+  border-top: 1px solid var(--line);
+}
+
+.nav-toggle {
+  display: none;
+  width: 44px; height: 44px;
+  place-items: center;
+  border-radius: var(--r-pill);
+  color: var(--forest);
+}
+.nav-toggle__bars { display: grid; gap: 5px; width: 20px; }
+.nav-toggle__bars span {
+  display: block;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.24s var(--ease), opacity 0.24s var(--ease);
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars span:first-child { transform: translateY(3.25px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bars span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
+
+/* 07. Hero ----------------------------------------------------------------- */
+.hero {
+  position: relative;
+  padding-top: calc(var(--head-h) + 40px);
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+/* No wash over the photograph. The hero shows the picture as it was shot: the
+   full frame, edge to edge, at its own colour.
+
+   There used to be two gradients here - a bottom one that dissolved the foot
+   of the image into cream for 67% of its height, and a left one that faded the
+   sky out so the headline could sit on flat colour. Both are gone by request.
+   The cost is legibility over the sky: measured on the bare photograph, 22% of
+   the area behind the headline falls under 4.5:1 against --forest. The figure
+   and the sea on the right are the darkest part of the frame, which is where
+   the copy now sits lightest. */
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Keep the figure and the blanket on the right of the frame; the empty sky
+     and coastline on the left are what the copy sits on. */
+  object-position: 78% 50%;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 372px);
+  align-items: end;
+  gap: var(--s8);
+  min-height: min(78vh, 700px);
+  /* The section below paints its curve up into the foot of the hero, and its
+     highest point reaches about 79% of that band - 66px at 84px. This row is
+     end-aligned, so whatever sits lowest in it meets the shoreline first: at
+     48px of padding the availability card landed on the crest of the wave.
+     The curve paints underneath this row rather than over it, because of the
+     z-index above, so nothing is clipped; but a card bisected by a shoreline
+     reads as a collision either way. The padding keeps the content clear of
+     it without touching the hero's height, which is set by min-height. */
+  padding-bottom: clamp(56px, 6.4vw, 92px);
+}
+
+.hero__copy {
+  max-width: 620px;
+  /* The copy block is lifted off the row's baseline, and the reason is the
+     photograph rather than the grid. The headline's last two lines used to land
+     on the seam where the sea meets the headland - a band of saturated blue at
+     3.9:1 against --forest, which fails. Twenty-eight pixels of lift takes the
+     block clear of it, and the tenth-percentile background contrast behind the
+     title goes from 3.91:1 to 6.24:1 with no other change.
+
+     It is a margin rather than align-self: the row is end-aligned, and centre
+     would move the block by however tall the row happens to be at that width,
+     which is the one number here that has to stay fixed. */
+  margin-bottom: 28px;
+  padding-bottom: var(--s4);
+}
+
+/* No shadow on the hero type. It was added while the headline still sat on the
+   sea, and it only moved the tenth percentile from 4.22 to 4.30 - not enough to
+   matter, and it put a soft cream halo around every glyph in the one place on
+   the page where the picture is meant to read unvarnished. Lifting the block
+   off the shoreline solved the actual problem instead. */
+.hero__sub {
+  margin-top: var(--s5);
+  font-size: 19px;
+  line-height: 30px;
+  color: #3C4A44;
+  max-width: 46ch;
+}
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s5);
+  flex-wrap: wrap;
+  margin-top: var(--s6);
+}
+
+/* The line under the two buttons. It is the reassurance that makes "Sign up
+   free" safe to press - joining costs nothing and the rate is visible before
+   any money moves - so it belongs here rather than three sections down on the
+   price card.
+
+   It is cream type, straight on the photograph, with no plate behind it. A
+   faint cream plate was tried first and read as a label stuck onto the hero,
+   which is the one thing this picture should not have.
+
+   Cream was the right tone for the same reason the plate was: the box the
+   sentence occupies runs across blue water on the left and dark olive grass on
+   the right, and dark type has no room on the grass. The shadow is what buys
+   the rest - a soft forest edge under each glyph, which is the same move the
+   footer's copyright makes over its own photograph. */
+/* The line under the two buttons. It is the reassurance that makes "Sign up
+   free" safe to press - joining costs nothing and the rate is visible before
+   any money moves - so it belongs here rather than three sections down on the
+   price card.
+
+   It is cream type, straight on the photograph, with no plate behind it. A
+   faint cream plate was tried first and read as a label stuck onto the hero,
+   which is the one thing this picture should not have.
+
+   The sentence is one line. It needs 359px at 13px, and the copy column is 620
+   on a desktop, so there is room to spare there. On a phone the column is 350
+   and the size comes down with the viewport until it fits; below 340 there is
+   no honest size left, so it is allowed to wrap rather than shrink into
+   illegibility. */
+.hero__note {
+  margin-top: var(--s4);
+  font-size: clamp(11.5px, 3.15vw, 13px);
+  line-height: 19px;
+  color: var(--cream);
+  white-space: nowrap;
+  /* A soft forest edge under each glyph, the same move the footer's copyright
+     makes over its own photograph. Its weight was set by measurement, not by
+     eye: with nothing behind it the line's median sits at 2.97:1, and the
+     weakest columns are the pale grass in the middle of the sentence at
+     2.5:1. A heavier shadow was tried and turned into a dark bar; this one
+     lifts the median clear of 3:1 without staining the picture. */
+  text-shadow: 0 1px 2px rgba(10, 40, 34, 0.7), 0 0 7px rgba(10, 40, 34, 0.5);
+}
+/* Only where the viewport is too narrow for the sentence at any readable size.
+   340 is the point at which the size would have to drop under 11px. */
+@media (max-width: 340px) {
+  .hero__note { white-space: normal; font-size: 12px; }
+}
+
+/* 08. Live availability card */
+.now-card {
+  background: #FFFFFF;
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-md);
+  padding: var(--s5);
+  border: 1px solid rgba(22, 77, 67, 0.06);
+}
+.now-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--s2);
+}
+.now-card__title {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.now-card__list { margin-top: var(--s2); }
+.now-card__row {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  padding: 10px var(--s2);
+  margin-inline: -8px;
+  width: calc(100% + 16px);
+  border-radius: var(--r-sm);
+  text-align: left;
+  transition: background-color 0.2s var(--ease);
+}
+.now-card__row:hover { background: rgba(22, 77, 67, 0.05); }
+/* The circle behind every row avatar. The files are transparent cut-outs, so
+   the ground is painted here rather than baked into the image: `.avatar` is the
+   disc, and the picture inside it is inset so the whole head reads inside the
+   circle instead of being cropped to a face. */
+.avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  border: 1px solid rgba(22, 77, 67, 0.10);
+  background: var(--sky);
+}
+.now-card__meta { display: grid; gap: 1px; min-width: 0; flex: 1; }
+.now-card__name {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--forest);
+}
+.now-card__spec {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--stone);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.now-card__foot {
+  margin-top: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--stone);
+}
+.now-card__foot a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+
+/* The nobody-free state in the hero card. It replaces the list rather than
+   sitting under it: two named people saying "Now" while the count reads zero
+   is a contradiction, and the card is small enough that an empty half would
+   just look like a loading failure.
+
+   The count is set at the same weight as a list row's name so the card keeps
+   its shape when it swaps states - a card that collapses from three rows to
+   one line jumps the headline above it. */
+.now-card__empty { margin-top: var(--s2); }
+.now-card__empty-count {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--forest);
+}
+.now-card__empty-body {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--stone-on-sage);
+  /* Keeps "or" off the end of the first line, where it read as the start of
+     "or explore" dangling into the next row. Balanced breaks are supported in
+     current browsers and simply do nothing elsewhere. */
+  text-wrap: balance;
+}
+.now-card__empty-body a {
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.now-card__empty-body a:hover { color: var(--teal); }
+
+/* 09. Consultant list ---------------------------------------------------------- */
+/* Consultant cards, two or three to a row. A row of wide horizontal rows
+   asked the reader to compare by scrolling back and forth; a grid lets four
+   people sit in one view, which is the actual decision.
+
+   The card holds the three things a chooser needs: who this is, what they are
+   good with, and what it costs. The two paragraphs of biography live on the
+   detail page, because one long pitch would set the height of every card in
+   the row. */
+.consultant-list {
+  display: grid;
+  /* Two across. Three was tried, and four before that, on the reasoning that
+     more cards in one view helps the reader compare. It does not: at three
+     across a card is 361px wide and 671px tall, and four of those stacked
+     into two rows is a wall of card. Two across is the calmer grid.
+
+     Two across also gives a card 574px, which is more than a vertical card
+     needs - it would simply grow taller. So above 1080px the card turns on
+     its side instead, art left and text right, and the height drops from
+     671px to about 420px. See the block at the end of this section.
+
+     A fixed count rather than auto-fit: auto-fit decides from container width
+     alone, which is how four cards ended up three-and-one at 1440px. Counting
+     by item keeps the rows predictable. Two columns hold four cards as two
+     even rows, so no centring rule is needed here any more.
+     The narrower breakpoints in section 19 step this down to one. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s5);
+  align-items: stretch;
+}
+
+.ccard {
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  /* A white card on a near-white section needs more than a hairline border:
+     at 1.16:1 the body of the card and the section read as one surface. The
+     border is stronger and a resting shadow lifts the card off the page, so
+     the edge is legible without the card looking decorated. */
+  border: 1px solid rgba(22, 77, 67, 0.14);
+  border-radius: var(--r-lg);
+  box-shadow: 0 1px 2px rgba(22, 77, 67, 0.04),
+              0 10px 24px -12px rgba(22, 77, 67, 0.16);
+  overflow: hidden;
+  transition: box-shadow 0.24s var(--ease), border-color 0.24s var(--ease),
+              transform 0.24s var(--ease), opacity 0.24s var(--ease);
+}
+.ccard:hover {
+  box-shadow: var(--shadow-md);
+  border-color: rgba(22, 77, 67, 0.20);
+  transform: translateY(-2px);
+}
+.ccard.is-muted { opacity: 0.38; }
+
+/* The whole upper card is one link, so tapping anywhere but the buttons opens
+   the profile. The buttons sit outside it because a button inside an anchor
+   is not valid and swallows its own click. */
+.ccard__link {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  color: inherit;
+}
+
+.ccard__media {
+  position: relative;
+  /* The frame is the card's own white. It holds two things in a column: the
+     circle, and the status chip underneath it. The chip used to be pinned over
+     the circle's lower-left corner, which put it on top of the portrait and
+     made the disc read as something the chip was sitting on rather than beside.
+     The chip is flush left with the circle's own left edge rather than centred
+     under it: the portrait is the thing the eye lands on first, and a chip on
+     that same edge reads as a caption to it. */
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--s2);
+  /* The disc is inset from the frame so the hover zoom has somewhere to go. */
+  padding: 4%;
+}
+/* The circle: pale sky, with the cut-out portrait clipped to it.
+   The disc deliberately does not clip. The art wrapper does, because that is
+   the only thing that has to stay round. */
+.ccard__disc {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: var(--sky);
+}
+.ccard__disc-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 50%;
+  overflow: hidden;
+}
+.ccard__disc-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* The frame is square and the art is square, so cover crops nothing at
+     all. It stays cover rather than contain so a future non-square file
+     still fills the box instead of leaving bars. */
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s var(--ease);
+}
+.ccard:hover .ccard__disc-art img { transform: scale(1.06); }
+
+/* The status sits on the card's own white, under the portrait, so it never
+   overlaps the face and never has to fight the artwork behind it for contrast.
+   Online keeps the dark chip, because it is the one state the page wants to
+   shout. Busy and offline are the quiet states and are drawn on white with a
+   hairline, so they read as a label rather than as one more thing lit up. The
+   two treatments are split in the state rules below.
+
+   The chip is opaque. It used to be 82% forest over a backdrop blur, which was
+   invisible while the portrait sat on a white canvas; set on white its value
+   is now the same everywhere, and the blur would only cost paint. */
+.ccard__status {
+  flex: none;
+  padding: 5px 11px 6px;
+  border-radius: var(--r-pill);
+  background: #1E5F54;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 12px;
+  color: var(--cream);
+}
+/* Busy and offline sit on white instead of the dark ground, which is what the
+   brief asked for and also the right surface: the card's own body is white, so
+   a cream chip would read as a dirty tint against it rather than as a chip.
+   That flips the ink with it. --gold-lift is 1.90:1 on white and the cream
+   text is 1.10:1, so both had to go. They are replaced with the tokens the
+   system already reserves for meaning-bearing text on a light surface,
+   --gold-ink (5.96:1 on white) and --stone-on-sage (6.42:1), which is the
+   same pair the inline .status component uses.
+
+   The surface is opaque, so the backdrop blur inherited from the dark chip
+   would only cost paint. The hairline plus --shadow-sm is what keeps the
+   pill's edge legible when it lands on a light part of the photograph. That
+   hairline is --stone-on-sage rather than --line, because on the two pale
+   portraits the photo is nearly the same value as the chip: pure white sits
+   at 1.27:1 against Clarke's shoulder, so the fill alone cannot show where
+   the pill ends, and --line only reaches 1.06:1 there and disappears
+   entirely. The darker ring measures 4.17:1 against that shoulder, so the
+   outline is what draws the edge on a light photo while the fill draws it on
+   a dark one. */
+.ccard__status.status--busy,
+.ccard__status.status--offline {
+  background: #fff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-color: var(--stone-on-sage);
+  box-shadow: var(--shadow-sm);
+}
+/* Colour is redundant here: shape carries every state on its own, so the
+   three survive greyscale and a colour-blind reader. Online stays filled and
+   keeps the dark chip's own tints. Busy stays filled, and the fill moves to
+   --gold-ink with its label: --gold is 2.97:1 on cream, under the 3:1 a
+   graphic needs before a low-vision reader can see that the dot is filled
+   rather than hollow, which is the whole signal. Offline stays a hollow ring,
+   and its border moves from translucent cream - invisible on cream - to the
+   ink already used for its label, so ring and text agree. */
+.ccard__status.status--online { color: #CDEAE3; }
+.ccard__status.status--online .dot {
+  background: #7FC9BE;
+  box-shadow: 0 0 0 3px rgba(127, 201, 190, 0.22);
+}
+.ccard__status.status--busy { color: var(--gold-ink); }
+.ccard__status.status--busy .dot {
+  background: var(--gold-ink);
+  box-shadow: 0 0 0 3px rgba(117, 97, 55, 0.14);
+}
+.ccard__status.status--offline { color: var(--stone-on-sage); }
+.ccard__status.status--offline .dot {
+  border-color: var(--stone-on-sage);
+}
+.ccard__status .dot { width: 6px; height: 6px; }
+
+.ccard__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: var(--s4) var(--s4) 0;
+}
+.ccard__name {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 25px;
+  line-height: 1.15;
+  color: var(--forest);
+}
+.ccard__skill {
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 17px;
+  /* Reserve two lines. The discipline lists run from one line (Zach) to two
+     (everyone else) at this column width, and one card holding a single line
+     pulled its name, pitch, list and footer a line above its neighbour -
+     measured at 25px offset, which is exactly one skill line plus its leading.
+     A floor of two lines keeps the pair aligned without cropping anyone. */
+  min-height: 34px;
+  color: var(--teal);
+}
+.ccard__pitch {
+  margin-top: var(--s3);
+  font-size: 15px;
+  line-height: 24px;
+  color: #3C4A44;
+  /* Reserve three lines. The pitches run two or three lines depending on the
+     words, and without a floor the label and the list below shift by a line
+     from one card to the next, which is what made the row look misaligned
+     even though every card was the same height. */
+  min-height: 72px;
+}
+/* The part a chooser is actually looking for. Set as small quiet lines rather
+   than a labelled sub-section: at four cards across this is the third block of
+   text in a narrow column, and a heading above it added a fourth visual stop
+   to a card that only needs three. */
+.ccard__helps {
+  margin-top: var(--s3);
+  display: grid;
+  gap: 4px;
+  padding-top: var(--s3);
+  border-top: 1px solid rgba(22, 77, 67, 0.10);
+}
+.ccard__helps li {
+  position: relative;
+  padding-left: 13px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--stone);
+}
+.ccard__helps li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* The rate sits on its own line and the two actions share the line below it.
+
+   They were on one line before, rate left and one button right. Two buttons
+   do not fit beside the rate: at four cards across the footer had 237px of
+   inner width and the pair needs 278px, so one action or the other was always
+   going to be squeezed. Stacking the rate gives the buttons the full width,
+   and the actions stay a pair rather than one filled button and one ghost
+   competing for the same edge. */
+.ccard__foot {
+  display: grid;
+  gap: var(--s3);
+  margin-top: var(--s4);
+  padding: var(--s3) var(--s4) var(--s4);
+  border-top: 1px solid var(--line);
+}
+.ccard__acts {
+  display: flex;
+  gap: var(--s2);
+}
+/* Primary takes the space it needs, secondary takes the rest. Both keep their
+   own text on one line. */
+.ccard__acts .btn { flex: 1 1 auto; padding-inline: var(--s4); white-space: nowrap; }
+.ccard__acts .btn--primary { flex: 1 1 auto; }
+.ccard__rate { line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ccard__amount {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--forest);
+}
+.ccard__unit { display: block; font-size: 12px; color: var(--stone); }
+
+/* The wide card lies on its side -------------------------------------------------
+   Two cards across the container leaves 574px per card. Kept upright at that
+   width the card grows to 671px tall, which is the opposite of what a wider
+   card is for: the art alone becomes a 574x430 slab and four of them fill two
+   screens. Turning it on its side puts the portrait in a fixed 240px column
+   and the reading matter beside it, and the same card comes out about 420px
+   tall - a third less card for the same information.
+
+   The link keeps its own box. `display: contents` on the anchor would let the
+   portrait bleed the full height of the card, but an anchor whose box is
+   removed is dropped from the accessibility tree by some engines, and this
+   link is the only way into the profile page. So the portrait shares the top
+   row with the text and the action bar runs underneath both, which reads as a
+   row rather than as a tile and still gives the buttons 508px to sit in. */
+@media (min-width: 761px) {
+  /* One layout, from a tablet to a wide desktop: portrait in a proportional
+     column, copy beside it, actions on the footer's right.
+
+     The column is proportional rather than fixed because the card ranges from
+     395px to 554px across that span. A fixed 232px column left the narrower
+     cards with a 160px sliver of text. `clamp` holds the portrait between
+     160px and 232px, so it scales down with the card without ever getting so
+     small that the face stops reading. */
+  .ccard__link {
+    display: grid;
+    grid-template-columns: clamp(160px, 42%, 232px) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  /* The portrait column holds the circle and the chip under it. It stretches
+     to the row height so the white frame reaches the card's own edges; the two
+     children centre in whatever height that gives them. */
+  .ccard__media { aspect-ratio: auto; width: 100%; height: 100%; min-height: 264px; }
+  .ccard__body { padding: var(--s5) var(--s5) var(--s5) var(--s4); }
+  /* The three-line floor exists to keep upright cards in a row aligned. Here
+     the cards are stacked in pairs and each pair aligns on its own, so the
+     floor only adds empty space. */
+  .ccard__pitch { min-height: 0; }
+  /* Rate left, actions right: the side card has room for both on one line, and
+     stacking them again would give back the height the side layout won. */
+  .ccard__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s5);
+    padding: var(--s4) var(--s5);
+  }
+  .ccard__acts { flex: 0 0 auto; }
+  .ccard__acts .btn { flex: 0 0 auto; }
+}
+
+.consultant-inline-trust {
+  margin-top: var(--s5);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--stone);
+}
+.consultant-inline-trust a {
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 10. Steps ---------------------------------------------------------------- */
+.steps {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: var(--s8);
+  align-items: start;
+}
+.steps__head .section__lede { margin-top: var(--s4); }
+.steps__list { display: grid; gap: var(--s5); }
+.step {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  column-gap: var(--s4);
+  padding-bottom: var(--s5);
+  border-bottom: 1px solid var(--line);
+}
+.step:last-child { border-bottom: 0; padding-bottom: 0; }
+.step__num {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(22, 77, 67, 0.28);
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--forest);
+}
+.step h3 { padding-top: 4px; }
+.step p {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--stone);
+  max-width: 58ch;
+}
+
+/* 11. Pause ---------------------------------------------------------------- */
+.pause {
+  display: grid;
+  /* The two columns were badly matched in height: a 210px circle plus its
+     label, counter and button came to about 340px against roughly 105px of
+     copy, so the heading sat alongside the empty upper half of the circle and
+     the whole band read as sunk. The copy column now carries the section and
+     the breathing control is a fixed 300px card, which brings the two closer
+     and lets both start on the same line. */
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: clamp(32px, 4.4vw, 72px);
+  /* Both columns start on the same line. The breathing card used to sit in a
+     taller cell and its circle pushed the whole row down; starting them
+     together is what settles the section. */
+  align-items: start;
+}
+.pause__copy .section__lede { margin-top: var(--s4); }
+.pause__aside {
+  margin-top: var(--s5);
+  padding-top: var(--s4);
+  border-top: 1px solid rgba(22, 77, 67, 0.12);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--stone-on-sage);
+  max-width: 38ch;
+}
+
+.breath { text-align: center; }
+.breath__stage {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  /* Smaller than the old 260px. Next to two lines of copy the circle was the
+     tallest thing in the section by a wide margin, which pushed the whole
+     band taller than it needed to be and left it looking bottom-heavy. */
+  max-width: 210px;
+  margin: 0 auto;
+}
+.breath__circle {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, rgba(189, 221, 240, 0.55), rgba(189, 221, 240, 0.06) 70%);
+  transform: scale(0.62);
+  transition: transform 4000ms cubic-bezier(0.37, 0, 0.63, 1);
+  will-change: transform;
+}
+.breath__ring {
+  position: absolute;
+  inset: 8%;
+  border: 1px solid rgba(34, 107, 112, 0.30);
+  border-radius: 50%;
+}
+.breath__ring--inner {
+  inset: 26%;
+  border-color: rgba(34, 107, 112, 0.20);
+}
+.breath.is-in .breath__circle { transform: scale(1); transition-duration: 4000ms; }
+.breath.is-hold .breath__circle { transform: scale(1); transition-duration: 800ms; }
+.breath.is-out .breath__circle { transform: scale(0.62); transition-duration: 5000ms; }
+.breath.is-idle .breath__circle { transform: scale(0.62); transition-duration: 900ms; }
+
+.breath__label {
+  margin-top: var(--s3);
+  font-family: var(--serif);
+  font-size: 23px;
+  line-height: 1.2;
+  color: var(--forest);
+  min-height: 28px;
+}
+.breath__count {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--stone);
+  font-variant-numeric: tabular-nums;
+}
+.breath__actions {
+  margin-top: var(--s4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+}
+.breath--compact .breath__stage { max-width: 190px; }
+.breath--compact .breath__label { font-size: 22px; }
+
+/* 12. Pricing -------------------------------------------------------------- */
+.section--dark {
+  background: var(--forest);
+  color: var(--cream);
+}
+.section--dark .h2 { color: var(--cream); }
+.section--dark .eyebrow { color: var(--sky); }
+
+/* 12. Pricing ---------------------------------------------------------------
+   Three credit packages across, then a promotion strip beneath them. The band
+   sells credit rather than a session: a visitor buys a balance here and spends
+   it later against a reader's per-minute rate, so the packages are counted in
+   credits and priced in dollars with the per-credit rate stated on each.
+
+   The middle package is the one most people take, so it is the only one with a
+   tinted panel. That is a nudge, not a discount badge - the tag above each
+   package already says what the saving is, and two competing signals would
+   make the row harder to compare than it needs to be. */
+.pricing__lede {
+  margin-top: var(--s4);
+  font-size: 18px;
+  line-height: 29px;
+  color: rgba(247, 244, 234, 0.78);
+  max-width: 56ch;
+  margin-inline: auto;
+}
+
+.packages {
+  margin-top: var(--s7);
+  max-width: 1040px;
+  margin-inline: auto;
+}
+.packages__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s4);
+  align-items: stretch;
+}
+
+/* One package. A card rather than a button: the whole unit is information -
+   what it buys, what it costs, what the rate works out at - and only the
+   bottom of it is pressable. */
+.pack {
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border: 1px solid rgba(22, 77, 67, 0.16);
+  border-radius: var(--r-lg);
+  padding: clamp(20px, 2.2vw, 28px);
+  box-shadow: var(--shadow-sm);
+}
+.pack--featured {
+  background: var(--sage);
+  border-color: rgba(22, 77, 67, 0.28);
+}
+.pack__tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--stone-on-sage);
+}
+.pack__credits {
+  margin-top: var(--s3);
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.2;
+  color: var(--forest);
+}
+.pack__amount {
+  display: block;
+  font-size: 46px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.pack__price {
+  margin-top: var(--s2);
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--stone-on-sage);
+  font-variant-numeric: tabular-nums;
+}
+.pack__buy {
+  margin-top: auto;
+  /* Pinned to the foot of the card so the three buttons line up across the
+     row even though the price lines are the same length. */
+  padding-top: 0;
+}
+.pack__buy { margin-top: var(--s5); }
+
+/* The promotion. It sits under the packages because it is a modifier on a
+   purchase rather than a fourth option, and because putting it beside them
+   would make four things to compare instead of three. */
+.promo {
+  margin-top: var(--s5);
+  display: flex;
+  align-items: baseline;
+  gap: var(--s4);
+  flex-wrap: wrap;
+  padding: var(--s4) var(--s5);
+  border: 1px solid rgba(211, 185, 138, 0.42);
+  border-radius: var(--r-md);
+  background: rgba(211, 185, 138, 0.10);
+}
+.promo__eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-lift);
+  white-space: nowrap;
+}
+.promo__text {
+  font-size: 14px;
+  line-height: 22px;
+  color: rgba(247, 244, 234, 0.86);
+  flex: 1 1 320px;
+}
+/* The code is the one thing in this strip a reader has to retype, so it is the
+   one thing set in a monospace face and given its own ground. */
+.promo__code {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: rgba(211, 185, 138, 0.20);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--gold-lift);
+}
+
+.promises {
+  /* A secondary rhythm inside the pricing band, so it takes the head gap
+     rather than a value of its own. Two loose clamps had drifted to 56/7/96
+     and 56/7/88 for what is the same job. */
+  margin-top: var(--head-gap);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s5);
+  padding-top: var(--s6);
+  /* The old rule here used --line-light, cream at 22%, which draws nothing on
+     a cream band: it was written when this sat on a forest panel. */
+  border-top: 1px solid var(--line);
+}
+.promises__title {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--cream);
+  margin-bottom: 6px;
+}
+.promises p {
+  font-size: 15px;
+  line-height: 24px;
+  color: rgba(247, 244, 234, 0.68);
+}
+
+/* 13. Birthday tarot --------------------------------------------------------
+   Stage one is the form and nothing else. Once a date is accepted the form
+   leaves and the pair arrives, so a visitor never has to read a paragraph
+   to find out where to start. The arithmetic is kept for the disclosure at
+   the end: it is there for the people who want it, and invisible to the
+   people who do not.                                                      */
+.birth {
+  background: #EDF2EA;
+}
+
+.birth__intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.16fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 64px);
+}
+
+.birth__photo {
+  margin: 0;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  aspect-ratio: 4 / 5;
+}
+.birth__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* The crop already centres the figure, so this only guards against very
+     tall viewports pulling the frame upward. */
+  object-position: 50% 42%;
+}
+
+.birth__copy { max-width: 52ch; }
+.birth__title { margin-top: var(--s2); }
+.birth__title em {
+  font-style: italic;
+  font-weight: 500;
+}
+.birth__lede {
+  margin-top: var(--s3);
+  font-size: 17px;
+  line-height: 27px;
+  color: var(--stone-on-sage);
+  max-width: 44ch;
+}
+
+.birth__form { margin-top: var(--s5); }
+.birth__field { margin: 0; }
+.birth__row {
+  display: flex;
+  align-items: stretch;
+  gap: var(--s3);
+  flex-wrap: wrap;
+  margin-top: var(--s2);
+}
+.birth__input-wrap {
+  position: relative;
+  flex: 1 1 210px;
+  min-width: 0;
+}
+.input--date {
+  width: 100%;
+  padding-right: 44px;
+  font-variant-numeric: tabular-nums;
+}
+/* Chrome draws its own picker button; the visible affordance is ours, so
+   the native one is made invisible but stays clickable across the field. */
+.input--date::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  opacity: 0;
+  cursor: pointer;
+}
+.birth__cal {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: var(--stone);
+  pointer-events: none;
+}
+.birth__row .btn { flex: 0 0 auto; }
+
+/* Stage two: the result. Centred, because the cards are the answer and the
+   answer should not have to share a line with a form. */
+.birth__stage {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: clamp(28px, 3.4vw, 44px);
+}
+.birth__stage-head { max-width: 46ch; }
+.birth__stage-title {
+  margin-top: var(--s2);
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(30px, 3.4vw, 46px);
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+  color: var(--forest);
+  text-wrap: balance;
+}
+.birth__stage-title:focus { outline: none; }
+.birth__stage-title:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 6px;
+  border-radius: 3px;
+}
+.birth__stage-lede {
+  margin-top: var(--s3);
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--stone-on-sage);
+  font-variant-numeric: tabular-nums;
+}
+
+.birth__pair {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(18px, 3vw, 44px);
+  flex-wrap: wrap;
+}
+
+.bpair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s3);
+  width: clamp(150px, 15vw, 200px);
+}
+.bpair .bcard { width: 100%; }
+
+/* The Destiny card is the turning point the other two move around, so when
+   it exists it sits between them rather than after them. */
+.bpair[data-birth-card-order="personality"] { order: 1; }
+.bpair[data-birth-destiny-wrap] { order: 2; }
+.bpair[data-birth-card-order="soul"] { order: 3; }
+
+.bcard__label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+
+/* The card itself: a real flip, back to front, sized like an object. */
+.bcard {
+  aspect-ratio: 5 / 8;
+  perspective: 1400px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  /* Deal in from below. The class is added per card with a stagger so the
+     pair arrives as two cards rather than one block. */
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  transition: opacity 0.44s var(--ease), transform 0.44s var(--ease);
+}
+.bcard.is-dealt {
+  opacity: 1;
+  transform: none;
+}
+.bcard__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.66s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.bcard[aria-pressed="true"] .bcard__inner { transform: rotateY(180deg); }
+.bcard__face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-md);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-md);
+}
+
+.bcard__face--back {
+  background:
+    radial-gradient(circle at 50% 38%, rgba(164, 139, 89, 0.16), transparent 62%),
+    var(--forest);
+}
+.bcard__frame {
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(211, 185, 138, 0.62);
+  border-radius: calc(var(--r-md) - 4px);
+}
+.bcard__frame::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(211, 185, 138, 0.34);
+  border-radius: calc(var(--r-md) - 7px);
+}
+/* The sigil is the supplied knot rendered as an image and tinted with a
+   filter, rather than a CSS mask. A mask pulls the file through a cross
+   origin request, which the browser blocks on file://, so the sigil vanished
+   whenever the page was opened by double clicking it. */
+.bcard__sigil {
+  width: 46%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.bcard__sigil img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  /* The artwork is dark green; this lifts it to the gold used on the card. */
+  filter: brightness(0) saturate(100%) invert(78%) sepia(24%) saturate(560%)
+          hue-rotate(2deg) brightness(94%) contrast(88%);
+}
+
+.bcard__face--front {
+  transform: rotateY(180deg);
+  /* White rather than cream. Cream on sage is a 1.1:1 difference and the card
+     edge disappears into the section; white holds the shape even before the
+     shadow lands. */
+  background: #FFFFFF;
+  border: 1px solid rgba(164, 139, 89, 0.42);
+  padding: var(--s3);
+  grid-template-rows: auto 1fr auto;
+  align-content: space-between;
+  justify-items: center;
+  row-gap: var(--s2);
+}
+.bcard__num {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--gold-ink);
+  text-transform: uppercase;
+}
+.bcard__glyph {
+  align-self: center;
+  width: 66%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.bcard__glyph svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.bcard__name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.24;
+  text-align: center;
+  color: var(--forest);
+  text-wrap: balance;
+}
+.bcard__hint {
+  margin: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--stone-on-sage);
+  text-align: center;
+  max-width: 24ch;
+  min-height: 36px;
+}
+.bcard:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 6px;
+  border-radius: var(--r-md);
+}
+
+.birth__reveal {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--stone-on-sage);
+}
+
+/* Stage three: the reading. Two short runs of text, side by side on a wide
+   screen, so neither has to be skimmed as a wall. */
+.birth__reading {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  text-align: left;
+  width: min(100%, 860px);
+  padding-top: clamp(20px, 2.4vw, 32px);
+  border-top: 1px solid rgba(22, 77, 67, 0.14);
+}
+.birth__read-kicker {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.birth__read-body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 26px;
+  color: #3C4A44;
+  text-wrap: pretty;
+}
+
+/* Stage four: the ask, and the arithmetic for anyone who wants it. */
+.birth__more {
+  display: grid;
+  justify-items: center;
+  gap: var(--s5);
+  width: min(100%, 860px);
+}
+
+.birth__mail {
+  width: 100%;
+  padding: clamp(24px, 3vw, 38px);
+  border-radius: var(--r-lg);
+  background: var(--cream);
+  border: 1px solid rgba(164, 139, 89, 0.28);
+  text-align: left;
+}
+.birth__mail-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(21px, 2vw, 26px);
+  line-height: 1.2;
+  color: var(--forest);
+}
+.birth__mail-body {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 25px;
+  color: #3C4A44;
+  max-width: 54ch;
+}
+.birth__mail-form {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  flex-wrap: wrap;
+  margin-top: var(--s4);
+}
+.birth__mail-form .input { flex: 1 1 240px; min-width: 0; }
+.birth__mail-form .btn { flex: 0 0 auto; }
+.birth__mail-form .field__error {
+  flex: 1 1 100%;
+  margin: 0;
+  min-height: 0;
+}
+.birth__mail-form .field__error:empty { display: none; }
+.field__error--ok { color: var(--forest); }
+.birth__mail-alt {
+  margin: var(--s3) 0 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--stone);
+}
+.birth__mail-alt a {
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* The disclosure. Deliberately quiet: a summary line, not a heading, so it
+   does not compete with the result above it. */
+.birth__how {
+  width: 100%;
+  border-top: 1px solid rgba(22, 77, 67, 0.14);
+  border-bottom: 1px solid rgba(22, 77, 67, 0.14);
+  text-align: left;
+}
+.birth__how-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: 18px 2px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--forest);
+}
+.birth__how-summary::-webkit-details-marker { display: none; }
+.birth__how-summary:hover { color: var(--teal); }
+.birth__how-summary:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.birth__how-chev {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  color: var(--stone);
+  transition: transform 0.24s var(--ease);
+}
+.birth__how[open] .birth__how-chev { transform: rotate(180deg); }
+.birth__how-body {
+  padding: 0 2px 22px;
+  max-width: 62ch;
+}
+.birth__how-body p {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 25px;
+  color: #3C4A44;
+}
+.birth__how-body p:last-child { margin-bottom: 0; }
+.birth__how-body [data-birth-math] {
+  padding: 12px 16px;
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.66);
+  font-variant-numeric: tabular-nums;
+  color: var(--forest);
+}
+.birth__how-aside { color: var(--stone); }
+.birth__how-aside a {
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.birth__again {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 6px 2px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--stone);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(110, 113, 104, 0.4);
+}
+.birth__again:hover { color: var(--forest); text-decoration-color: currentColor; }
+.birth__again:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* 14. Vetting --------------------------------------------------------------
+   Two cards in deliberate contrast: what the service is, and what it is not.
+   The right hand card is the one that has to be read, so it sits on the tint
+   rather than on white, with a hairline to hold its edges.               */
+.isnot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s5);
+  align-items: stretch;
+  max-width: 1000px;
+  margin-inline: auto;
+}
+.isnot__card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 3.4vw, 44px);
+  border-radius: var(--r-lg);
+}
+.isnot__card--is {
+  background: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+}
+/* Cream-deep on cream is barely a step, so the tinted card needs its border
+   to read as a distinct block rather than a printing error. */
+.isnot__card--isnot {
+  background: var(--cream-deep);
+  border: 1px solid var(--line);
+}
+.isnot__title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(24px, 2.4vw, 30px);
+  line-height: 1.2;
+  color: var(--forest);
+  margin-bottom: var(--s5);
+}
+.isnot__list {
+  display: grid;
+  gap: var(--s4);
+}
+.isnot__list li {
+  position: relative;
+  padding-left: 34px;
+  font-size: 17px;
+  line-height: 26px;
+  color: #2C3A34;
+}
+/* A tick drawn in the box rather than a glyph, so it cannot pick up a font
+   substitution and shift its own baseline. Scoped to the list without the
+   dash modifier, and kept at equal specificity with the dash rule below. */
+.isnot__list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 6px;
+  width: 14px;
+  height: 8px;
+  border-left: 1.6px solid var(--teal);
+  border-bottom: 1.6px solid var(--teal);
+  transform: rotate(-45deg);
+}
+.isnot__list.isnot__list--dash li::before {
+  content: "";
+  left: 0;
+  top: 13px;
+  width: 16px;
+  height: 0;
+  border: 0;
+  border-top: 1.5px solid var(--gold);
+  transform: none;
+}
+.isnot__note {
+  margin-top: var(--s5);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--stone);
+}
+
+/* The invitation to join. Spans the width of both cards above it, which is
+   what makes it read as belonging to the comparison rather than to the page.
+   The ground is one flat colour rather than a gradient. It was a three-stop
+   gradient - sky-soft into a pale green into cream - which read as a wash
+   rather than as a surface, and left the panel's rounded edge as the only
+   thing defining it. The flat tone it settles on is the pale blue that
+   gradient started from, not the deeper sky the portrait circles use. */
+.join {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s5);
+  flex-wrap: wrap;
+  max-width: 1000px;
+  margin: var(--s5) auto 0;
+  padding: clamp(24px, 2.8vw, 34px) clamp(28px, 3.4vw, 44px);
+  border-radius: var(--r-lg);
+  background: var(--sky-soft);
+}
+.join__title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(22px, 2.2vw, 27px);
+  line-height: 1.2;
+  color: var(--forest);
+}
+.join__text {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 23px;
+  /* --stone is 4.30:1 on this pale blue, still under the 4.5:1 a 15px line
+     needs, so the panel keeps the token the system reserves for body text on a
+     light ground. It measures 5.56:1 here. */
+  color: var(--stone-on-sage);
+}
+.join__cta { flex: 0 0 auto; background: rgba(255, 255, 255, 0.55); }
+
+/* 15. Voices --------------------------------------------------------------
+   Three white cards on cream, staggered so the row reads as a conversation
+   rather than a table of endorsements. The gold mark is decoration and the
+   only element that is not text. */
+.voices__head {
+  text-align: center;
+  max-width: 640px;
+  margin-inline: auto;
+}
+.voices__title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(34px, 4.4vw, 50px);
+  line-height: 1.1;
+  color: var(--forest);
+  margin-top: var(--s3);
+}
+.voices__sub {
+  margin-top: var(--s3);
+  font-size: 16px;
+  line-height: 25px;
+  color: var(--stone);
+}
+
+.voices__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s5);
+  align-items: start;
+  max-width: 1080px;
+  margin-inline: auto;
+}
+/* The middle card sits lower, which is what stops three equal cards reading
+   like a spec sheet. Nothing is hidden by it: the offset is one step.
+
+   The offset has to be paid for twice. This card carries `height: 100%`, and
+   a percentage height against an auto-height grid row resolves against the row
+   as if the margin were not there, so the card ended up hanging 48px below the
+   grid's own box while the section's bottom padding was still measured from
+   that box. Nothing showed while the next band was cream, because the wave
+   reaching up into this section was cream too; once the FAQ became sage the
+   wave had a colour and it was drawing across the middle card's foot. The grid
+   gets the 48px back so the section's padding starts below the card, not
+   above it. */
+.voice-card:nth-child(2) { margin-top: var(--s7); }
+
+.voices__grid {
+  /* Room for the one card that is pushed down. Without it the section's
+     padding is measured from the unpushed row and the wave covers the card. */
+  padding-bottom: var(--s7);
+}
+
+.voice-card {
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border-radius: var(--r-lg);
+  padding: clamp(24px, 2.4vw, 32px);
+  box-shadow: var(--shadow-sm);
+  height: 100%;
+}
+.voice-card__mark {
+  display: block;
+  font-family: var(--serif);
+  font-size: 54px;
+  line-height: 0.7;
+  color: var(--gold);
+  margin-bottom: var(--s3);
+  user-select: none;
+}
+.voice-card__quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.52;
+  color: #2C3A34;
+  flex: 1;
+}
+/* Attribution and category sit on one baseline, pinned to the bottom, so the
+   three cards line up even though the quotes differ in length. */
+.voice-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  flex-wrap: wrap;
+  margin-top: var(--s5);
+}
+.voice-card__cite {
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--forest);
+}
+.voice-card__tag {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 6px 11px 7px;
+  border-radius: var(--r-pill);
+  background: var(--sky-soft);
+  color: var(--forest);
+  white-space: nowrap;
+}
+
+/* 16. FAQ ------------------------------------------------------------------ */
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: var(--s8);
+  align-items: start;
+}
+
+.accordion__item { border-bottom: 1px solid var(--line); }
+.accordion__item:first-child { border-top: 1px solid var(--line); }
+.accordion__heading { margin: 0; }
+.accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s5);
+  width: 100%;
+  padding: var(--s5) 0;
+  text-align: left;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.3;
+  color: var(--forest);
+  transition: color 0.2s var(--ease);
+}
+.accordion__trigger:hover { color: var(--teal); }
+.accordion__icon {
+  position: relative;
+  width: 14px; height: 14px;
+  flex: none;
+}
+.accordion__icon::before,
+.accordion__icon::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.26s var(--ease);
+}
+.accordion__icon::after { transform: rotate(90deg); }
+.accordion__trigger[aria-expanded="true"] .accordion__icon::after { transform: rotate(0deg); }
+
+.accordion__panel {
+  padding-bottom: var(--s5);
+  max-width: 62ch;
+}
+.accordion__panel p {
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--stone);
+}
+
+/* 17. Footer ---------------------------------------------------------------
+   Cream, then water. The reference settles it: the link list and the letter
+   sit on flat cream, and a single photograph runs along the foot of the page
+   beneath them, full width.
+
+   That is a different structure from the version this replaces. That one made
+   the photograph the footer's own masked background, with cream dissolving
+   into it from above, which meant the fade's position was a fraction of a
+   height the content decided. It worked, but every new line of copy moved the
+   artwork, and the copyright line had to be padded by a number derived from
+   the mask.
+
+   Here the picture is its own element with its own height, so the geometry is
+   a subtraction rather than a percentage. --foot-water-h is the one number
+   that matters, and both the image and the space reserved for it read from
+   it. Text cannot drift into the water because the text block ends where the
+   image begins.
+
+   The photograph's top edge is cream rather than a hard seam, which is why
+   the join reads as a shoreline without any masking at all. It was measured:
+   the top rows of the file are (248, 244, 233) against this footer's
+   (247, 244, 234).
+
+   One line of type does stand on the picture: the copyright, in white, along
+   the band's foot. It earned the exception by being measured. Cream type over
+   these rows came to 2.4:1 in the worst column, which is why the line is not
+   simply laid on the water - it sits on a soft forest wash that carries it
+   clear of the floor while still letting the stones read through. */
+.site-foot {
+  position: relative;
+  /* The photograph is a strip along the foot of the page, not a panorama.
+     It was 27vw, which at 1440 gave a 389px band and made the whole footer
+     856px tall - one screen of nothing but page furniture. A footer has to
+     read as the page ending rather than as another section, so the band is
+     kept to roughly an eighth of the viewport width. The image is 3.07:1 and
+     is anchored to its bottom right, so cropping the top costs nothing: what
+     is given up is the pale water and the sky, and what stays is the linen
+     and the gold knot. */
+  --foot-water-h: clamp(132px, 13vw, 188px);
+  background: var(--cream);
+  color: var(--forest);
+  padding-top: clamp(40px, 4.2vw, 60px);
+}
+
+/* The arc. The footer closes the page with a single shallow sweep of the
+   band above it, dipping into the footer by 39px at the centre of 1024 in
+   the reference. It is the same construction as .section::before, a masked
+   strip of one colour, but inverted: the sections reach up into the band
+   above them, and here the band above reaches down into the footer.
+
+   Because it is the band above rather than the footer that is painted, the
+   colour cannot be inherited - it has to be the previous band's. --foot-arc
+   carries it, defaults to cream for the pages that end on cream, and the
+   index sets it to the FAQ band's sage.
+
+   Symmetric, unlike the section waves. An arc that is not symmetric stops
+   being an arc and becomes one more shoreline. */
+.site-foot::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  /* The reference dips 39px over a 1024 canvas, which is 3.8% of the width.
+     At 1440 that is 55px, so the strip is sized from the width rather than
+     from a fixed pixel value, and the path is laid out to use nearly all of
+     it: 8 of 56 at each edge, 56 at the centre. */
+  height: clamp(24px, 3.9vw, 58px);
+  background: var(--foot-arc, var(--cream));
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  /* Filled from the top of the strip down to the curve, so the band above
+     occupies a deep wedge at the centre and a shallow lip at either edge. */
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 56' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L1200 0 L1200 8 C 900 56, 300 56, 0 8 Z' fill='%23000'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 56' preserveAspectRatio='none'%3E%3Cpath d='M0 0 L1200 0 L1200 8 C 900 56, 300 56, 0 8 Z' fill='%23000'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Two columns, the letter card narrower than the links. The card is wider
+   than a third because its copy runs to three lines at this width, and a
+   card that is too narrow sets that paragraph as a stack of very short
+   lines, which reads as a form rather than as a letter.
+
+   The card column is 384, which is wider than the 320 it spent a while at. A
+   newsletter invitation is a wide, low block: it wants to read as a row of its
+   own rather than as a tall tile standing beside the links.
+
+   The gap is narrower than the 72px it once was. At that distance the card read
+   as a separate object parked to the right rather than as the other half of the
+   footer, and the reference keeps its card closer to the link column than to
+   the page edge. */
+.site-foot__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(316px, 384px);
+  gap: clamp(24px, 3.2vw, 48px);
+  align-items: start;
+  /* Space between the last line of the disclaimer and the picture. The fade
+     at the top of the band makes the join soft, but soft is not the same as
+     empty: without this the text's last line sits exactly on the band's top
+     edge and relies on the fade to rescue it. */
+  padding-bottom: clamp(28px, 2.6vw, 40px);
+}
+
+/* The wordmark is live text here, not the stacked lockup. The reference sets
+   it as a line of serif at a size that reads as a signature rather than as a
+   logo, and the header already carries the supplied artwork, so repeating the
+   image would say the same thing twice on one page. */
+.site-foot__brand {
+  display: inline-block;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--forest);
+  text-decoration: none;
+}
+.site-foot__brand:hover { color: var(--forest-deep); }
+
+.site-foot--after-sage { --foot-arc: var(--sage); }
+
+/* Two columns of links with no headings over them. The reference has none,
+   and none is right here: every label in the list says what it is, so a
+   "Talk" or "Small print" heading above them only adds a third level of
+   type to a block that reads perfectly well in two. */
+.site-foot__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: var(--s4) clamp(48px, 7vw, 96px);
+  margin-top: clamp(16px, 1.6vw, 22px);
+}
+.site-foot__cols ul { display: grid; gap: 9px; }
+.site-foot__cols a {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--stone-on-sage);
+  transition: color 0.2s var(--ease);
+}
+.site-foot__cols a:hover { color: var(--forest); }
+
+/* The disclaimer was capped at 62ch, which resolved to 370px, and the sentence
+   needed 380 to fit on two lines - a ten-pixel miss that cost the footer a whole
+   line. 62ch is not a legible measure in this face anyway: ch is the width of a
+   zero, and this text is mostly narrow lowercase, so 62ch came out at 370px and
+   the lines were shorter than the count suggested.
+
+   44ch lands the block at 430px on a wide screen and the sentence sets in two
+   lines from 380px up. The cap is what keeps it to two on a desktop while the
+   column is 800 wide; under the stacking breakpoint the column is narrower than
+   the sentence and it takes three, which is the honest outcome when there is no
+   room for two. */
+.site-foot__disclaimer {
+  margin-top: clamp(18px, 2vw, 26px);
+  max-width: min(430px, 100%);
+  font-size: 12px;
+  line-height: 19px;
+  color: var(--stone-on-sage);
+}
+
+/* The letter, as a card on the cream. It sits at the top of the column rather
+   than centred against the link block, because the reference has it starting
+   level with the wordmark: the two columns read as one row.
+
+   The card is a wide, low block - 384 across and about 220 tall. It has been
+   square and it has been a tall tile, and both were worse: a newsletter
+   invitation is a short row of type and a field, and giving it height it does
+   not need makes it the heaviest thing in a footer that is meant to be the
+   page's quiet ending. Its height is its content plus a 26px inset, and no
+   more. */
+.site-foot__news {
+  padding: clamp(20px, 1.9vw, 26px);
+  display: grid;
+  align-content: start;
+  gap: var(--s3);
+  background: #FFFFFF;
+  border-radius: var(--r-lg);
+  /* A cream page and a white card are 1.10:1, so the edge has to come from
+     the shadow. One soft, low-spread shadow rather than a border: a hairline
+     on a card this size reads as a table cell. */
+  box-shadow: 0 1px 2px rgba(22, 77, 67, 0.04),
+              0 14px 34px -20px rgba(22, 77, 67, 0.28);
+}
+.site-foot__letter-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.25;
+  color: var(--forest);
+}
+.site-foot__letter-text {
+  margin-top: 0;
+  font-size: 13px;
+  line-height: 21px;
+  color: var(--stone-on-sage);
+}
+.site-foot__letter-note {
+  margin-top: 0;
+  font-size: 11px;
+  line-height: 17px;
+  color: var(--stone);
+}
+
+.news-form {
+  display: flex;
+  gap: var(--s2);
+  margin-top: var(--s2);
+  flex-wrap: wrap;
+}
+.news-form .input {
+  /* The card's inner width is 268 at its widest, and a 150px basis plus a
+     96px button plus the gap comes to 254, so they sit on one line. At a
+     150 basis they did not quite: the browser's own minimum for a text field
+     pushed the button onto a second row and made the card 40px taller than
+     the column beside it for no reason the reader could see. */
+  flex: 1 1 120px;
+  min-width: 0;
+  min-height: 46px;
+  /* White, so the field reads as a field on the card rather than as a hole. */
+  background: #fff;
+  border-color: rgba(22, 77, 67, 0.22);
+  color: var(--ink);
+}
+/* 4.97:1 against the white field. The lighter grey this started on was
+   3.37:1, which is below the floor for text that has to be read. */
+.news-form .input::placeholder { color: var(--stone); }
+.news-form .input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(34, 107, 112, 0.16);
+}
+.news-form__submit { flex: 0 0 auto; min-height: 46px; padding-inline: var(--s4); }
+.news-form__msg {
+  flex: 1 1 100%;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--stone-on-sage);
+  min-height: 0;
+}
+.news-form__msg:empty { display: none; }
+
+/* The water. Full width, cropped to the band's height rather than scaled to
+   its own aspect ratio. The file is about 3:1 and the band is wider than that
+   on a desktop, so a centred fill would cut the fabric and the gold knot off
+   the bottom, which is the foreground worth seeing. Anchoring to the bottom
+   right keeps that corner intact and lets the stream run off the left, the
+   way the reference crops it. The top edge is the part given up, and it is
+   the part that carries no information: the file is already cream up there.
+
+   A short cream fade sits over the top of the band, the mirror of the one the
+   hero has at its foot. Without it the photograph meets the cream on a dead
+   straight line, which reads as a pasted strip. */
+.site-foot__water {
+  position: relative;
+  height: var(--foot-water-h);
+  overflow: hidden;
+}
+.site-foot__water::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 24%;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--cream), rgba(247, 244, 234, 0));
+}
+.site-foot__water img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right bottom;
+}
+
+/* The copyright, on the picture. There used to be a forest-green wash here,
+   a 136px gradient painted to carry white type over the water: measured across
+   the band's foot, cream type against the brightest rows of the stream came to
+   2.4:1, so the line needed help to be readable at all.
+
+   That wash is gone by request - it read as a green bar across the foot of the
+   photograph, which is the one part of the picture the footer exists to show.
+   What carries the line now is its colour: cream instead of white, and a soft
+   forest shadow under each glyph, the same move the hero's note makes. With
+   the green gone the water reaches the bottom edge of the page.
+
+   The measurement without the wash is asserted in QA, so if the line ever
+   drifts onto a part of the picture it cannot survive, that will fail rather
+   than be found by eye. */
+.site-foot__base {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  /* Left, not centred. The band's content is a photograph of a stream running
+     away to the right, and a centred line sat on the busiest part of it. */
+  padding-block: var(--s5);
+  padding-inline: var(--gutter);
+  text-align: left;
+}
+.site-foot__base p {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--cream);
+  /* With no wash behind it the shadow has to do more of the work, but only at
+     the glyph edges: the line is short now, and it sits over the darker left
+     side of the stream, so it does not need the heavy treatment the hero's
+     note does. */
+  text-shadow: 0 1px 2px rgba(10, 40, 34, 0.7), 0 0 8px rgba(10, 40, 34, 0.45);
+}
+
+@media (max-width: 900px) {
+  /* One column: the links, then the letter, then the water. The letter moves
+     below the links because it is the optional thing here, and a reader who
+     can only see one screen should meet the navigation first. */
+  .site-foot__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 44px);
+  }
+  .site-foot__cols { gap: var(--s4) var(--s5); }
+  .site-foot__news { max-width: 480px; }
+
+  /* The sentence still wants two lines on a phone, and 12px does not fit in
+     350 of width - it sets in three. 11px does, and 11px is where fine print
+     lives anyway. This is the one place the disclaimer's size is decided by
+     the line count rather than the other way round, because the request was
+     two lines and the column is what makes that hard. */
+  .site-foot__disclaimer { font-size: 11px; line-height: 17px; }
+}
+
+@media (max-width: 360px) {
+  /* Two link columns need about 240px: "Cookie settings" is 89 and "Apply as
+     a consultant" is 124, plus a 24px gutter. They were stacking below 560,
+     which turned seven short labels into a 244px column and was most of why
+     the footer ran to 860px on a phone. Stacking is only needed under 360. */
+  .site-foot__cols { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+  .site-foot__cols ul { gap: 10px; }
+  .news-form .input { flex: 1 1 100%; }
+  .news-form__submit { flex: 1 1 100%; }
+  .site-foot__base p { font-size: 11px; line-height: 17px; }
+}
+
+/* Reading a consultant before booking. The facts sit in a plain grid rather
+   than cards, so the page stays quiet and the only button is the next action. */
+.profile__label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.profile__pitch {
+  margin-top: var(--s2);
+  font-size: 17px;
+  line-height: 27px;
+  color: #3C4A44;
+}
+.profile__facts {
+  margin: var(--s5) 0 0;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.profile__facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.profile__facts dt {
+  font-size: 14px;
+  color: var(--stone);
+}
+.profile__facts dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--forest);
+  text-align: right;
+}
+.profile__note {
+  margin-top: var(--s4);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--stone);
+}
+.dstep[data-step="profile"] .btn--block { margin-top: var(--s5); }
+
+/* The other two ways to work with someone. Rows rather than buttons, because
+   they are alternatives of equal standing and the primary action is already
+   above them; stacking three buttons would flatten the hierarchy. */
+.profile__ways {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s4);
+}
+.profile__way {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: #FFFFFF;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.profile__way:hover {
+  border-color: rgba(22, 77, 67, 0.34);
+  background: var(--cream);
+}
+.profile__way-name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--forest);
+}
+.profile__way-meta {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--stone);
+}
+
+/* The letter is the one place the drawer holds a long text, so the field
+   gets room and the count sits under it rather than beside the label. */
+.letter__body { min-height: 200px; }
+.letter__count { margin-top: 6px; font-variant-numeric: tabular-nums; }
+.dstep[data-step="letter"] .btn--block { margin-top: var(--s5); }
+
+/* Choosing a consultant. Same row shape as the hero card so the two feel like
+   one control, but each row is a full-width tap target inside the drawer. */
+.dchoose {
+  display: grid;
+  gap: var(--s2);
+  margin-bottom: var(--s4);
+}
+.dchoose__row {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  padding: 12px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: #fff;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.dchoose__row:hover {
+  border-color: rgba(22, 77, 67, 0.4);
+  background: #FFFEF9;
+}
+.dchoose__row:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+.dchoose__meta { display: grid; gap: 1px; min-width: 0; flex: 1; }
+.dchoose__name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 24px;
+  color: var(--forest);
+}
+.dchoose__spec {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--stone);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 17b. Floating availability dock ------------------------------------------
+   A fixed panel in the bottom right that appears once the hero has scrolled
+   away. It exists because the hero's own availability card is the only place
+   on the page that says who is free, and that card leaves with the hero.
+
+   Three constraints shape the styling:
+
+   The z-index has to sit above the sticky header (100) and below the booking
+   drawer (150). Above the header because the dock is fixed and would
+   otherwise be clipped behind it at the top of the page; below the drawer
+   because the drawer is a modal and nothing may float over a modal.
+
+   Dismissing collapses it to a tab rather than removing it. The obvious
+   implementation - close and never come back - makes the one live presence
+   indicator on the page unreachable for the rest of the session.
+
+   The panel is hidden with `hidden` on the container until the scroll
+   handler runs, so it never flashes on a page that has not scrolled. */
+.dock {
+  position: fixed;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  z-index: 120;
+  /* Flex with end alignment so the collapsed tab sits against the right edge.
+     A fixed 340px container with a 154px tab in it would park the tab at the
+     container's left edge, which reads as floating bottom-left. */
+  display: flex;
+  justify-content: flex-end;
+  width: min(340px, calc(100vw - var(--gutter) * 2));
+  font-family: var(--sans);
+}
+/* Collapsed, the container shrinks to the tab so `right` governs the tab's
+   own edge rather than the invisible panel's. */
+.dock.is-min { width: auto; }
+.dock__panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--s5);
+}
+.dock__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+.dock__title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--forest);
+  margin-right: auto;
+}
+.dock__all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--forest);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.dock__all svg { width: 13px; height: 13px; }
+.dock__all:hover { color: var(--forest-deep); }
+.dock__min {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(22, 77, 67, 0.28);
+  color: var(--forest);
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.dock__min svg { width: 14px; height: 14px; }
+.dock__min:hover { background: rgba(22, 77, 67, 0.07); border-color: var(--forest); }
+
+.dock__count {
+  margin-top: var(--s3);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--stone);
+}
+.dock__body {
+  margin-top: var(--s2);
+  font-size: 14px;
+  line-height: 21px;
+  font-weight: 600;
+  color: var(--forest);
+}
+.dock__body a { text-decoration: underline; text-underline-offset: 3px; }
+
+.dock__list {
+  margin-top: var(--s4);
+  display: grid;
+  gap: 2px;
+}
+.dock__row {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  width: calc(100% + 16px);
+  margin-inline: -8px;
+  padding: 8px;
+  border-radius: var(--r-sm);
+  text-align: left;
+  transition: background-color 0.2s var(--ease);
+}
+.dock__row:hover { background: rgba(22, 77, 67, 0.05); }
+.dock__row img { width: 34px; height: 34px; }
+.dock__row-meta { display: grid; gap: 1px; min-width: 0; flex: 1; }
+.dock__row-name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 19px;
+  color: var(--forest);
+}
+.dock__row-spec {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--stone);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Collapsed. The tab keeps the live dot, so the state is still legible
+   without opening the panel. */
+.dock.is-min .dock__panel { display: none; }
+.dock__tab {
+  display: none;
+  align-items: center;
+  gap: var(--s2);
+  padding: 11px 16px;
+  border-radius: var(--r-pill);
+  background: var(--forest);
+  color: var(--cream);
+  box-shadow: var(--shadow-md);
+  font-size: 14px;
+  font-weight: 600;
+}
+.dock.is-min .dock__tab { display: inline-flex; }
+.dock__tab:hover { background: var(--forest-deep); }
+.dock__tab svg { width: 14px; height: 14px; }
+.dock__tab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-lift);
+}
+/* Nothing is online: the tab states that rather than claiming availability. */
+.dock__tab[data-state="none"] .dock__tab-dot { background: var(--stone); }
+
+/* 18. Booking drawer ------------------------------------------------------- */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+
+.drawer__scrim {
+  background: rgba(15, 40, 35, 0.42);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  animation: fade 0.3s var(--ease);
+}
+.drawer__panel {
+  position: relative;
+  z-index: 1;
+  width: min(480px, 100vw);
+  height: 100%;
+  /* Grid and flex items default to min-height:auto, which lets this panel grow
+     past the viewport whenever a step is tall. The panel then never scrolls,
+     because the scroll area is as tall as its own content. Both need the
+     explicit floor. */
+  min-height: 0;
+  max-height: 100%;
+  background: var(--cream);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  animation: slide-in 0.36s var(--ease);
+}
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slide-in { from { transform: translateX(28px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+.drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--s4) var(--s4) var(--s2) var(--s5);
+  border-bottom: 1px solid var(--line);
+}
+.drawer__step {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.drawer__scroll {
+  padding: var(--s5);
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.drawer__title { font-size: 32px; line-height: 1.14; }
+.drawer__lede {
+  margin-top: var(--s3);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--stone);
+}
+/* Steps that carry no lede must not leave its margin behind. */
+.drawer__lede:empty { display: none; }
+.drawer__consultant {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) 0 var(--s4);
+  margin-bottom: var(--s4);
+  border-bottom: 1px solid var(--line);
+}
+.avatar--lg { width: 56px; height: 56px; }
+.drawer__consultant-name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--forest);
+}
+.drawer__consultant-meta {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--stone);
+  font-variant-numeric: tabular-nums;
+}
+.drawer__fine {
+  margin-top: var(--s3);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--stone);
+  text-align: center;
+}
+.drawer__fine a { text-decoration: underline; }
+
+.dsum {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: var(--s3) var(--s4);
+  margin-bottom: var(--s4);
+}
+.dsum__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  font-size: 15px;
+  color: var(--stone);
+}
+.dsum__row strong {
+  font-family: var(--serif);
+  font-size: 24px;
+  color: var(--forest);
+  font-variant-numeric: tabular-nums;
+}
+.dsum__note {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--teal);
+}
+
+/* The refund promise. Two short lines rather than one paragraph, because the
+   second is the part people are actually scanning for. */
+.promise {
+  margin-top: var(--s4);
+  padding: var(--s4);
+  border-radius: var(--r-md);
+  background: rgba(34, 107, 112, 0.06);
+  border: 1px solid rgba(34, 107, 112, 0.14);
+}
+.promise__line {
+  font-size: 14px;
+  line-height: 21px;
+  color: #2C3A34;
+}
+.promise__line + .promise__line { margin-top: 6px; }
+.promise__line:first-child { font-weight: 600; color: var(--forest); }
+.promise--session { margin-bottom: var(--s4); }
+
+/* Follow-on rows in a multi-row summary: same shape, quieter figure, and a
+   little air above so the first row still reads as the headline. */
+.dsum__row--plain { margin-top: 10px; }
+.dsum__row--plain strong { font-size: 19px; }
+
+.oauth { display: grid; gap: var(--s2); }
+.oauth__icon { width: 18px; height: 18px; }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin: var(--s4) 0;
+  font-size: 13px;
+  color: var(--stone);
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* The chat component, shared with session.html ---------------------------------
+   The conversation used to live inside the drawer as its last step, then in a
+   waiting step that handed over to session.html. It is a page now, reached
+   straight from signing in, because a chat needs the height of the window and
+   somewhere to go afterwards - and because a breath exercise between a
+   decision and its result is a third screen where the visitor expected two.
+
+   Only the shapes live here. session.html sets the box each piece sits in. */
+.chat__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--s3);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--s3);
+}
+.chat__timer {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--stone);
+}
+.chat__log {
+  display: grid;
+  gap: var(--s2);
+  overflow-y: auto;
+  padding-bottom: var(--s3);
+}
+.bubble {
+  max-width: 84%;
+  padding: 11px 15px;
+  border-radius: 16px;
+  font-size: 15px;
+  line-height: 23px;
+}
+.bubble--in {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-bottom-left-radius: 5px;
+  justify-self: start;
+  color: var(--ink);
+}
+.bubble--out {
+  background: var(--forest);
+  color: var(--cream);
+  border-bottom-right-radius: 5px;
+  justify-self: end;
+}
+.chat__form {
+  display: flex;
+  gap: var(--s2);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+}
+.chat__form .input { flex: 1; min-height: 44px; }
+/* On a phone the word "Send" costs the input about 60px of room, and at 390px
+   that is the difference between reading the placeholder and seeing it cut
+   off. Below 560px the button becomes its arrow, which is unambiguous in
+   context and keeps the whole prompt visible. The word stays in the markup
+   for screen readers. */
+.chat__send-icon { display: none; width: 18px; height: 18px; }
+@media (max-width: 560px) {
+  .chat__send {
+    flex: 0 0 auto;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+  .chat__send-label {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .chat__send-icon { display: block; }
+}
+
+/* 19. Responsive ----------------------------------------------------------- */
+@media (max-width: 1080px) {
+  .hero__inner { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: var(--s6); }
+  /* Stacked, the copy and the card run down the page and the hero is however
+     tall they make it. The curve above the pause still reaches up into the
+     foot of it, so the last stretch has to be flat cream: the old version
+     only reached full cream at 100%, which left the curve sitting on a
+     part-transparent photograph and showed the picture through the wave. */
+  .hero__media::after {
+    background:
+      linear-gradient(180deg,
+        rgba(247, 244, 234, 0.72) 0%,
+        rgba(247, 244, 234, 0.55) 42%,
+        rgba(247, 244, 234, 0.94) 72%,
+        var(--cream) 86%,
+        var(--cream) 100%);
+  }
+  .now-card { max-width: 420px; }
+  /* Two across is now the base grid, so this breakpoint only has to catch the
+     card that used to be three wide. Nothing to override here. */
+  .packages { max-width: none; }
+  /* Two across, with the third on its own row. Three cards at 390 are 108px
+     wide each, which breaks "A first conversation" onto three lines and makes
+     the savings tags unreadable. */
+  .packages__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .promises { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6); }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .pause { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .birth__intro-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+  .birth__photo { aspect-ratio: 16 / 10; }
+  .birth__reading { grid-template-columns: minmax(0, 1fr); }
+  .faq { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+}
+
+@media (max-width: 860px) {
+  :root { --gutter: 20px; }
+
+  .nav-toggle { display: grid; }
+  .site-nav {
+    position: fixed;
+    inset: var(--head-h) 0 auto 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+    padding: var(--s4) var(--gutter) var(--s5);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-12px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.24s var(--ease), transform 0.24s var(--ease), visibility 0.24s;
+  }
+  .site-nav.is-open { opacity: 1; transform: translateY(0); visibility: visible; }
+  .site-nav__list { flex-direction: column; align-items: stretch; gap: 0; }
+  .site-nav__list a {
+    display: block;
+    padding: var(--s3) 0;
+    font-size: 17px;
+    border-bottom: 1px solid var(--line);
+  }
+  /* The task entries sit in the same stack, so they have to take the same
+     block treatment as the anchors around them. */
+  .site-nav__action {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: var(--s3) 0;
+    font-size: 17px;
+    border-bottom: 1px solid var(--line);
+  }
+  .site-nav__actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--s3);
+    padding: var(--s4) 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    margin-top: var(--s4);
+  }
+  .site-nav__actions .btn { width: auto; }
+  .site-nav__actions .link-quiet { justify-content: flex-start; }
+  .account-menu { width: 100%; }
+  .account-menu__trigger { width: 100%; justify-content: space-between; }
+  .account-menu__panel {
+    position: static;
+    margin-top: var(--s2);
+    min-width: 0;
+    box-shadow: none;
+  }
+
+  .hero { padding-top: calc(var(--head-h) + 24px); }
+  .hero__media img { object-position: 68% 42%; }
+  .hero__sub { font-size: 17px; line-height: 28px; }
+
+  .section__head--split { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+  .section__aside { max-width: none; padding-top: 0; }
+
+  .ccard__name { font-size: 23px; }
+  .isnot { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+  .join { flex-direction: column; align-items: flex-start; }
+  .join__cta { width: 100%; }
+  .voices__grid { grid-template-columns: minmax(0, 1fr); }
+  /* Stacked, the offset is just a gap nobody asked for. */
+  .voice-card:nth-child(2) { margin-top: 0; }
+  .packages { max-width: none; }
+  .packages__list { gap: var(--s3); }
+  .pack { padding: var(--s4); }
+  .pack__amount { font-size: 34px; }
+  .promo { flex-direction: column; align-items: flex-start; gap: var(--s2); }
+  /* The 320px basis belongs to the row layout; in a column it becomes 320px
+     of height and leaves the promo card mostly empty. */
+  .promo__text { flex: 0 1 auto; }
+
+  .drawer { grid-template-columns: 1fr; align-items: end; }
+  .drawer__panel {
+    width: 100%;
+    height: auto;
+    max-height: 92vh;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
+    animation: sheet-in 0.34s var(--ease);
+  }
+  @keyframes sheet-in { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .drawer__scrim { position: absolute; inset: 0; }
+}
+
+@media (max-width: 760px) {
+  /* One card per row, and the card keeps the side-by-side shape.
+
+     Stacked, a phone card is 699px tall with a 350px portrait filling the top
+     - exactly the "card is too big, the head is too big" problem the wider
+     cards were turned on their side to remove. Portrait beside the copy brings
+     the same card to about 480px. */
+  .consultant-list { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+  .ccard__link { display: grid; grid-template-columns: 132px minmax(0, 1fr); }
+  /* The column holds the circle and the chip under it, so it is no longer a
+     square: a fixed square would squeeze the disc to make room for the chip.
+     The width is fixed and the height comes from the content, top-aligned
+     against the copy. */
+  .ccard__media {
+    width: 132px;
+    height: auto;
+    aspect-ratio: auto;
+    align-self: start;
+  }
+  .ccard__body { padding: var(--s4) var(--s4) var(--s4) var(--s3); }
+  .ccard__pitch { min-height: 0; }
+  /* Two buttons do not fit across the remaining width, so each takes a line. */
+  .ccard__acts { flex-direction: column; }
+  .ccard__acts .btn { flex: 0 0 auto; width: 100%; }
+  .display { font-size: clamp(38px, 11vw, 48px); line-height: 1.08; }
+  .hero__actions { gap: var(--s4); }
+  .hero__actions .btn { width: 100%; }
+  .hero__actions .link-quiet { align-self: flex-start; }
+  .now-card { padding: var(--s4); }
+  .now-card__row { padding: 9px var(--s2); }
+
+
+  .promises { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+
+  .breath__stage { max-width: 200px; }
+  .breath__label { font-size: 22px; }
+
+  .accordion__trigger { font-size: 19px; padding: var(--s4) 0; }
+
+  /* Birthday tarot stacks: photo, then the copy, then the pair underneath,
+     so the input and its button stay within one screen width. */
+  .birth__photo { aspect-ratio: 16 / 10; }
+  .birth__reading { text-align: left; }
+  .birth__mail-form .btn { flex: 1 1 100%; }
+  .birth__row .btn { flex: 1 1 100%; }
+}
+
+/* 20. Motion and print ----------------------------------------------------- */
+
+/* 21. Consultant detail ----------------------------------------------------
+   One page per person. The action card is sticky on desktop and follows the
+   reader down the page, because the decision point moves as they read.     */
+.detail-page .site-head {
+  position: sticky;
+  background: rgba(247, 244, 234, 0.92);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  backdrop-filter: saturate(140%) blur(14px);
+  border-bottom-color: var(--line);
+}
+.detail { padding-top: var(--s6); padding-bottom: var(--s9); }
+
+.crumb {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: 13px;
+  color: var(--stone);
+  margin-bottom: var(--s6);
+}
+.crumb a { color: var(--teal); }
+.crumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.detail__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+  grid-template-areas:
+    "identity aside"
+    "bio      aside";
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.detail__identity { grid-area: identity; }
+.detail__bio { grid-area: bio; }
+.detail__aside { grid-area: aside; position: sticky; top: calc(var(--head-h) + 24px); }
+
+.detail__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s5);
+  margin-bottom: var(--s5);
+}
+/* The detail page portrait. The file is a transparent cut-out, so the blue is
+   the frame's own colour here; `contain` keeps the whole head inside the
+   circle rather than cropping it the way a `cover` fit of a square photo did. */
+.detail__photo {
+  width: 128px; height: 128px;
+  border-radius: 50%;
+  object-fit: contain;
+  flex: 0 0 auto;
+  background: var(--sky);
+}
+.detail__name {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(34px, 4vw, 46px);
+  line-height: 1.06;
+  color: var(--forest);
+}
+.detail__role {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--stone);
+}
+/* The same disciplines the card summarises in one line. Set as tracked small
+   caps here so it reads as a set of skills, not a sentence. */
+.detail__skill {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 18px;
+  color: var(--teal);
+}
+.detail__status { margin-top: var(--s3); }
+
+.detail__helps {
+  display: grid;
+  gap: var(--s2);
+  max-width: 62ch;
+}
+.detail__helps li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 17px;
+  line-height: 27px;
+  color: #2C3A34;
+}
+.detail__helps li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.detail__pitch {
+  font-family: var(--serif);
+  font-size: clamp(20px, 2.2vw, 25px);
+  line-height: 1.42;
+  color: #2C3A34;
+  max-width: 40ch;
+  padding-bottom: var(--s5);
+  border-bottom: 1px solid var(--line);
+}
+
+.detail__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s4);
+  margin: var(--s5) 0 0;
+  padding: var(--s4) var(--s5);
+  background: var(--cream-deep);
+  border-radius: var(--r-md);
+}
+.detail__facts dt {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--stone);
+  margin-bottom: 4px;
+}
+.detail__facts dd {
+  margin: 0;
+  font-size: 16px;
+  color: var(--forest);
+}
+.detail__section { margin-top: var(--s7); }
+.detail__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: var(--s3);
+}
+.detail__prose {
+  font-size: 17px;
+  line-height: 29px;
+  color: #2C3A34;
+  max-width: 62ch;
+}
+.detail__prose + .detail__prose { margin-top: var(--s4); }
+
+.detail__quote {
+  border-left: 2px solid var(--gold);
+  padding-left: var(--s5);
+}
+.detail__quote blockquote {
+  font-family: var(--serif);
+  font-size: clamp(19px, 2vw, 23px);
+  line-height: 1.5;
+  color: var(--forest);
+}
+.detail__quote figcaption {
+  margin-top: var(--s3);
+  font-size: 14px;
+  color: var(--stone);
+}
+
+.action-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: clamp(24px, 2.6vw, 32px);
+  box-shadow: var(--shadow-md);
+}
+.action-card__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.action-card__title {
+  font-family: var(--serif);
+  font-size: 26px;
+  line-height: 1.2;
+  color: var(--forest);
+  margin-top: 4px;
+}
+.action-card__rate {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: var(--s4) 0 var(--s4);
+}
+.action-card__amount {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 30px;
+  color: var(--forest);
+  font-variant-numeric: tabular-nums;
+}
+.action-card__unit { font-size: 14px; color: var(--stone); }
+.action-card__fine {
+  margin-top: var(--s3);
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--stone);
+}
+.action-card__fine--last {
+  margin-top: var(--s4);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.action-card__label {
+  margin: var(--s5) 0 var(--s3);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.action-card__alt {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 12px 14px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: #fff;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.action-card__alt + .action-card__alt { margin-top: var(--s2); }
+.action-card__alt:hover { border-color: rgba(22, 77, 67, 0.34); background: var(--cream); }
+.action-card__alt-name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--forest);
+}
+.action-card__alt-meta { font-size: 13px; color: var(--stone); }
+
+@media (max-width: 900px) {
+  /* One column, in reading order: who this is, what it costs, then the long
+     read. A price and a button for a person whose name has not appeared yet
+     is the fastest way to make a page feel like an advert. */
+  .detail__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "identity"
+      "aside"
+      "bio";
+    grid-template-rows: auto;
+    row-gap: 0;
+  }
+  .detail__aside { position: static; }
+
+  .detail { padding-top: var(--s5); }
+  .detail__head { gap: var(--s4); margin-bottom: var(--s4); }
+  .detail__photo { width: 96px; height: 96px; }
+  .detail__pitch { padding-bottom: var(--s4); }
+  .detail__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); padding: var(--s3) var(--s4); }
+  .detail__facts dd { font-size: 15px; }
+  .action-card { margin-top: var(--s5); }
+  .detail__section { margin-top: var(--s6); }
+}
+/* 22. The conversation page ------------------------------------------------
+   The chat is the one part of the booking flow that is a page rather than a
+   step in the drawer. A conversation wants the height of the window, room
+   for the messages already sent, and somewhere to go afterwards; a 520px
+   panel gives none of those, and the drawer's own scroll box would put the
+   input below the fold as soon as two replies arrived.
+
+   The layout is the drawer's chat component, given room: the same bubbles,
+   the same live status, the same refund promise. What changes is the meter,
+   which only makes sense when the visitor can keep the page open for a while.
+
+   A fixed head height is assumed here for the same reason the rest of the
+   site assumes it - --head-h is the one number every page agrees on. */
+.session {
+  padding-top: calc(var(--head-h) + clamp(28px, 3.4vw, 48px));
+  padding-bottom: var(--s8);
+}
+.session__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  grid-template-areas:
+    "head head"
+    "panel foot";
+  gap: var(--s6) var(--s7);
+  align-items: start;
+  max-width: 1020px;
+}
+.session__head { grid-area: head; max-width: 640px; }
+.session__title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(30px, 3.6vw, 42px);
+  line-height: 1.12;
+  color: var(--forest);
+  margin-top: var(--s2);
+}
+.session__lede {
+  margin-top: var(--s2);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--stone-on-sage);
+}
+
+/* The conversation itself. It holds the window's height rather than the
+   content's, so the log can grow without the input moving down the screen. */
+.session__panel {
+  grid-area: panel;
+  display: flex;
+  flex-direction: column;
+  min-height: min(62vh, 560px);
+  padding: var(--s5);
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: 0 1px 2px rgba(22, 77, 67, 0.04),
+              0 12px 28px -16px rgba(22, 77, 67, 0.18);
+}
+.chat__who {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+.chat__name {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.2;
+  color: var(--forest);
+}
+.chat__meta { font-size: 13px; color: var(--stone); }
+.chat__state {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+.chat__timer {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--forest);
+}
+
+/* The log takes the space the panel has left, so a long conversation scrolls
+   inside the card and the form stays where it was put. */
+.session__panel .chat__log {
+  flex: 1 1 auto;
+  min-height: 180px;
+  max-height: none;
+  align-content: start;
+  padding-block: var(--s3);
+  margin: 0;
+  list-style: none;
+}
+.session__panel .chat__form { margin-bottom: 0; }
+.chat__fine {
+  margin-top: var(--s3);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--stone);
+}
+
+/* The meter and the promises. The meter is the reason this is a page: a
+   running total is only fair if the visitor can watch it. */
+.session__foot {
+  grid-area: foot;
+  position: sticky;
+  top: calc(var(--head-h) + var(--s5));
+}
+.meter {
+  padding: var(--s4);
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+.meter__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.meter__row + .meter__row { margin-top: 6px; }
+.meter__label { font-size: 13px; color: var(--stone-on-sage); }
+.meter__amount {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 20px;
+  color: var(--forest);
+  font-variant-numeric: tabular-nums;
+}
+.meter__row--quiet { font-size: 13px; color: var(--stone-on-sage); }
+.meter__row--quiet span:last-child { font-variant-numeric: tabular-nums; }
+/* Spent means the reserved minutes are gone and the conversation stopped
+   itself. The meter says so in the same place the total was, rather than
+   leaving a number that has stopped meaning anything. */
+.meter.is-spent {
+  background: #FFFFFF;
+  border-color: var(--gold-ink);
+}
+.meter.is-spent .meter__amount { font-size: 15px; line-height: 1.35; color: var(--gold-ink); }
+
+.session__foot .promise { margin-top: var(--s5); }
+.session__foot .promise__line { font-size: 14px; line-height: 22px; }
+.session__foot .btn--block { margin-top: var(--s5); }
+
+/* The receipt, once the conversation stops. It replaces the live view rather
+   than sitting under it, so there is no doubt about whether the meter is
+   still running. */
+.session__ended { max-width: 540px; }
+.session__ended .session__title { margin-bottom: var(--s5); }
+.session__note {
+  margin-top: var(--s4);
+  font-size: 15px;
+  line-height: 25px;
+  color: var(--stone-on-sage);
+}
+.session__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  margin-top: var(--s6);
+}
+
+@media (max-width: 900px) {
+  /* One column, and the meter goes under the conversation rather than beside
+     it. The promises ride with the meter because they are read at the same
+     moment - just before the visitor decides whether to keep going. */
+  .session__inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "panel"
+      "foot";
+    gap: var(--s5);
+    max-width: 640px;
+  }
+  /* The conversation takes the rest of the first screen. Below a fixed height
+     it stops being a conversation and becomes a preview of one: two bubbles
+     and a scrollbar. `svh` follows the visible viewport on a phone, so the
+     input does not sit under the browser's own chrome. */
+  .session__panel {
+    min-height: min(72svh, 620px);
+  }
+  .session__panel .chat__log { max-height: none; }
+  .session__foot { position: static; }
+  .session__actions .btn { flex: 1 1 auto; }
+}
+
+@media (max-width: 560px) {
+  .session__panel { padding: var(--s4); }
+  .chat__state { gap: var(--s2); }
+  /* The status pill and the timer would wrap under the name at this width,
+     so the head becomes two rows instead of trying to hold three things. */
+  .session__panel .chat__head { flex-wrap: wrap; gap: var(--s3); }
+  .session__actions .btn { flex: 1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .breath__circle { transform: none !important; }
+}
+
+/* 23. The booking page -----------------------------------------------------
+   Three questions, in the order a visitor asks them: who, when, and what have
+   I already arranged. The first is a row of faces, the second is a schedule
+   beside the person it belongs to, and the third is a list at the bottom that
+   stays quiet until there is something in it.
+
+   Time is the hard part. A reader in Seoul and a visitor in Toronto cannot
+   both mean 20:00 by the same clock, so every time here is rendered in the
+   visitor's chosen zone and the zone is named rather than assumed. */
+
+.book-page { background: var(--cream); }
+
+/* The header is fixed and transparent here, as it is on the conversation
+   page, so the page has to clear --head-h itself. The old 28-44px top
+   padding put the eyebrow and the h1 underneath the nav. */
+.book {
+  padding-top: calc(var(--head-h) + clamp(28px, 3.4vw, 48px));
+  padding-bottom: clamp(56px, 7vw, 96px);
+}
+
+/* The intro runs the width the page actually has. It was capped at 620px, which
+   is 11px short of what this sentence needs, so it broke onto a second line on
+   a screen with room to spare. The headline keeps its own measure so it does
+   not stretch to a single long line. */
+.book__intro { max-width: none; }
+.book__title {
+  margin-top: var(--s2);
+  max-width: 22ch;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(30px, 3.4vw, 44px);
+  line-height: 1.08;
+  color: var(--forest);
+}
+/* The booking headline is one sentence and reads best on one line. The cap
+   existed to keep a long headline from stretching across the page, but this
+   one is short enough to fit without it. On a phone the face steps down with
+   the viewport so the line still fits inside the gutter. */
+.book-page .book__title {
+  max-width: none;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .book-page .book__title { font-size: clamp(22px, 7vw, 30px); }
+}
+.book__lede {
+  margin-top: var(--s3);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--stone-on-sage);
+}
+
+/* The reader row. Four faces at the card's own avatar size, so choosing a
+   person here feels like the same product as the homepage list. The chosen
+   one is the only one that is not faded, which is a stronger signal than a
+   ring and does not add another border to a page that already has many.
+
+   The row is a horizontal rail rather than a grid: the roster will grow past
+   four people, and a grid would turn every new consultant into another row
+   the visitor has to scroll past. Four cards fit at desktop width, two at
+   tablet width and one-and-a-bit on a phone, so the next card is always a
+   hint that the rail continues. */
+.reader-pick { margin-top: clamp(20px, 2.4vw, 32px); }
+.reader-pick__list {
+  display: flex;
+  gap: var(--s3);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  /* The scroll container clips its children. The selected card carries a
+     1px outer ring plus a soft shadow, so it needs breathing room before the
+     overflow edge or the top and left of the ring are cut off. The negative
+     inline margin keeps the cards aligned with the page gutter. */
+  margin-inline: -8px;
+  padding: 4px 8px var(--s2);
+  scroll-padding-inline: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(22, 77, 67, 0.28) transparent;
+}
+.reader-pick__list > li {
+  flex: 0 0 calc((100% - (3 * var(--s3))) / 4);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.reader-pick__list::-webkit-scrollbar { height: 6px; }
+.reader-pick__list::-webkit-scrollbar-track { background: transparent; }
+.reader-pick__list::-webkit-scrollbar-thumb {
+  border-radius: var(--r-pill);
+  background: rgba(22, 77, 67, 0.28);
+}
+.rchip {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  width: 100%;
+  padding: var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+  text-align: left;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease),
+              opacity 0.2s var(--ease);
+}
+.rchip:hover { border-color: rgba(22, 77, 67, 0.28); box-shadow: var(--shadow-sm); }
+.rchip[aria-pressed="false"] { opacity: 0.55; }
+.rchip[aria-pressed="true"] {
+  border-color: var(--forest);
+  box-shadow: 0 0 0 1px var(--forest), var(--shadow-sm);
+  opacity: 1;
+}
+.rchip__meta { display: grid; gap: 1px; min-width: 0; flex: 1; }
+.rchip__name {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.1;
+  color: var(--forest);
+}
+.rchip__spec {
+  font-size: 11px;
+  line-height: 15px;
+  color: var(--stone);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The two-column body. The schedule is the task, so it takes the width; the
+   profile is what you check while deciding whether to trust someone, so it
+   sits beside rather than above. */
+.book__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 30%, 360px);
+  gap: clamp(20px, 2.6vw, 36px);
+  margin-top: clamp(24px, 3vw, 40px);
+  align-items: start;
+}
+
+.sched {
+  padding: clamp(20px, 2.4vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+}
+.sched__title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(22px, 2.2vw, 27px);
+  line-height: 1.15;
+  color: var(--forest);
+}
+
+/* Who the schedule belongs to, repeated inside the panel so the times never
+   float free of a name. */
+.sched__who {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin-top: var(--s4);
+  padding-bottom: var(--s4);
+  border-bottom: 1px solid var(--line);
+}
+.sched__who-meta { display: grid; gap: 1px; min-width: 0; flex: 1; }
+.sched__who-name {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--forest);
+}
+.sched__who-spec {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--stone);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The timezone control. It is a real labeled select rather than a toggle,
+   because "which clock am I reading" is a question with many answers and no
+   sensible default binary. */
+.tz {
+  display: grid;
+  gap: 6px;
+  margin-top: var(--s4);
+}
+.tz__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.tz__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: 0 var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--cream);
+}
+.tz__icon { width: 18px; height: 18px; flex: none; color: var(--teal); }
+.tz__select {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+  appearance: none;
+}
+.tz__select:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.tz__note {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--stone);
+}
+
+/* The week strip. Seven days with arrows either side, and a line naming the
+   span above them so the visitor never has to infer the month. */
+.week { margin-top: var(--s5); }
+.week__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  margin-bottom: var(--s3);
+}
+.week__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--forest);
+}
+.week__arrow {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--forest);
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.week__arrow svg { width: 18px; height: 18px; }
+.week__arrow:hover:not(:disabled) { border-color: var(--forest); background: var(--cream); }
+.week__arrow:disabled { opacity: 0.32; cursor: not-allowed; }
+
+.week__days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.wday {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: #fff;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.wday:hover:not(:disabled) { border-color: rgba(22, 77, 67, 0.34); }
+.wday__dow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.wday__num {
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.1;
+  color: var(--forest);
+}
+.wday__today {
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.wday.is-selected {
+  border-color: var(--forest);
+  background: var(--forest);
+}
+.wday.is-selected .wday__dow { color: rgba(247, 244, 234, 0.72); }
+.wday.is-selected .wday__num { color: var(--cream); }
+.wday.is-selected .wday__today { color: var(--gold-lift); }
+/* A day with no times and a day in the past are both simply not offered. */
+.wday:disabled {
+  opacity: 0.34;
+  cursor: not-allowed;
+  text-decoration: line-through;
+  text-decoration-color: rgba(22, 77, 67, 0.28);
+}
+
+/* Times, grouped by the part of the day. A visitor chooses a part of their
+   day before they choose a minute, so the grouping is the useful unit. */
+.slots { margin-top: var(--s5); display: grid; gap: var(--s4); }
+.slots__group { display: grid; gap: var(--s2); }
+.slots__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.slots__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.slots__none {
+  padding: var(--s4);
+  border: 1px dashed var(--line);
+  border-radius: var(--r-md);
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--stone-on-sage);
+}
+.slot {
+  min-width: 68px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--cream);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease),
+              color 0.18s var(--ease);
+}
+.slot:hover { border-color: rgba(22, 77, 67, 0.34); background: #fff; }
+.slot.is-on {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: var(--cream);
+}
+/* Bookable but not changeable. The state has to be visible before the choice
+   is made, so it is a mark on the chip rather than a line that appears later. */
+.slot__firm {
+  margin-left: 3px;
+  color: var(--gold-ink);
+  font-weight: 700;
+}
+.slot.is-on .slot__firm { color: var(--gold-lift); }
+.slots__legend {
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--stone);
+}
+
+.sched__length { margin-top: var(--s5); }
+
+/* The deposit. It is the one number on this page a visitor can be surprised
+   by, so it is stated as a rule with its own heading rather than folded into
+   a total that appears only after a choice. */
+.deposit {
+  margin-top: var(--s5);
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--sky-soft);
+}
+.deposit__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.deposit__label { font-size: 14px; color: var(--forest); }
+.deposit__amount {
+  font-family: var(--serif);
+  font-size: 22px;
+  color: var(--forest);
+}
+.deposit__note {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--stone-on-sage);
+}
+
+.book__sum { margin-top: var(--s4); }
+.book__fine {
+  margin-top: var(--s3);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+  color: var(--stone);
+}
+
+/* The consultant card. A wide picture with the portrait overlapping its
+   corner, then the facts, which is the shape the reference uses and the shape
+   that survives being scanned rather than read. */
+.who {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+  overflow: hidden;
+  position: sticky;
+  top: calc(var(--head-h) + 24px);
+}
+.who__banner { position: relative; }
+.who__banner > img:first-child {
+  display: block;
+  width: 100%;
+  height: clamp(110px, 12vw, 148px);
+  object-fit: cover;
+  object-position: center 62%;
+}
+.who__avatar {
+  position: absolute;
+  left: var(--s4);
+  bottom: -34px;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--sky);
+  border: 3px solid #fff;
+}
+.who__body { padding: calc(var(--s4) + 30px) var(--s5) var(--s5); }
+.who__name {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1.1;
+  color: var(--forest);
+}
+.who__role {
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+.who__pitch {
+  margin-top: var(--s3);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--stone-on-sage);
+}
+.who__more {
+  display: inline-block;
+  margin-top: var(--s2);
+  font-size: 13px;
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.who__facts {
+  display: grid;
+  gap: 9px;
+  margin-top: var(--s4);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--line);
+}
+.who__facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.who__facts dt {
+  font-size: 12px;
+  color: var(--stone);
+}
+.who__facts dd {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+  color: var(--forest);
+}
+
+/* Appointments. The date block is deliberately the loudest thing in the row:
+   a visitor scanning this list is looking for a date, not a name. */
+.appts {
+  margin-top: clamp(32px, 4vw, 56px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+}
+.appts__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s4);
+  /* Same head rhythm as the written readings cards, so the two page types
+     do not sit at different heights for the same title-plus-count block. */
+  padding: clamp(14px, 1.5vw, 18px) clamp(20px, 2.4vw, 28px);
+  border-bottom: 1px solid var(--line);
+}
+.appts__title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(21px, 2vw, 25px);
+  line-height: 1.15;
+  color: var(--forest);
+}
+.appts__count {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--stone);
+}
+/* The zone is stated once for the list rather than on every row. */
+.appts__tz {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--stone);
+}
+.appts__tz[hidden] { display: none; }
+.appts__gcal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.appts__gcal svg { width: 15px; height: 15px; }
+.appts__gcal[hidden] { display: none; }
+
+.appts__list { list-style: none; }
+.appts__list[hidden] { display: none; }
+
+.appt {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(14px, 1.8vw, 24px);
+  padding: clamp(16px, 1.8vw, 22px) clamp(20px, 2.4vw, 28px);
+  border-bottom: 1px solid var(--line);
+}
+.appt:last-child { border-bottom: 0; }
+.appt__date {
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  width: 56px;
+  padding: 8px 4px 6px;
+  border-radius: var(--r-md);
+  background: var(--cream-deep);
+}
+.appt__mon {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--stone);
+}
+.appt__day {
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.05;
+  color: var(--forest);
+}
+.appt__body { display: grid; gap: 2px; min-width: 0; }
+.appt__title {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.2;
+  color: var(--forest);
+}
+.appt__when {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+/* The length, stated rather than left to be subtracted from the window. */
+.appt__len {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.appt__policy {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--stone-on-sage);
+}
+.appt__acts { display: grid; gap: 6px; justify-items: stretch; }
+.appt__acts .btn { white-space: nowrap; }
+
+.appts__empty {
+  padding: clamp(24px, 3vw, 34px) clamp(20px, 2.4vw, 28px);
+}
+.appts__empty[hidden] { display: none; }
+.appts__empty-title {
+  font-family: var(--serif);
+  font-size: 19px;
+  color: var(--forest);
+}
+.appts__empty-text {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--stone-on-sage);
+}
+
+/* The policy, folded. The 24-hour rule is the reason the buttons disable, so it
+   belongs on this page rather than in the FAQ - but it is five conditions, and
+   read open under the booking button it turns a calm page into terms and
+   conditions. It is the same accordion the FAQ uses, so opening it behaves the
+   way every other folded thing on the site behaves. */
+.policy {
+  margin-top: clamp(28px, 3.4vw, 44px);
+  max-width: 74ch;
+}
+/* The heading is inside the trigger here, so it must not add the serif block
+   its size would normally bring. */
+.policy .accordion__heading { font-size: inherit; }
+.policy__list {
+  display: grid;
+  gap: var(--s3);
+  list-style: none;
+}
+.policy__list li {
+  position: relative;
+  padding-left: var(--s4);
+  font-size: 13px;
+  line-height: 21px;
+  color: var(--stone-on-sage);
+}
+.policy__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.policy__list strong { color: var(--forest); }
+
+@media (max-width: 1080px) {
+  /* The profile stops being a sidebar and becomes a band under the schedule.
+     It cannot stay beside at this width without the schedule losing the room
+     the week strip needs. */
+  .book__grid { grid-template-columns: minmax(0, 1fr); }
+  .who { position: static; }
+  .reader-pick__list > li { flex-basis: calc((100% - var(--s3)) / 2); }
+}
+
+@media (max-width: 720px) {
+  /* A full-width card would leave no hint that the rail scrolls, so the next
+     card peeks in at the right edge. */
+  .reader-pick__list > li { flex-basis: 82%; }
+  .rchip__spec { white-space: normal; }
+
+  /* The seven days will not fit a phone at a readable size, so the strip
+     scrolls sideways rather than shrinking the targets. */
+  .week__days {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .wday {
+    flex: 0 0 44px;
+    scroll-snap-align: start;
+  }
+
+  .appt {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    row-gap: var(--s3);
+  }
+  .appt__acts {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s2);
+  }
+  .appts__head { flex-direction: column; align-items: flex-start; gap: var(--s2); }
+}
+
+/* 24. The written consultation ---------------------------------------------
+   The same shape as the booking page, because it is the same decision: choose
+   a person, then say what you want. What differs is that there is no time to
+   pick, so the textarea takes the room the week strip would have used, and the
+   money question is a balance rather than a deposit. */
+
+.letter-page { background: var(--cream); }
+
+/* Same fixed, transparent header as book.html, so the same offset. */
+.letter {
+  padding-top: calc(var(--head-h) + clamp(28px, 3.4vw, 48px));
+  padding-bottom: clamp(56px, 7vw, 96px);
+}
+
+.letter__intro { max-width: none; }
+
+.letter__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 30%, 360px);
+  gap: clamp(20px, 2.6vw, 36px);
+  margin-top: clamp(24px, 3vw, 40px);
+  align-items: start;
+}
+
+.letter__order {
+  padding: clamp(20px, 2.4vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+}
+
+.letter__field { margin-top: var(--s4); }
+.letter__field .input--area { min-height: 168px; }
+
+.letter__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin-top: var(--s4);
+}
+.letter__actions .btn--primary { flex: 1; }
+
+.letter__msg {
+  margin-top: var(--s2);
+  min-height: 18px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--teal);
+}
+.letter__msg:empty { min-height: 0; margin-top: 0; }
+
+.letter__sum { margin-top: var(--s5); }
+.letter__sum .dsum__row--plain {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.letter__sum .dsum__row--plain strong { font-size: 16px; }
+
+/* The packages, when the balance will not cover the order. They are the same
+   three the pricing section sells and they keep the same shape, but here they
+   top the balance up in place rather than starting a signup. */
+.letter__topup {
+  margin-top: var(--s5);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line);
+}
+.letter__topup[hidden] { display: none; }
+.letter__topup-title {
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.2;
+  color: var(--forest);
+}
+.letter__topup-note {
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--stone-on-sage);
+}
+.letter__packages { margin-top: var(--s4); max-width: none; }
+.letter__packages .packages__list { grid-template-columns: minmax(0, 1fr); gap: var(--s2); }
+
+/* A package as a row rather than a card. In a sidebar the vertical package
+   costs four lines to say what fits in one, and the visitor is mid-order, so
+   the amount and the button belong on the same line. */
+.pack--row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+}
+.pack__info { display: grid; gap: 1px; min-width: 0; }
+.pack--row .pack__credits {
+  margin-top: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--stone);
+}
+.pack--row .pack__amount {
+  display: inline;
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--forest);
+}
+.pack--row .pack__price {
+  margin-top: 0;
+  font-size: 12px;
+  line-height: 17px;
+}
+/* The saving sits beside the amount here, because stacked above it would be
+   a third line in a control that is trying to be one. */
+.pack--row .pack__tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px 2px;
+  border-radius: var(--r-pill);
+  background: rgba(22, 77, 67, 0.10);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  vertical-align: 2px;
+  color: var(--forest);
+}
+.pack--row.pack--featured .pack__tag { background: rgba(22, 77, 67, 0.16); }
+.pack--row .pack__buy { margin-top: 0; flex: 0 0 auto; }
+
+/* The written page has three cards, not one card with three headings:
+   drafts, readings in progress and completed readings. A draft has not cost
+   anything and is still the visitor's to change; a completed reading is a
+   record. Only the last card grows without limit, so search and filters live
+   there. The grid gap rather than a margin keeps hidden cards from leaving a
+   double gap when the drafts or in-progress card is absent. */
+.readings-stack {
+  display: grid;
+  gap: var(--s5);
+  margin-top: clamp(32px, 4vw, 56px);
+}
+.readings {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+}
+.readings__head {
+  padding: clamp(14px, 1.5vw, 18px) clamp(20px, 2.4vw, 28px);
+  border-bottom: 1px solid var(--line);
+}
+.readings__title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(21px, 2vw, 25px);
+  line-height: 1.15;
+  color: var(--forest);
+}
+.readings__count {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--stone);
+}
+
+/* Search and filters. Only the completed card gets them, because it is the
+   only list that grows past the length of one screen. */
+.readings__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  padding: var(--s3) clamp(20px, 2.4vw, 28px) var(--s2);
+}
+.readings__search { flex: 1 1 240px; min-width: 0; }
+.readings__search .input { width: 100%; min-height: 44px; }
+.readings__filter { flex: 0 1 190px; min-width: 0; }
+.readings__filter .select { min-height: 44px; font-size: 14px; }
+
+.readings__list { list-style: none; }
+.readings__list[hidden] { display: none; }
+
+/* A reading is folded. Collapsed it is one line: status, reader, date, and the
+   two things an answered reading is for. Open it is the whole thing. Six
+   answered readings laid open is several screens of prose before the visitor
+   reaches the one they came back for.
+
+   There is no chevron. The whole row is the target, so a disclosure icon beside
+   it would be a second thing to aim at for no gain; the row's own hover and
+   cursor carry the affordance. */
+.reading {
+  border-bottom: 1px solid var(--line);
+}
+.reading:last-child { border-bottom: 0; }
+
+/* The row holds the trigger and the actions side by side. The actions are
+   always visible - they are what an answered reading is for - so they cannot
+   live inside the panel that opens. */
+.reading__row {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  padding: clamp(12px, 1.4vw, 16px) clamp(20px, 2.4vw, 28px);
+}
+.reading__row:hover { background: var(--cream); }
+
+.reading__trigger {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.reading__trigger:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.reading__head-text { display: grid; gap: 2px; min-width: 0; flex: 1; }
+.reading__kind {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+/* The collapsed line truncates rather than wrapping: a folded row that takes
+   three lines is not folded. */
+.reading__summary {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--forest);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reading__panel {
+  padding: 0 clamp(20px, 2.4vw, 28px) clamp(18px, 2vw, 22px);
+}
+.reading__panel[hidden] { display: none; }
+.reading__question {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ink);
+}
+.reading__answer {
+  margin-top: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 23px;
+  color: var(--ink);
+}
+.reading__waiting {
+  margin-top: var(--s2);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--stone-on-sage);
+}
+.reading__acts {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  flex: 0 0 auto;
+}
+/* The row keeps a reviewed reading compact: the stars are the fact, and the
+   first line of the review is the reminder. The whole review lives in the
+   panel, one press away. */
+.reading__review {
+  display: grid;
+  gap: 3px;
+  justify-items: end;
+  max-width: 24ch;
+  text-align: right;
+}
+.reading__review-text {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--teal);
+}
+
+/* Stars are decoration plus a number the accessible name already states.
+   Filled stars use --gold-ink, the only gold allowed to carry ink on cream. */
+.stars {
+  display: inline-flex;
+  gap: 1px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--gold-ink);
+}
+.stars__star { opacity: 0.22; }
+.stars__star.is-on { opacity: 1; }
+
+/* A draft reads as unfinished through its label rather than a tinted ground:
+   the section sits on the same white card as every other reading. */
+.reading--draft .reading__kind { color: var(--gold-ink); }
+
+/* The review form lives inside the folded panel, under the answer, so the
+   visitor can see what they are reviewing while they rate it. */
+.reading__reviewform {
+  display: grid;
+  gap: var(--s3);
+  margin-top: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+}
+.reading__reviewform[hidden] { display: none; }
+.reading__reviewacts { display: flex; gap: var(--s2); }
+
+.rating {
+  display: grid;
+  gap: 2px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.rating__stars { display: flex; gap: 2px; }
+.rating__star {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-sm);
+  font-size: 24px;
+  line-height: 1;
+  color: var(--stone);
+  opacity: 0.35;
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease),
+              opacity 0.2s var(--ease);
+}
+.rating__star:hover {
+  opacity: 1;
+  color: var(--gold-ink);
+  background: rgba(164, 139, 89, 0.10);
+}
+.rating__star.is-on { opacity: 1; color: var(--gold-ink); }
+.rating__star:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+.rating__hint {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--stone);
+}
+
+.reading__yourreview {
+  display: grid;
+  gap: 4px;
+  margin-top: var(--s3);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--line);
+}
+.reading__yourreview-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.reading__yourreview-text {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ink);
+}
+
+.readings__empty {
+  padding: clamp(24px, 3vw, 34px) clamp(20px, 2.4vw, 28px);
+}
+.readings__empty[hidden] { display: none; }
+.readings__empty-title {
+  font-family: var(--serif);
+  font-size: 19px;
+  color: var(--forest);
+}
+.readings__empty-text {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--stone-on-sage);
+}
+
+@media (max-width: 1080px) {
+  .letter__grid { grid-template-columns: minmax(0, 1fr); }
+  .letter__who { position: static; }
+}
+
+@media (max-width: 720px) {
+  /* The actions stop sharing a line: two buttons of unequal weight at 350px
+     leave the primary too narrow to read. */
+  .letter__actions { flex-direction: column; align-items: stretch; }
+  .letter__actions .btn { width: 100%; }
+
+  /* The collapsed row has less room, so the meta line wraps rather than
+     truncating the reader's name out of it. The summary still truncates: a
+     folded row must stay one line. */
+  .reading__trigger { gap: var(--s3); }
+  .reading__kind { white-space: normal; }
+
+  /* Two actions will not sit beside the text at 350px, so the row becomes two
+     lines: the name, then the buttons. They stay outside the fold. */
+  .reading__row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s2);
+  }
+  .reading__acts { justify-content: flex-start; }
+  .reading__review { max-width: none; text-align: left; justify-items: start; }
+
+  /* Search and filters need the full width before they are useful. */
+  .readings__tools { flex-direction: column; }
+  .readings__search,
+  .readings__filter { flex: 1 1 auto; width: 100%; }
+}
+
+/* 25. Client space ---------------------------------------------------------
+   The signed-in home. It uses the same shell as the public pages: the fixed
+   header, the cream page, the band seams and the shared footer. The only new
+   surfaces are the account hero, the messages panel and the profile sidebar. */
+
+.space-page { background: var(--cream); }
+.space-page .section {
+  /* The top of each band is pulled in: the seam does not need as much room as
+     the end of the content above it. The bottom keeps enough room for the
+     next band's wave, which reaches up into this section; at 72px the
+     messages card sat on the shoreline. */
+  padding-top: clamp(24px, 2.6vw, 36px);
+  padding-bottom: clamp(64px, 7.2vw, 104px);
+}
+
+/* The hero uses the same coastline as the homepage, washed almost to cream on
+   the copy side so the greeting stays readable and the balance card remains
+   the one solid object on the image. */
+.space-hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: calc(var(--head-h) + clamp(44px, 5.5vw, 80px));
+  padding-bottom: clamp(36px, 4vw, 56px);
+  background: var(--cream);
+}
+.space-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.space-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% 42%;
+}
+.space-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg,
+      var(--cream) 0%,
+      rgba(247, 244, 234, 0.96) 32%,
+      rgba(247, 244, 234, 0.72) 58%,
+      rgba(247, 244, 234, 0.18) 100%),
+    linear-gradient(180deg,
+      rgba(247, 244, 234, 0.18) 0%,
+      rgba(247, 244, 234, 0) 42%,
+      rgba(247, 244, 234, 0.58) 100%);
+}
+.space-hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
+  min-height: clamp(340px, 34vw, 460px);
+}
+.space-hero__copy { max-width: 680px; }
+.space-hero__title {
+  margin-top: var(--s3);
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(38px, 5.6vw, 68px);
+  line-height: 1.03;
+  letter-spacing: -0.015em;
+  color: var(--forest);
+}
+.space-hero__lede {
+  margin-top: var(--s5);
+  max-width: 46ch;
+  font-size: 18px;
+  line-height: 29px;
+  color: var(--stone-on-sage);
+}
+
+/* The balance card. Both actions are block buttons in one grid column, so
+   they are exactly the same width and their left and right edges line up. */
+.space-balance {
+  padding: clamp(24px, 3vw, 36px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+}
+.space-balance .eyebrow { margin-bottom: var(--s3); }
+.space-balance__amount {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  flex-wrap: wrap;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(46px, 5.4vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--forest);
+  font-variant-numeric: tabular-nums;
+}
+.space-balance__unit {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--stone);
+}
+.space-balance__note {
+  margin-top: var(--s3);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--stone-on-sage);
+}
+.space-balance__actions {
+  display: grid;
+  gap: var(--s2);
+  margin-top: var(--s5);
+}
+.space-balance__actions .btn { width: 100%; }
+
+/* The messages panel is one short card, not a dashboard block. The account
+   actions live in the navigation menu, so the page keeps the messages full
+   width and saves the vertical space the old profile card used. */
+.space-tools { padding-block: var(--band); }
+.space-tools .section__head { margin-bottom: var(--head-gap); }
+
+.space-messages {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.space-messages__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.space-messages__item {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  min-width: 0;
+  padding: clamp(14px, 1.6vw, 18px) clamp(16px, 2vw, 22px);
+  border: 0;
+  background: none;
+  text-align: left;
+  transition: background-color 0.2s var(--ease);
+}
+.space-messages__item:hover { background: var(--cream); }
+.space-messages__item + .space-messages__item {
+  border-left: 1px solid var(--line);
+}
+.space-messages__icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sky);
+  color: var(--forest);
+}
+.space-messages__icon svg { width: 19px; height: 19px; }
+.space-messages__text {
+  display: grid;
+  gap: 1px;
+  flex: 1;
+  min-width: 0;
+}
+.space-messages__title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.2;
+  color: var(--forest);
+}
+.space-messages__meta {
+  font-size: 12px;
+  line-height: 17px;
+  color: var(--stone);
+}
+.space-messages__arrow {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  color: var(--stone);
+  transition: color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.space-messages__item:hover .space-messages__arrow {
+  color: var(--forest);
+  transform: translateX(2px);
+}
+.space-contact {
+  padding: clamp(16px, 2vw, 22px);
+  border-top: 1px solid var(--line);
+  background: var(--cream);
+}
+.space-contact[hidden] { display: none; }
+.space-messages__form {
+  display: grid;
+  gap: var(--s2);
+}
+.space-messages__form .input--area { min-height: 88px; }
+.space-messages__form .btn { margin-top: 0; }
+.space-messages__status,
+.space-profile__status,
+.space-credits__status {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--teal);
+}
+.space-messages__status:empty,
+.space-profile__status:empty,
+.space-credits__status:empty { display: none; }
+
+.space-headshot {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  margin-top: var(--s5);
+}
+.space-headshot__preview {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--sky);
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 28px;
+  color: var(--forest);
+}
+.space-headshot__preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.space-headshot__copy {
+  flex: 1;
+  min-width: 0;
+}
+.space-headshot__input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+.space-profile__form {
+  display: grid;
+  gap: var(--s3);
+  margin-top: var(--s5);
+}
+.space-profile__form .field { margin-bottom: 0; }
+.space-profile__form .btn { margin-top: var(--s1); }
+.space-profile__form .input[readonly] {
+  background: var(--cream-deep);
+  color: var(--stone-on-sage);
+  cursor: default;
+}
+.space-profile__divider {
+  height: 1px;
+  margin: var(--s5) 0;
+  background: var(--line);
+}
+.space-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--forest);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.space-link:hover { color: var(--teal); }
+.space-link--quiet { color: var(--stone); font-weight: 500; }
+.space-profile__panel {
+  display: grid;
+  gap: var(--s3);
+  margin-top: var(--s4);
+}
+.space-profile__panel[hidden] { display: none; }
+.space-profile__panel .btn { margin-top: var(--s1); }
+.space-close {
+  margin-top: var(--s5);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line);
+}
+.space-close__title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--forest);
+}
+.space-close__copy,
+.space-close__credits {
+  margin-top: var(--s3);
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--stone-on-sage);
+}
+.space-close__credits strong {
+  color: var(--forest);
+  font-variant-numeric: tabular-nums;
+}
+.space-close__ack {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s2);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--stone-on-sage);
+}
+.space-close__ack input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+  accent-color: var(--forest);
+}
+.space-profile__danger-btn {
+  background: transparent;
+  color: #8C3B2E;
+  border-color: rgba(140, 59, 46, 0.35);
+}
+.space-profile__danger-btn:hover {
+  background: rgba(140, 59, 46, 0.06);
+  border-color: #8C3B2E;
+}
+.space-profile__danger-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* The credits band reuses the homepage package cards. The band is sage, so
+   the featured card and the promo need light versions rather than the dark
+   band's cream-on-forest treatment. */
+.space-credits .packages { margin-top: var(--s4); }
+.space-credits .pack--featured {
+  background: #fff;
+  border-color: var(--forest);
+  box-shadow: 0 0 0 1px var(--forest), var(--shadow-sm);
+}
+.promo--light {
+  background: #fff;
+  border-color: var(--line);
+}
+.promo--light .promo__eyebrow { color: var(--gold-ink); }
+.promo--light .promo__text { color: var(--stone-on-sage); }
+.promo--light .promo__code {
+  background: rgba(117, 97, 55, 0.12);
+  color: var(--gold-ink);
+}
+.space-credits__note {
+  margin-top: var(--s5);
+  text-align: center;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--stone-on-sage);
+}
+.space-credits__status {
+  margin-top: var(--s3);
+  text-align: center;
+}
+
+/* The conversation history. A table on a desktop, a stack of cards on a
+   phone, with the review state living in the same row as the actions. */
+.space-conversations { padding-block: var(--band); }
+.space-conversations__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--head-gap);
+}
+.space-conversations__search { flex: 1 1 260px; min-width: 0; }
+.space-conversations__search .input { width: 100%; min-height: 44px; }
+.space-conversations__filter { flex: 0 1 190px; min-width: 0; }
+.space-conversations__filter .select { min-height: 44px; font-size: 14px; }
+
+.conv-table {
+  margin-top: var(--s4);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.conv-head,
+.conv-row {
+  display: grid;
+  /* The action column is a fixed 210px rather than auto: auto resolves from
+     each grid's own content, so the header and the rows lined up differently
+     and the Consultant and Date labels drifted away from their values. */
+  grid-template-columns: minmax(0, 1.6fr) minmax(120px, 0.7fr) minmax(150px, 0.8fr) minmax(90px, 0.5fr) 210px;
+  gap: var(--s4);
+  align-items: center;
+}
+.conv-head {
+  padding: 12px clamp(16px, 2vw, 24px);
+  border-bottom: 1px solid var(--line);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.conv-list { list-style: none; }
+.conv-row {
+  padding: clamp(14px, 1.8vw, 20px) clamp(16px, 2vw, 24px);
+  border-bottom: 1px solid var(--line);
+}
+.conv-row:last-child { border-bottom: 0; }
+.conv-row:hover { background: var(--cream); }
+.conv-conversation { display: grid; gap: 2px; min-width: 0; }
+.conv-type {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.conv-type--written { color: var(--teal); }
+.conv-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.25;
+  color: var(--forest);
+}
+.conv-consultant {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+  font-size: 13px;
+  color: var(--ink);
+}
+.conv-consultant img {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--sky);
+}
+.conv-date {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--stone);
+}
+.conv-credits {
+  font-size: 13px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.conv-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s2);
+}
+.conv-actions .btn { white-space: nowrap; }
+.conv-stars { display: inline-flex; }
+
+.conv-detail { margin-top: var(--s5); }
+.conv-detail__label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.conv-detail__text {
+  margin-top: var(--s2);
+  font-size: 14px;
+  line-height: 23px;
+  color: var(--ink);
+}
+.conv-detail__text + .conv-detail__label { margin-top: var(--s5); }
+.conv-transcript {
+  display: grid;
+  gap: var(--s3);
+  margin-top: var(--s3);
+}
+.conv-review {
+  margin-top: var(--s5);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--line);
+}
+.conv-review__label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.conv-review__text {
+  margin-top: var(--s3);
+  font-size: 14px;
+  line-height: 23px;
+  color: var(--ink);
+}
+.conv-review__form {
+  display: grid;
+  gap: var(--s3);
+  margin-top: var(--s3);
+}
+.conv-review__actions { display: flex; gap: var(--s2); }
+.conv-review__status {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--teal);
+}
+.conv-review__status:empty { display: none; }
+
+.space-conversations__empty {
+  max-width: 620px;
+  margin: var(--s9) auto 0;
+  text-align: center;
+}
+.space-conversations__empty[hidden] { display: none; }
+.space-conversations__spark {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto var(--s4);
+  color: var(--gold);
+}
+.space-conversations__empty-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.15;
+  color: var(--forest);
+}
+.space-conversations__empty-text {
+  margin-top: var(--s3);
+  font-size: 16px;
+  line-height: 26px;
+  color: var(--stone-on-sage);
+}
+
+/* Credit purchase history. A plain table, not a card: it is a record, and
+   the line above it is the only divider the page needs. The remaining-credit
+   column from the first mock has been dropped; the balance is already in the
+   hero, and a per-purchase remainder would be a second number to reconcile. */
+.space-purchases { padding-block: var(--band); }
+.space-purchases .section__lede { max-width: none; }
+.space-purchases__table {
+  margin-top: var(--head-gap);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.purchase-head,
+.purchase-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(140px, 0.8fr) minmax(140px, 0.8fr) minmax(140px, 0.8fr);
+  gap: var(--s4);
+  align-items: center;
+}
+.purchase-head {
+  padding: 12px clamp(16px, 2vw, 24px);
+  border-bottom: 1px solid var(--line);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+.purchase-list { list-style: none; }
+.purchase-row {
+  padding: clamp(14px, 1.8vw, 20px) clamp(16px, 2vw, 24px);
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.purchase-row:hover { background: var(--cream); }
+.purchase-row:last-child { border-bottom: 0; }
+.purchase-row span { min-width: 0; }
+
+@media (max-width: 640px) {
+  .purchase-head { display: none; }
+  .purchase-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s3);
+    padding: var(--s4);
+  }
+  .purchase-row span { display: grid; gap: 2px; }
+  .purchase-row span::before {
+    content: attr(data-label);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+}
+
+@media (max-width: 900px) {
+  .space-conversations__tools { flex-direction: column; }
+  .space-conversations__search,
+  .space-conversations__filter { flex: 1 1 auto; width: 100%; }
+  .conv-head { display: none; }
+  .conv-table { border: 0; background: transparent; }
+  .conv-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--s2) var(--s3);
+    margin-top: var(--s3);
+    padding: var(--s4);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+  }
+  .conv-row:first-child { margin-top: 0; }
+  .conv-conversation { grid-column: 1 / -1; }
+  .conv-consultant { grid-column: 1; }
+  .conv-date { grid-column: 1; }
+  .conv-credits { grid-column: 2; grid-row: 2 / span 2; align-self: center; }
+  .conv-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    margin-top: var(--s2);
+  }
+}
+
+@media (max-width: 900px) {
+  .space-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .space-hero__media::after {
+    background:
+      linear-gradient(180deg,
+        rgba(247, 244, 234, 0.94) 0%,
+        rgba(247, 244, 234, 0.88) 58%,
+        rgba(247, 244, 234, 0.97) 100%);
+  }
+  .space-balance { max-width: 440px; }
+}
+
+@media (max-width: 760px) {
+  .space-messages__row { grid-template-columns: minmax(0, 1fr); }
+  .space-messages__item + .space-messages__item {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media print {
+  .site-head, .drawer, .skip-link, .breath { display: none !important; }
+  body { background: #fff; }
+}
