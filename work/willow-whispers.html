@@ -1,0 +1,343 @@
+---
+layout: default
+lang: en
+ref: willow-whispers
+title: "Willow Whispers — Designing trust before the first message · Vera Zheng"
+description: "Redesigning the homepage and user flow for a paid-conversation marketplace with low sign-ups and low conversion."
+permalink: /work/willow-whispers.html
+---
+
+<main class="wrap">
+  <article class="case">
+    <h1>Willow Whispers — Designing trust before the first message</h1>
+    <p class="case-summary">A redesign of a paid-conversation marketplace. The business had low sign-ups and low conversion. I redesigned the homepage, simplified the path from landing to a paid conversation, and built the front-end prototype.</p>
+    <div class="case-tags">
+      <span class="tag tag-main">Product Design</span>
+      <span class="tag">Web Design</span>
+      <span class="tag">UX Audit</span>
+      <span class="tag">Design System</span>
+    </div>
+
+    <div class="case-cover">
+      <img src="{{ '/assets/willow/cover-redesign.jpg?v=2' | relative_url }}" width="2400" height="1091" alt="Cover: Willow Whispers — Web Redesign Project, with a desktop monitor showing the redesigned homepage." />
+    </div>
+
+    <div class="case-meta meta-five wg-meta">
+      <div class="meta-item">
+        <span class="meta-label">Role</span>
+        <span class="meta-text"><span class="meta-line">Product Designer</span></span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Contribution</span>
+        <span class="meta-text">
+          <span class="meta-line">UX Audit</span>
+          <span class="meta-line">Homepage</span>
+          <span class="meta-line">Booking &amp; written flows</span>
+          <span class="meta-line">Design system</span>
+          <span class="meta-line">Front-end prototype</span>
+        </span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Team</span>
+        <span class="meta-text"><span class="meta-line">Vera Zheng — design &amp; prototype</span></span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Tools</span>
+        <span class="meta-text"><span class="meta-line">Figma / Claude / Cursor</span></span>
+      </div>
+    </div>
+
+    <p class="wg-prototype-link"><a href="{{ '/work/willow-whispers/demo/index.html' | relative_url }}" target="_blank" rel="noopener">View the prototype ↗</a></p>
+  </article>
+
+  <div class="case-body">
+    <nav class="toc" aria-label="Sections">
+      <span class="toc-label">On this page</span>
+      <a href="#overview">Overview</a>
+      <a href="#requirements">Requirements</a>
+      <a href="#audit">UX Audit</a>
+      <a href="#design">Design</a>
+      <a href="#improvements">Improvements</a>
+      <a href="#prototyping">Prototyping</a>
+      <a href="#reflection">Reflection</a>
+    </nav>
+
+    <div class="case-content">
+      <section class="case-section" id="overview">
+        <span class="kicker">01 — Project Overview</span>
+        <h2>Project Overview</h2>
+        <p>Willow Whispers, an early-stage startup, approached me to collaborate on a website redesign project aimed at improving the overall user experience and increasing consultation conversions.</p>
+        <p>The existing website had a fragmented user journey, with too many steps and unnecessary page transitions before users could complete a consultation booking. This created friction throughout the experience and contributed to low conversion rates.</p>
+        <p>My goal was to identify key UX pain points and redesign the experience to make the consultation journey simpler, more intuitive, and conversion-focused.</p>
+      </section>
+
+      <section class="case-section" id="requirements">
+        <span class="kicker">02 — Stakeholder Requirements</span>
+        <h2>Stakeholder Requirements</h2>
+        <p>Two stakeholders set the requirements. I combined them into one brief before the audit.</p>
+        <div class="wg-dialogue">
+          <div class="wg-dialogue-row">
+            <div class="wg-person wg-person--one">
+              <span class="wg-person-label"><b>01</b> Stakeholder 1</span>
+              <div class="wg-person-art"><img src="{{ '/assets/willow/peep-2.svg' | relative_url }}" alt="Illustration of Stakeholder 1" /></div>
+            </div>
+            <div class="wg-bubble wg-bubble--one">
+              <ul>
+                <li>Simpler user flow</li>
+                <li>More interactive and gamified</li>
+                <li>Easy to use</li>
+                <li>Welcoming style</li>
+              </ul>
+            </div>
+            <div class="wg-bubble wg-bubble--two">
+              <ul>
+                <li>More appealing homepage</li>
+                <li>Higher conversion rate</li>
+                <li>More sign-ups and paid conversations</li>
+              </ul>
+            </div>
+            <div class="wg-person wg-person--two">
+              <span class="wg-person-label"><b>02</b> Stakeholder 2</span>
+              <div class="wg-person-art"><img src="{{ '/assets/willow/peep-13.svg' | relative_url }}" alt="Illustration of Stakeholder 2" /></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" id="audit">
+        <span class="kicker">03 — UX Audit &amp; Key Findings</span>
+        <h2>UX Audit &amp; Key Findings</h2>
+        <p>I conducted a <strong>heuristic evaluation</strong> across the key areas of the platform, including the homepage, sign-in, consultant profiles, booking, credit purchases, written consultations, live sessions, and client space.</p>
+
+        <div class="wg-audit">
+          <div class="wg-audit-item">
+            <h3>01 — Navigation &amp; Information Architecture</h3>
+            <span class="wg-audit-theme">Navigation consistency</span>
+            <ul>
+              <li>Duplicate navigation elements and overlapping content categories.</li>
+              <li>Inconsistent labels and unclear information structure.</li>
+            </ul>
+          </div>
+          <div class="wg-audit-item">
+            <h3>02 — Homepage &amp; Visual Hierarchy</h3>
+            <span class="wg-audit-theme">Discoverability</span>
+            <ul>
+              <li>Competing CTAs with similar visual prominence.</li>
+              <li>The primary consultation service lacked sufficient emphasis.</li>
+            </ul>
+          </div>
+          <div class="wg-audit-item">
+            <h3>03 — Booking &amp; Payment Journey</h3>
+            <span class="wg-audit-theme">Task completion</span>
+            <ul>
+              <li>Too many steps and unnecessary page transitions.</li>
+              <li>Unclear credit pricing and consultation options.</li>
+            </ul>
+          </div>
+          <div class="wg-audit-item">
+            <h3>04 — Forms &amp; Interaction Design</h3>
+            <span class="wg-audit-theme">Usability</span>
+            <ul>
+              <li>Missing form controls and navigation options.</li>
+              <li>Inconsistent interaction feedback and broken navigation.</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="wg-audit-summary">The evaluation revealed recurring usability issues across the platform, particularly around navigation consistency, information hierarchy, and task completion.</p>
+      </section>
+
+      <section class="case-section" id="design">
+        <span class="kicker">04 — Design Approach</span>
+        <h2>Design Approach</h2>
+        <h3>AI-Assisted Prototyping</h3>
+        <p>Rather than relying solely on static design mockups, I explored an AI-assisted prototyping workflow to translate UX concepts into functional HTML prototypes.</p>
+        <p>I worked with AI tools to develop and refine HTML/CSS implementations, using the prototypes to demonstrate interaction patterns, navigation behaviour, and the redesigned consultation journey.</p>
+        <p>This approach allowed stakeholders to experience proposed changes in a more realistic context, review the interactions directly, and provide feedback before implementation.</p>
+
+        <div class="wg-workflow-label">Workflow</div>
+        <div class="wg-process">
+          <div class="wg-process-step"><span class="n">01</span><b>UX Design</b><small>Identify problems and define solutions.</small></div>
+          <div class="wg-process-arrow" aria-hidden="true">→</div>
+          <div class="wg-process-step"><span class="n">02</span><b>AI-assisted Development</b><small>Translate designs into HTML/CSS prototypes.</small></div>
+          <div class="wg-process-arrow" aria-hidden="true">→</div>
+          <div class="wg-process-step"><span class="n">03</span><b>Stakeholder Review</b><small>Demonstrate interactions and collect feedback.</small></div>
+        </div>
+
+        <p>I was the only person on the project, and the timeline was tight. AI tools made it possible to build a working prototype without adding another person.</p>
+      </section>
+
+      <section class="case-section" id="improvements">
+        <span class="kicker">05 — Key UX Improvements</span>
+        <h2>Key UX Improvements</h2>
+        <h3>User flow</h3>
+        <p>The happy path is simple: choose a consultant, then message them. The hero has three entry points into the consultant list, where paid conversations start.</p>
+
+        <figure class="figure wg-annotated">
+          <img src="{{ '/assets/willow/homepage-entry-points.jpg' | relative_url }}" width="1800" height="917" alt="The Willow Whispers homepage with three entry points marked: Consultants in the navigation, the availability card, and Start a chat." loading="lazy" />
+          <span class="wg-pin" aria-hidden="true" style="left:43%;top:5.5%">1</span>
+          <span class="wg-pin" aria-hidden="true" style="left:63%;top:55%">2</span>
+          <span class="wg-pin" aria-hidden="true" style="left:7%;top:71%">3</span>
+        </figure>
+        <ul class="wg-legend">
+          <li><span class="n">1</span><div><strong>Navigation.</strong> Consultants.</div></li>
+          <li><span class="n">2</span><div><strong>Availability card.</strong> Who is online now.</div></li>
+          <li><span class="n">3</span><div><strong>Start a chat.</strong> The primary button.</div></li>
+        </ul>
+
+        <div class="wg-userflow" aria-label="Happy path">
+          <div class="wg-userflow-step"><span class="n">01</span><b>Choose a consultant</b></div>
+          <div class="wg-userflow-arrow" aria-hidden="true">→</div>
+          <div class="wg-userflow-step"><span class="n">02</span><b>Chat now</b></div>
+          <div class="wg-userflow-arrow" aria-hidden="true">→</div>
+          <div class="wg-userflow-step"><span class="n">03</span><b>Length + first message</b></div>
+          <div class="wg-userflow-arrow" aria-hidden="true">→</div>
+          <div class="wg-userflow-step wg-userflow-step--commit"><span class="n">04</span><b>Sign up</b></div>
+          <div class="wg-userflow-arrow" aria-hidden="true">→</div>
+          <div class="wg-userflow-step wg-userflow-step--commit"><span class="n">05</span><b>Pay</b></div>
+          <div class="wg-userflow-arrow" aria-hidden="true">→</div>
+          <div class="wg-userflow-step wg-userflow-step--commit"><span class="n">06</span><b>Chat</b></div>
+        </div>
+        <p class="wg-note">The first message comes before sign-up and payment.</p>
+
+        <figure class="figure">
+          <img src="{{ '/assets/willow/chat-drawer.jpg' | relative_url }}" width="1800" height="972" alt="The chat drawer: choose 10, 20, or 30 minutes and write the first message." loading="lazy" />
+          <figcaption>The drawer lets them choose a length and write the first message before they sign up or pay.</figcaption>
+        </figure>
+
+        <p>New users hesitate to pay before they have tried anything. The new flow gives them a first step that costs nothing: choose a consultant, pick a length, write a message.</p>
+        <p>Once they send it, they have a reason to continue. The first message is the sunk cost; sign-up and payment come after it. The aim is a higher sign-up conversion rate without hiding the price.</p>
+      </section>
+
+      <section class="case-section" id="prototyping">
+        <span class="kicker">06 — Prototyping &amp; Review</span>
+        <h2>AI-Assisted Prototyping &amp; Stakeholder Review</h2>
+        <p>Stakeholders reviewed the HTML prototype in the browser. I used their feedback to iterate on the flow before implementation.</p>
+
+        <h3>Stakeholder review</h3>
+        <div class="wg-placeholder-grid two">
+          <div class="wg-placeholder">
+            <span class="k">To add</span>
+            <p>What stakeholders reviewed and tested.</p>
+          </div>
+          <div class="wg-placeholder">
+            <span class="k">To add</span>
+            <p>What feedback changed in the next iteration.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" id="reflection">
+        <span class="kicker">07 — Reflection / Next Steps</span>
+        <h2>Reflection / Next Steps</h2>
+        <div class="wg-placeholder-grid">
+          <div class="wg-placeholder">
+            <span class="k">To add</span>
+            <p>What I learned from the project.</p>
+          </div>
+          <div class="wg-placeholder">
+            <span class="k">To add</span>
+            <p>What I would test with real users.</p>
+          </div>
+          <div class="wg-placeholder">
+            <span class="k">To add</span>
+            <p>What happens next.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="case-next">
+    <span class="label">Other projects</span>
+    <div class="grid">
+      <a class="card" href="{{ '/work/maatrx.html' | relative_url }}">
+        <div class="cover"><img src="{{ '/assets/maatrx.jpg' | relative_url }}" alt="MaaTRx cover" loading="lazy" /><span class="num">01</span></div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag tag-main">UX Design</span><span class="tag tag-main">Web Design</span><span class="tag">End-to-End</span></div>
+          <h3>MaaTRx — Drug Shortage Dashboard</h3>
+          <p>Redesigned 18 screens and resolved 10 UX problems for a health-tech drug-shortage platform.</p>
+          <span class="card-go">View case study <span class="arrow">→</span></span>
+        </div>
+      </a>
+      <a class="card" href="{{ '/work/lemonwise.html' | relative_url }}">
+        <div class="cover"><img src="{{ '/assets/lemonwise.jpg' | relative_url }}" alt="LemonWise cover" loading="lazy" /><span class="num">07</span></div>
+        <div class="card-body">
+          <div class="card-tags"><span class="tag tag-main">UX Design</span><span class="tag">Mobile</span><span class="tag">Finance</span><span class="tag">End-to-End</span></div>
+          <h3>LemonWise — Student Finance App</h3>
+          <p>8 interviews → a habit-building budgeting experience designed around real student behaviour.</p>
+          <span class="card-go">View case study <span class="arrow">→</span></span>
+        </div>
+      </a>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <img id="lightbox-img" src="" alt="Enlarged project image" draggable="false" />
+  <span class="lightbox-hint">Scroll / pinch to zoom · Esc to close</span>
+</div>
+
+<script>
+  (function () {
+    var mainLinks = Array.prototype.slice.call(document.querySelectorAll('.toc > a, .toc .toc-parent'));
+    var mainSections = mainLinks.map(function (l) { return document.querySelector(l.getAttribute('href')); });
+    function setActive() {
+      var current = 0;
+      mainSections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top <= 170) current = i; });
+      mainLinks.forEach(function (l, i) { l.classList.toggle('active', i === current); });
+    }
+    window.addEventListener('scroll', setActive, { passive: true });
+    setActive();
+
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lightbox-img');
+    if (!lb || !lbImg) return;
+    var scale = 1, tx = 0, ty = 0, dragging = false, startX = 0, startY = 0, startTx = 0, startTy = 0;
+    function apply() {
+      lbImg.style.transform = 'translate(' + tx + 'px, ' + ty + 'px) scale(' + scale + ')';
+      lbImg.classList.toggle('zoomed', scale > 1);
+    }
+    function reset() { scale = 1; tx = 0; ty = 0; apply(); }
+    function open(src, alt) { lbImg.src = src; lbImg.alt = alt; reset(); lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function close() { lb.classList.remove('open'); document.body.style.overflow = ''; reset(); }
+    document.querySelectorAll('.figure:not(.noclick) > img').forEach(function (img) {
+      img.parentElement.addEventListener('click', function () { open(img.currentSrc || img.src, img.alt); });
+    });
+    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+    lb.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var factor = e.ctrlKey ? 0.012 : 0.0018;
+      scale = Math.max(1, Math.min(6, scale * Math.exp(-e.deltaY * factor)));
+      if (scale === 1) { tx = 0; ty = 0; }
+      apply();
+    }, { passive: false });
+    lbImg.addEventListener('pointerdown', function (e) {
+      if (scale <= 1) return;
+      dragging = true; startX = e.clientX; startY = e.clientY; startTx = tx; startTy = ty;
+      lbImg.setPointerCapture(e.pointerId);
+    });
+    lbImg.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      tx = startTx + (e.clientX - startX); ty = startTy + (e.clientY - startY); apply();
+    });
+    lbImg.addEventListener('pointerup', function () { dragging = false; });
+    lbImg.addEventListener('click', function () { if (scale <= 1) close(); });
+    var pinchDist = 0, pinchScale = 1;
+    lb.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 2) {
+        pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        pinchScale = scale;
+      }
+    }, { passive: true });
+    lb.addEventListener('touchmove', function (e) {
+      if (e.touches.length === 2 && pinchDist) {
+        e.preventDefault();
+        var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        scale = Math.max(1, Math.min(6, pinchScale * d / pinchDist)); apply();
+      }
+    }, { passive: false });
+    lb.addEventListener('touchend', function () { pinchDist = 0; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+</script>
