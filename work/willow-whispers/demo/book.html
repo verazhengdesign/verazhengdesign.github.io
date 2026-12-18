@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willow Whispers - Book a session</title>
+<meta name="description" content="Choose a reader, a day and a time. Times shown in your own timezone.">
+<meta name="theme-color" content="#F7F4EA">
+
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23164D43'/%3E%3Cpath d='M16 25c-4.4 0-8-3.4-8-7.7C8 12.6 16 7 16 7s8 5.6 8 10.3C24 21.6 20.4 25 16 25Z' fill='%23F7F4EA'/%3E%3C/svg%3E">
+</head>
+<body class="book-page">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-head" id="site-head">
+  <div class="container site-head__inner">
+    <a class="brand" href="index.html" aria-label="Willow Whispers, home">
+      <img class="brand__logo" src="assets/img/logo.png" alt="" width="480" height="452">
+      <span class="brand__name">Willow Whispers</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+      <span class="sr-only">Menu</span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a href="index.html#consultants">Consultants</a></li>
+        <li><a href="book.html" aria-current="page">Book a session</a></li>
+        <li><a href="letter.html">Written consultation</a></li>
+        <li><a href="index.html#pricing">Pricing</a></li>
+        <li><a href="index.html#voices">Blog</a></li>
+      </ul>
+      <div class="site-nav__actions">
+        <button class="avatar-chip" type="button" data-drawer-open data-mode="signin" aria-label="Your account">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="link-quiet" type="button" data-drawer-open data-mode="signin">Sign in</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container book">
+
+    <div class="book__intro">
+      <p class="eyebrow">Book a session</p>
+      <h1 class="book__title">Choose who, then choose when.</h1>
+      <p class="book__lede">A session is held for you the moment you book it. You are charged only for the minutes you use.</p>
+    </div>
+
+    <!-- ============================================================
+         PICK A READER
+         The row is the same four people as the homepage, at the same
+         size, so choosing here does not feel like a different product.
+         The current choice is the only one that is not muted.
+         ============================================================ -->
+    <section class="reader-pick" aria-labelledby="reader-pick-title">
+      <h2 class="sr-only" id="reader-pick-title">Choose a consultant</h2>
+      <ul class="reader-pick__list" data-reader-pick></ul>
+    </section>
+
+    <!-- ============================================================
+         BOOKING AND PROFILE
+         Left: when. Right: who. The reference puts the schedule first
+         because that is the task; the profile is what you check when you
+         are deciding whether to trust the person, so it sits alongside.
+         ============================================================ -->
+    <div class="book__grid">
+
+      <section class="sched" aria-labelledby="sched-title">
+        <h2 class="sched__title" id="sched-title">Book your session</h2>
+
+        <!-- The reader this booking is for, repeated here so the schedule
+             never floats free of a name. -->
+        <div class="sched__who">
+          <img class="avatar" data-sched-avatar src="assets/img/avatar-isabel.webp" alt="" width="44" height="44">
+          <div class="sched__who-meta">
+            <p class="sched__who-name" data-sched-name>Isabel</p>
+            <p class="sched__who-spec" data-sched-spec>Intuitive guidance · 3.0 credits/min</p>
+          </div>
+          <span class="status" data-sched-status><span class="dot" aria-hidden="true"></span><span data-sched-status-label>Online now</span></span>
+        </div>
+
+        <!-- Timezone. A reader in Seoul and a visitor in Toronto cannot both
+             mean 20:00 by the same clock, so every time on this page is
+             rendered in the visitor's chosen zone, and the name of that zone
+             is stated rather than assumed. -->
+        <div class="tz">
+          <label class="tz__label" for="tz-select">Your timezone</label>
+          <div class="tz__control">
+            <svg class="tz__icon" viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M2.5 10h15M10 2.5c2 2.2 3 4.7 3 7.5s-1 5.3-3 7.5c-2-2.2-3-4.7-3-7.5s1-5.3 3-7.5Z"
+                    fill="none" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+            <select class="tz__select" id="tz-select" data-tz-select></select>
+          </div>
+          <p class="tz__note" data-tz-note>Times are shown in your local timezone.</p>
+        </div>
+
+        <!-- The week strip. Seven days, arrows either side, and a line naming
+             the selected day rather than making the visitor read the chip. -->
+        <div class="week">
+          <div class="week__head">
+            <button class="week__arrow" type="button" data-week-prev aria-label="Previous week">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="week__label" data-week-label>This week</p>
+            <button class="week__arrow" type="button" data-week-next aria-label="Next week">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="week__days" data-week-days role="group" aria-label="Choose a day"></div>
+        </div>
+
+        <!-- Times. Morning and afternoon are separate groups because a person
+             choosing a reading is choosing a part of their day first. -->
+        <div class="slots" data-slots aria-live="polite"></div>
+
+        <fieldset class="field field--flush sched__length">
+          <legend class="field__label">How long</legend>
+          <div class="chips" data-sbook-length role="group" aria-label="How long">
+            <button class="chip" type="button" data-length="20" aria-pressed="true">20 min</button>
+            <button class="chip" type="button" data-length="30">30 min</button>
+            <button class="chip" type="button" data-length="50">50 min</button>
+          </div>
+        </fieldset>
+
+        <!-- The deposit. It is the one thing on this page a visitor can be
+             surprised by, so it is stated twice: once as a rule before any
+             choice is made, and once in the running total. -->
+        <div class="deposit">
+          <p class="deposit__row">
+            <span class="deposit__label">Deposit now</span>
+            <strong class="deposit__amount" data-deposit-amount>15.0 credits</strong>
+          </p>
+          <p class="deposit__note">
+            A booking reserves 5 minutes at the consultant's rate as a deposit.
+            The rest is charged as you use it.
+          </p>
+        </div>
+
+        <div class="dsum book__sum">
+          <div class="dsum__row">
+            <span data-sbook-math>Choose a day and a time</span>
+            <strong data-sbook-total>-</strong>
+          </div>
+          <p class="dsum__note" data-sbook-note>Nothing else is charged until the session begins.</p>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="button" data-book-confirm disabled>
+          Hold this time
+        </button>
+        <p class="book__fine" data-book-fine>You can reschedule or cancel free of charge up to 24 hours before it starts.</p>
+      </section>
+
+      <!-- The consultant, in the shape the reference uses: a wide picture,
+           the circle overlapping its corner, then the facts. -->
+      <aside class="who" aria-labelledby="who-name">
+        <div class="who__banner">
+          <img data-who-banner src="assets/img/hero-coast.jpg" alt="" width="1200" height="420">
+          <img class="who__avatar" data-who-avatar src="assets/img/portrait-isabel.webp" alt="" width="1200" height="1200">
+        </div>
+        <div class="who__body">
+          <h2 class="who__name" id="who-name" data-who-name>Isabel</h2>
+          <p class="who__role" data-who-role>Isabel · Silver Sage</p>
+          <p class="who__pitch" data-who-pitch></p>
+          <a class="who__more" data-who-link href="consultant.html?id=isabel">Read more about Isabel</a>
+
+          <dl class="who__facts">
+            <div>
+              <dt>Rate</dt>
+              <dd data-who-rate>3.0 credits/min</dd>
+            </div>
+            <div>
+              <dt>Language</dt>
+              <dd data-who-language>English</dd>
+            </div>
+            <div>
+              <dt>Experience</dt>
+              <dd data-who-years>8 years</dd>
+            </div>
+            <div>
+              <dt>Gender</dt>
+              <dd data-who-gender>-</dd>
+            </div>
+            <div>
+              <dt>Where they are</dt>
+              <dd data-who-where>Toronto</dd>
+            </div>
+            <div>
+              <dt>Their local time</dt>
+              <dd data-who-time>-</dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ============================================================
+         YOUR APPOINTMENTS
+         Below the fold of the booking itself, because it answers a
+         different question: not "when shall we meet" but "what have I
+         already arranged". It stays quiet when there is nothing.
+         ============================================================ -->
+    <section class="appts" aria-labelledby="appts-title">
+      <div class="appts__head">
+        <div>
+          <h2 class="appts__title" id="appts-title">Your appointments</h2>
+          <p class="appts__count" data-appts-count>No upcoming sessions</p>
+          <p class="appts__tz" data-appts-tz hidden></p>
+        </div>
+        <a class="appts__gcal" data-gcal href="#" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <rect x="2.5" y="4" width="15" height="13.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M2.5 8h15M6.5 2.5v3M13.5 2.5v3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          Add to Google Calendar
+        </a>
+      </div>
+
+      <ul class="appts__list" data-appts-list></ul>
+
+      <div class="appts__empty" data-appts-empty>
+        <p class="appts__empty-title">Nothing booked yet.</p>
+        <p class="appts__empty-text">Pick a reader above and hold a time. It will appear here, with the option to move or cancel it.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         THE POLICY
+         The 24-hour rule is the reason the buttons can be disabled, so
+         it is stated where the buttons are, not in a FAQ somewhere.
+         ============================================================ -->
+    <!-- The policy is folded away. It matters when something goes wrong, not
+         while someone is choosing a time, and a five-item list sitting open
+         under the booking button reads as a wall of conditions. Same accordion
+         the FAQ uses, so it behaves the way the rest of the site already does. -->
+    <section class="policy" aria-labelledby="policy-1-btn">
+      <div class="accordion" data-accordion>
+        <div class="accordion__item">
+          <h2 class="accordion__heading">
+            <button class="accordion__trigger" type="button"
+                    aria-expanded="false" aria-controls="policy-1" id="policy-1-btn">
+              Changing your booking
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div class="accordion__panel" id="policy-1" role="region" aria-labelledby="policy-1-btn" hidden>
+            <ul class="policy__list">
+              <li>Reschedule or cancel free of charge up to <strong>24 hours</strong> before the session starts.</li>
+              <li>Inside 24 hours the deposit is kept, because the time was held for you and cannot be re-let.</li>
+              <li>If a consultant cancels, the deposit comes back in full, whatever the notice.</li>
+              <li>Deposits are 5 minutes at the consultant's rate. The remaining minutes are charged as you use them.</li>
+              <li>During the scheduled chat, any free minutes are used first, then your prepaid deposit, then your wallet. Unused deposit credits return to your wallet when the chat ends.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="container site-foot__inner">
+
+    <div class="site-foot__left">
+      <a class="site-foot__brand" href="index.html">Willow Whispers</a>
+
+      <nav class="site-foot__cols" aria-label="Footer">
+        <ul>
+          <li><a href="index.html#faq">FAQs</a></li>
+          <li><a href="index.html#join">Contact</a></li>
+          <li><a href="index.html#birth">Birth tarot cards</a></li>
+        </ul>
+        <ul>
+          <li><a href="index.html#faq">Terms</a></li>
+          <li><a href="index.html#faq">Privacy</a></li>
+          <li><a href="index.html#faq">Cookie settings</a></li>
+        </ul>
+      </nav>
+
+      <p class="site-foot__disclaimer">For adults 18+. Readings offer guidance and reflection; they are not a substitute for professional medical, legal, financial or psychological advice.</p>
+    </div>
+
+    <div class="site-foot__news">
+      <h2 class="site-foot__letter-title">Willow's seasonal letter</h2>
+      <p class="site-foot__letter-text">Eight short letters a year, one for each turn of the Celtic wheel. A reflection, a question to sit with, nothing to sell.</p>
+      <form class="news-form" data-news-form novalidate>
+        <label class="sr-only" for="news-email">Your email address</label>
+        <input class="input" id="news-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+        <button class="btn btn--primary news-form__submit" type="submit">Subscribe</button>
+        <p class="news-form__msg" data-news-msg role="status"></p>
+      </form>
+      <p class="site-foot__letter-note">Unsubscribe any time. We never share your address.</p>
+    </div>
+  </div>
+
+  <div class="site-foot__water">
+    <img src="assets/img/water-footer-1600.jpg"
+         srcset="assets/img/water-footer-1600.jpg 1600w, assets/img/water-footer-2400.jpg 2400w"
+         sizes="100vw"
+         alt="" width="2400" height="782" loading="lazy" decoding="async">
+    <div class="container site-foot__base">
+      <p>© 2026 Willow Whispers.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="drawer" id="booking-drawer" hidden>
+  <div class="drawer__scrim" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer__head">
+      <p class="drawer__step" data-drawer-step>Book a chat</p>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="drawer__scroll">
+      <h2 class="h2 drawer__title" id="drawer-title" data-drawer-title>Who would you like to talk to?</h2>
+      <p class="drawer__lede" data-drawer-lede></p>
+      <div class="drawer__consultant" data-drawer-consultant hidden>
+        <img class="avatar avatar--lg" data-drawer-avatar src="assets/img/avatar-isabel.webp" alt="" width="56" height="56">
+        <div>
+          <p class="drawer__consultant-name" data-drawer-name>Isabel</p>
+          <p class="drawer__consultant-meta" data-drawer-meta>3.0 credits/min</p>
+        </div>
+      </div>
+
+      <div class="dstep" data-step="account" hidden>
+        <form class="field field--flush" data-account-form novalidate>
+          <label class="field__label" for="drawer-email">Your email address</label>
+          <input class="input" id="drawer-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          <p class="field__error" data-email-error role="alert"></p>
+          <button class="btn btn--primary btn--block" type="submit">Email me a link</button>
+          <p class="field__hint">No password. We send a link, you follow it, and you are in.</p>
+        </form>
+      </div>
+
+      <div class="dstep" data-step="signedin" hidden>
+        <p class="drawer__lede">We sent a link to <strong data-signedin-email></strong>. Follow it and you are signed in.</p>
+        <button class="btn btn--primary btn--block" type="button" data-drawer-close>Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/book.js" defer></script>
+</body>
+</html>
