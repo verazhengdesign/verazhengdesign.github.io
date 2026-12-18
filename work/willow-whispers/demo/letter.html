@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willow Whispers - Written consultation</title>
+<meta name="description" content="Order a written reading. Your consultant has 48 hours to answer.">
+<meta name="theme-color" content="#F7F4EA">
+
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23164D43'/%3E%3Cpath d='M16 25c-4.4 0-8-3.4-8-7.7C8 12.6 16 7 16 7s8 5.6 8 10.3C24 21.6 20.4 25 16 25Z' fill='%23F7F4EA'/%3E%3C/svg%3E">
+</head>
+<body class="letter-page">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-head" id="site-head">
+  <div class="container site-head__inner">
+    <a class="brand" href="index.html" aria-label="Willow Whispers, home">
+      <img class="brand__logo" src="assets/img/logo.png" alt="" width="480" height="452">
+      <span class="brand__name">Willow Whispers</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+      <span class="sr-only">Menu</span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a href="index.html#consultants">Consultants</a></li>
+        <li><a href="book.html">Book a session</a></li>
+        <li><a href="letter.html" aria-current="page">Written consultation</a></li>
+        <li><a href="index.html#pricing">Pricing</a></li>
+        <li><a href="index.html#voices">Blog</a></li>
+      </ul>
+      <div class="site-nav__actions">
+        <button class="avatar-chip" type="button" data-drawer-open data-mode="signin" aria-label="Your account">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="link-quiet" type="button" data-drawer-open data-mode="signin">Sign in</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container letter">
+
+    <div class="letter__intro">
+      <p class="eyebrow">Written consultation</p>
+      <h1 class="book__title">Order a written reading.</h1>
+      <p class="book__lede">Charged when ordered. Your consultant has 48 hours to answer; otherwise the credits are refunded automatically. Your email is private. Do not include contact details.</p>
+    </div>
+
+    <!-- The same row of faces the booking page uses, so choosing a reader is
+         the same gesture in both places. -->
+    <section class="reader-pick" aria-labelledby="letter-pick-title">
+      <h2 class="sr-only" id="letter-pick-title">Choose a consultant</h2>
+      <ul class="reader-pick__list" data-reader-pick></ul>
+    </section>
+
+    <div class="letter__grid">
+
+      <section class="letter__order" aria-labelledby="letter-order-title">
+        <h2 class="sr-only" id="letter-order-title">Your question</h2>
+
+        <div class="sched__who">
+          <img class="avatar" data-letter-avatar src="assets/img/avatar-isabel.webp" alt="" width="44" height="44">
+          <div class="sched__who-meta">
+            <p class="sched__who-name" data-letter-name>Isabel</p>
+            <p class="sched__who-spec" data-letter-spec>Intuitive guidance · 20 credits a reading</p>
+          </div>
+          <span class="status" data-letter-status><span class="dot" aria-hidden="true"></span><span data-letter-status-label>Online now</span></span>
+        </div>
+
+        <div class="field field--flush letter__field">
+          <label class="field__label" for="letter-question">Your question</label>
+          <textarea class="input input--area" id="letter-question" rows="7"
+                    data-letter-text
+                    placeholder="Start anywhere. You do not have to explain it well."></textarea>
+          <p class="field__hint"><span data-letter-count>0</span> characters.</p>
+        </div>
+
+        <div class="letter__actions">
+          <button class="btn btn--ghost" type="button" data-letter-save>Save draft</button>
+          <button class="btn btn--primary" type="button" data-letter-order disabled>
+            Order with credits
+          </button>
+        </div>
+        <p class="letter__msg" data-letter-msg role="status"></p>
+
+        <div class="dsum letter__sum">
+          <div class="dsum__row">
+            <span>One written reading</span>
+            <strong data-letter-price>20.0 credits</strong>
+          </div>
+          <div class="dsum__row dsum__row--plain">
+            <span>Current balance</span>
+            <strong data-letter-balance>0.00 credits</strong>
+          </div>
+        </div>
+
+        <!-- Shown only when the balance will not cover the order. The same
+             packages the pricing section sells, so buying credits here is the
+             same decision made in the same shape. -->
+        <div class="letter__topup" data-letter-topup hidden>
+          <p class="letter__topup-title">You need more credits to send this.</p>
+          <p class="letter__topup-note" data-letter-short>20.0 credits short.</p>
+          <div class="packages letter__packages">
+            <div class="packages__list">
+              <article class="pack pack--row">
+                <div class="pack__info">
+                  <p class="pack__credits"><span class="pack__amount">25</span> credits</p>
+                  <p class="pack__price">$25.00 <span aria-hidden="true">·</span> $1.00 per credit</p>
+                </div>
+                <button class="btn btn--primary btn--sm pack__buy" type="button" data-buy-inline data-buy-credits="25">Buy</button>
+              </article>
+              <article class="pack pack--row pack--featured">
+                <div class="pack__info">
+                  <p class="pack__credits"><span class="pack__amount">100</span> credits
+                    <span class="pack__tag">20% saving</span></p>
+                  <p class="pack__price">$80.00 <span aria-hidden="true">·</span> $0.80 per credit</p>
+                </div>
+                <button class="btn btn--primary btn--sm pack__buy" type="button" data-buy-inline data-buy-credits="100">Buy</button>
+              </article>
+              <article class="pack pack--row">
+                <div class="pack__info">
+                  <p class="pack__credits"><span class="pack__amount">200</span> credits
+                    <span class="pack__tag">25% saving</span></p>
+                  <p class="pack__price">$150.00 <span aria-hidden="true">·</span> $0.75 per credit</p>
+                </div>
+                <button class="btn btn--primary btn--sm pack__buy" type="button" data-buy-inline data-buy-credits="200">Buy</button>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="who letter__who" aria-labelledby="letter-who-name">
+        <div class="who__banner">
+          <img src="assets/img/hero-coast.jpg" alt="" width="1200" height="420">
+          <img class="who__avatar" data-who-avatar src="assets/img/portrait-isabel.webp" alt="" width="1200" height="1200">
+        </div>
+        <div class="who__body">
+          <h2 class="who__name" id="letter-who-name" data-who-name>Isabel</h2>
+          <p class="who__role" data-who-role>Isabel · Silver Sage</p>
+          <p class="who__pitch" data-who-pitch></p>
+          <a class="who__more" data-who-link href="consultant.html?id=isabel">Read more about Isabel</a>
+
+          <dl class="who__facts">
+            <div>
+              <dt>Reading</dt>
+              <dd data-who-price>20.0 credits</dd>
+            </div>
+            <div>
+              <dt>Answer within</dt>
+              <dd>48 hours</dd>
+            </div>
+            <div>
+              <dt>Language</dt>
+              <dd data-who-language>English</dd>
+            </div>
+            <div>
+              <dt>Experience</dt>
+              <dd data-who-years>8 years</dd>
+            </div>
+            <div>
+              <dt>Gender</dt>
+              <dd data-who-gender>-</dd>
+            </div>
+            <div>
+              <dt>Where they are</dt>
+              <dd data-who-where>-</dd>
+            </div>
+          </dl>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ============================================================
+         HISTORY
+         Three states, three places. A draft costs nothing and is still
+         the visitor's to change. An ordered reading is in progress until
+         the consultant answers. An answered reading is completed, and
+         only that list grows, so search and filters live there.
+         ============================================================ -->
+    <div class="readings-stack" data-readings-root>
+      <section class="readings" aria-labelledby="drafts-title" data-drafts-section hidden>
+        <div class="readings__head">
+          <div>
+            <h2 class="readings__title" id="drafts-title">Drafts</h2>
+            <p class="readings__count" data-drafts-count></p>
+          </div>
+        </div>
+        <ul class="readings__list" data-drafts-list></ul>
+      </section>
+
+      <section class="readings" aria-labelledby="pending-title" data-pending-section hidden>
+        <div class="readings__head">
+          <div>
+            <h2 class="readings__title" id="pending-title">In progress</h2>
+            <p class="readings__count" data-pending-count></p>
+          </div>
+        </div>
+        <ul class="readings__list" data-pending-list></ul>
+      </section>
+
+      <section class="readings" aria-labelledby="readings-title">
+        <div class="readings__head">
+          <div>
+            <h2 class="readings__title" id="readings-title">Your written readings</h2>
+            <p class="readings__count" data-readings-count></p>
+          </div>
+        </div>
+
+        <div class="readings__tools" data-readings-tools hidden>
+          <div class="readings__search">
+            <label class="sr-only" for="readings-search">Search completed readings</label>
+            <input class="input" id="readings-search" type="search"
+                   placeholder="Search by question, answer or reader"
+                   data-readings-search autocomplete="off">
+          </div>
+
+          <div class="select-wrap readings__filter">
+            <label class="sr-only" for="readings-consultant">Filter by consultant</label>
+            <select class="select" id="readings-consultant" data-readings-consultant>
+              <option value="all">All consultants</option>
+            </select>
+            <svg class="select__chev" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="select-wrap readings__filter">
+            <label class="sr-only" for="readings-review">Filter by review</label>
+            <select class="select" id="readings-review" data-readings-review>
+              <option value="all">All readings</option>
+              <option value="reviewed">Reviewed</option>
+              <option value="unreviewed">Not reviewed</option>
+            </select>
+            <svg class="select__chev" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <ul class="readings__list" data-readings-list></ul>
+
+        <div class="readings__empty" data-readings-empty>
+          <p class="readings__empty-title">Nothing completed yet.</p>
+          <p class="readings__empty-text">An answered reading appears here, with its question and answer, once your consultant writes back.</p>
+        </div>
+
+        <div class="readings__empty" data-readings-noresults hidden>
+          <p class="readings__empty-title">No readings match.</p>
+          <p class="readings__empty-text">Try a different search, or clear the filters.</p>
+        </div>
+      </section>
+    </div>
+
+    <section class="policy" aria-labelledby="letter-policy-btn">
+      <div class="accordion" data-accordion>
+        <div class="accordion__item">
+          <h2 class="accordion__heading">
+            <button class="accordion__trigger" type="button"
+                    aria-expanded="false" aria-controls="letter-policy" id="letter-policy-btn">
+              How a written reading works
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+          </h2>
+          <div class="accordion__panel" id="letter-policy" role="region" aria-labelledby="letter-policy-btn" hidden>
+            <ul class="policy__list">
+              <li>You pay <strong>20 credits</strong> when you order. Nothing is charged while you are writing a draft.</li>
+              <li>Your consultant has <strong>48 hours</strong> to answer. If they do not, the credits come back automatically and the reading closes.</li>
+              <li>A draft is saved in this browser only. It is not sent, and nobody can read it until you order it.</li>
+              <li>Your email address is never passed to the consultant. Do not include contact details in your question.</li>
+              <li>Answers are meant for reflection. They are not medical, legal, financial or psychological advice.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="container site-foot__inner">
+
+    <div class="site-foot__left">
+      <a class="site-foot__brand" href="index.html">Willow Whispers</a>
+
+      <nav class="site-foot__cols" aria-label="Footer">
+        <ul>
+          <li><a href="index.html#faq">FAQs</a></li>
+          <li><a href="index.html#join">Contact</a></li>
+          <li><a href="index.html#birth">Birth tarot cards</a></li>
+        </ul>
+        <ul>
+          <li><a href="index.html#faq">Terms</a></li>
+          <li><a href="index.html#faq">Privacy</a></li>
+          <li><a href="index.html#faq">Cookie settings</a></li>
+        </ul>
+      </nav>
+
+      <p class="site-foot__disclaimer">For adults 18+. Readings offer guidance and reflection; they are not a substitute for professional medical, legal, financial or psychological advice.</p>
+    </div>
+
+    <div class="site-foot__news">
+      <h2 class="site-foot__letter-title">Willow's seasonal letter</h2>
+      <p class="site-foot__letter-text">Eight short letters a year, one for each turn of the Celtic wheel. A reflection, a question to sit with, nothing to sell.</p>
+      <form class="news-form" data-news-form novalidate>
+        <label class="sr-only" for="news-email">Your email address</label>
+        <input class="input" id="news-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+        <button class="btn btn--primary news-form__submit" type="submit">Subscribe</button>
+        <p class="news-form__msg" data-news-msg role="status"></p>
+      </form>
+      <p class="site-foot__letter-note">Unsubscribe any time. We never share your address.</p>
+    </div>
+  </div>
+
+  <div class="site-foot__water">
+    <img src="assets/img/water-footer-1600.jpg"
+         srcset="assets/img/water-footer-1600.jpg 1600w, assets/img/water-footer-2400.jpg 2400w"
+         sizes="100vw"
+         alt="" width="2400" height="782" loading="lazy" decoding="async">
+    <div class="container site-foot__base">
+      <p>© 2026 Willow Whispers.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="drawer" id="booking-drawer" hidden>
+  <div class="drawer__scrim" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer__head">
+      <p class="drawer__step" data-drawer-step>Sign in</p>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="drawer__scroll">
+      <h2 class="h2 drawer__title" id="drawer-title" data-drawer-title>Welcome back</h2>
+      <p class="drawer__lede" data-drawer-lede>Your balance and your past conversations are where you left them.</p>
+      <div class="drawer__consultant" data-drawer-consultant hidden>
+        <img class="avatar avatar--lg" data-drawer-avatar src="assets/img/avatar-isabel.webp" alt="" width="56" height="56">
+        <div>
+          <p class="drawer__consultant-name" data-drawer-name>Isabel</p>
+          <p class="drawer__consultant-meta" data-drawer-meta>3.0 credits/min</p>
+        </div>
+      </div>
+
+      <div class="dstep" data-step="account" hidden>
+        <form class="field field--flush" data-account-form novalidate>
+          <label class="field__label" for="drawer-email">Your email address</label>
+          <input class="input" id="drawer-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+          <p class="field__error" data-email-error role="alert"></p>
+          <button class="btn btn--primary btn--block" type="submit">Email me a link</button>
+          <p class="field__hint">No password. We send a link, you follow it, and you are in.</p>
+        </form>
+      </div>
+
+      <div class="dstep" data-step="signedin" hidden>
+        <p class="drawer__lede">We sent a link to <strong data-signedin-email></strong>. Follow it and you are signed in.</p>
+        <button class="btn btn--primary btn--block" type="button" data-drawer-close>Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/letter.js" defer></script>
+</body>
+</html>
