@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willow Whispers - Consultant</title>
+<meta name="description" content="One consultant, in their own words. Chat now, book a session, or write a letter.">
+<meta name="theme-color" content="#F7F4EA">
+
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23164D43'/%3E%3Cpath d='M16 25c-4.4 0-8-3.4-8-7.7C8 12.6 16 7 16 7s8 5.6 8 10.3C24 21.6 20.4 25 16 25Z' fill='%23F7F4EA'/%3E%3C/svg%3E">
+</head>
+<body class="detail-page">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-head" id="site-head">
+  <div class="container site-head__inner">
+    <a class="brand" href="index.html" aria-label="Willow Whispers, home">
+      <img class="brand__logo" src="assets/img/logo.png" alt="" width="480" height="452">
+      <span class="brand__name">Willow Whispers</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+      <span class="sr-only">Menu</span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a href="index.html#consultants">Consultants</a></li>
+        <li><a href="book.html">Book a session</a></li>
+        <li><a href="letter.html">Written consultation</a></li>
+        <li><a href="index.html#pricing">Pricing</a></li>
+        <li><a href="index.html#voices">Blog</a></li>
+      </ul>
+      <div class="site-nav__actions">
+        <button class="avatar-chip" type="button" data-drawer-open data-mode="signin" aria-label="Your account">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="link-quiet" type="button" data-drawer-open data-mode="signin">Sign in</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container detail">
+
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="index.html#consultants">Our consultants</a>
+      <span aria-hidden="true">/</span>
+      <span data-crumb-name>Consultant</span>
+    </nav>
+
+    <div class="detail__grid">
+
+      <div class="detail__identity">
+        <div class="detail__head">
+          <img class="detail__photo" data-detail-avatar src="assets/img/reader-aisha.jpg"
+               alt="" width="128" height="128">
+          <div>
+            <h1 class="detail__name" data-detail-name>Aisha</h1>
+            <p class="detail__skill" data-detail-skill></p>
+            <p class="detail__status" data-detail-status>
+              <span class="status status--online"><span class="dot" aria-hidden="true"></span>Available now</span>
+            </p>
+          </div>
+        </div>
+
+        <p class="detail__pitch" data-detail-pitch></p>
+
+        <dl class="detail__facts">
+          <div>
+            <dt>Language</dt>
+            <dd data-detail-language>-</dd>
+          </div>
+          <div>
+            <dt>Experience</dt>
+            <dd data-detail-years>-</dd>
+          </div>
+          <div>
+            <dt>Gender</dt>
+            <dd data-detail-gender>-</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Sticky action card. One primary path, two named alternatives, and
+           the price visible before any click. On a phone it is placed between
+           the identity and the long read, since a price for a person whose
+           name has not appeared yet reads like an advert. -->
+      <aside class="detail__aside" aria-label="Start a conversation">
+        <div class="action-card">
+          <p class="action-card__eyebrow">Your next moment of clarity</p>
+          <p class="action-card__title">Let us talk.</p>
+
+          <div class="action-card__rate">
+            <span class="action-card__amount">3.0</span>
+            <span class="action-card__unit">credits a minute</span>
+          </div>
+
+          <button class="btn btn--primary btn--block" type="button" data-detail-chat>Chat now</button>
+          <p class="action-card__fine">Only charged while you are connected. End any time.</p>
+
+          <p class="action-card__label">Prefer another way?</p>
+          <button class="action-card__alt" type="button" data-detail-session>
+            <span class="action-card__alt-name">Book a session</span>
+            <span class="action-card__alt-meta">Choose a day and a time</span>
+          </button>
+          <button class="action-card__alt" type="button" data-detail-letter>
+            <span class="action-card__alt-name">Write a letter</span>
+            <span class="action-card__alt-meta">20 credits, an answer within two days</span>
+          </button>
+
+          <p class="action-card__fine action-card__fine--last">Private conversations. Human connection.</p>
+        </div>
+      </aside>
+
+      <div class="detail__bio">
+        <section class="detail__section" aria-labelledby="detail-intro">
+          <h2 class="detail__label" id="detail-intro">In their own words</h2>
+          <p class="detail__prose" data-detail-intro></p>
+          <p class="detail__prose" data-detail-approach></p>
+        </section>
+
+        <section class="detail__section" aria-labelledby="detail-helps">
+          <h2 class="detail__label" id="detail-helps">What they can help with</h2>
+          <ul class="detail__helps" data-detail-helps></ul>
+        </section>
+
+        <!-- The part the reference page leaves out: someone who has already
+             done this, saying what it was actually like. -->
+        <section class="detail__section" aria-labelledby="detail-voices">
+          <h2 class="detail__label" id="detail-voices">From people who booked</h2>
+          <figure class="detail__quote">
+            <blockquote data-detail-quote>"I came in with a knot in my chest and no words for it. Twenty minutes later I had words."</blockquote>
+            <figcaption data-detail-quote-by>Nora, 34</figcaption>
+          </figure>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============================================================
+     FOOTER
+     The same structure as the homepage footer, with the section
+     links resolved to index.html and no #apply anchor, because
+     the application form lives there. Keep the class names and
+     block order identical to index.html.
+
+     No site-foot--after-sage here: this page ends on cream, so the
+     footer's arc is cream and invisible. The reference only curves
+     the FAQ-to-footer seam, and that seam only exists on the
+     homepage.
+     ============================================================ -->
+<footer class="site-foot">
+  <div class="container site-foot__inner">
+
+    <!-- Left: who this is, and every way into the site. -->
+    <div class="site-foot__left">
+      <a class="site-foot__brand" href="index.html">Willow Whispers</a>
+
+      <nav class="site-foot__cols" aria-label="Footer">
+        <ul>
+          <li><a href="index.html#faq">FAQs</a></li>
+          <li><a href="index.html#join">Contact</a></li>
+          <li><a href="index.html#birth">Birth tarot cards</a></li>
+        </ul>
+        <ul>
+          <li><a href="index.html#faq">Terms</a></li>
+          <li><a href="index.html#faq">Privacy</a></li>
+          <li><a href="index.html#faq">Cookie settings</a></li>
+        </ul>
+      </nav>
+
+      <p class="site-foot__disclaimer">For adults 18+. Readings offer guidance and reflection; they are not a substitute for professional medical, legal, financial or psychological advice.</p>
+    </div>
+
+    <!-- Right: the letter. A card on the cream, not a band across it. -->
+    <div class="site-foot__news">
+      <h2 class="site-foot__letter-title">Willow's seasonal letter</h2>
+      <p class="site-foot__letter-text">Eight short letters a year, one for each turn of the Celtic wheel. A reflection, a question to sit with, nothing to sell.</p>
+      <form class="news-form" data-news-form novalidate>
+        <label class="sr-only" for="news-email">Your email address</label>
+        <input class="input" id="news-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+        <button class="btn btn--primary news-form__submit" type="submit">Subscribe</button>
+        <p class="news-form__msg" data-news-msg role="status"></p>
+      </form>
+      <p class="site-foot__letter-note">Unsubscribe any time. We never share your address.</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       THE WATER
+       The photograph is the footer's floor, not its background: the
+       cream above it is real content space, and the picture is a band
+       beneath everything, running the full width of the window.
+
+       The band's height is one number, --foot-water-h, so the text
+       above it can never drift into the picture. The file is already
+       cream along its top edge, which is what makes the join read as
+       a shoreline rather than a pasted strip.
+       ============================================================ -->
+  <div class="site-foot__water">
+    <img src="assets/img/water-footer-1600.jpg"
+         srcset="assets/img/water-footer-1600.jpg 1600w, assets/img/water-footer-2400.jpg 2400w"
+         sizes="100vw"
+         alt="" width="2400" height="782" loading="lazy" decoding="async">
+    <div class="container site-foot__base">
+      <p>© 2026 Willow Whispers.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="drawer" id="booking-drawer" hidden>
+  <div class="drawer__scrim" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer__head">
+      <span class="drawer__step" data-drawer-step>Booking</span>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="Close">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer__scroll">
+      <h2 class="h2 drawer__title" id="drawer-title" data-drawer-title tabindex="-1">Talk with Aisha</h2>
+      <p class="drawer__lede" data-drawer-lede></p>
+
+      <div class="drawer__consultant" data-drawer-consultant>
+        <img class="avatar avatar--lg" data-drawer-avatar src="assets/img/reader-aisha.jpg" alt="" width="56" height="56">
+        <div>
+          <p class="drawer__consultant-name" data-drawer-name>Aisha</p>
+          <p class="drawer__consultant-meta" data-drawer-meta>3.0 credits/min</p>
+        </div>
+      </div>
+
+      <div class="dstep" data-step="details">
+        <fieldset class="field field--flush">
+          <legend class="field__label">How long would you like?</legend>
+          <div class="chips" data-drawer-minutes role="group" aria-label="How long would you like">
+            <button class="chip" type="button" data-dminutes="10">10 min</button>
+            <button class="chip" type="button" data-dminutes="20" aria-pressed="true">20 min</button>
+            <button class="chip" type="button" data-dminutes="30">30 min</button>
+          </div>
+        </fieldset>
+
+        <div class="dsum">
+          <div class="dsum__row">
+            <span data-drawer-math>20 minutes at 3.0 credits/min</span>
+            <strong data-drawer-total>60.0 credits</strong>
+          </div>
+          <p class="dsum__note" data-drawer-balance>A $100 top-up covers this session</p>
+        </div>
+
+        <div class="field field--flush">
+          <label class="field__label" for="drawer-msg">Your first message <span class="field__hint">optional</span></label>
+          <textarea class="input input--area" id="drawer-msg" rows="2" maxlength="240" placeholder="You do not have to explain it well. A sentence is enough."></textarea>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="button" data-drawer-next="account">Continue</button>
+
+        <div class="promise">
+          <p class="promise__line">End the conversation whenever you like.</p>
+          <p class="promise__line">You are charged only for the minutes you use, and anything you do not use goes straight back to your credit balance.</p>
+        </div>
+      </div>
+
+      <div class="dstep" data-step="account" hidden>
+        <p class="drawer__lede">Sign in to continue. No password, we send a link.</p>
+        <form class="dform" data-account-form novalidate>
+          <div class="field field--flush">
+            <label class="field__label" for="drawer-email">Email address</label>
+            <input class="input" id="drawer-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+            <p class="field__error" data-email-error role="alert"></p>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">Continue</button>
+        </form>
+        <p class="drawer__fine">No password. We send a link, and nothing else.</p>
+      </div>
+
+      <div class="dstep" data-step="signedin" hidden>
+        <p class="drawer__lede">Signed in as <strong data-signedin-email>you</strong>. Your balance and past conversations are where you left them.</p>
+        <a class="btn btn--primary btn--block" href="index.html#consultants" data-drawer-close>Find a consultant</a>
+      </div>
+
+      <div class="dstep" data-step="letter" hidden>
+        <p class="drawer__lede">Write as much or as little as you like. One answer comes back within two days, and you can read it as often as you want.</p>
+
+        <div class="field field--flush">
+          <label class="field__label" for="letter-body">Your letter</label>
+          <textarea class="input input--area letter__body" id="letter-body" rows="8" maxlength="2000"
+                    placeholder="Start anywhere. You do not have to explain it well."></textarea>
+          <p class="field__hint letter__count"><span data-letter-count>0</span> of 2000 characters</p>
+        </div>
+
+        <div class="dsum">
+          <div class="dsum__row">
+            <span>One written answer</span>
+            <strong>20.0 credits</strong>
+          </div>
+          <p class="dsum__note">Charged once, when you send it. No per minute cost.</p>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="button" data-letter-send>Send my letter</button>
+        <p class="drawer__fine">If the answer does not reach you, the credits come back.</p>
+      </div>
+
+      <div class="dstep" data-step="notify" hidden>
+        <p class="drawer__lede">Leave an address and we send one message when she is free. Nothing after that.</p>
+        <form class="dform" data-notify-form novalidate>
+          <div class="field field--flush">
+            <label class="field__label" for="notify-email">Email address</label>
+            <input class="input" id="notify-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+            <p class="field__error" data-email-error role="alert"></p>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">Tell me when she is free</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/detail.js" defer></script>
+</body>
+</html>
