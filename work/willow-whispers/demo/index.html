@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Willow Whispers - Space to breathe. Someone to listen.</title>
+<meta name="theme-color" content="#F7F4EA">
+
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23164D43'/%3E%3Cpath d='M16 25c-4.4 0-8-3.4-8-7.7C8 12.6 16 7 16 7s8 5.6 8 10.3C24 21.6 20.4 25 16 25Z' fill='%23F7F4EA'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="site-head" id="site-head">
+  <div class="container site-head__inner">
+    <a class="brand" href="#top" aria-label="Willow Whispers, home">
+      <img class="brand__logo" src="assets/img/logo.png" alt="" width="480" height="452">
+      <span class="brand__name">Willow Whispers</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+      <span class="sr-only">Menu</span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a href="#consultants">Consultants</a></li>
+        <li><a href="book.html">Book a session</a></li>
+        <li><a href="letter.html">Written consultation</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#voices">Blog</a></li>
+      </ul>
+      <div class="site-nav__actions">
+        <button class="avatar-chip" type="button" data-drawer-open data-mode="signin" aria-label="Your account">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="8.5" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <button class="link-quiet" type="button" data-drawer-open data-mode="signin">Sign in</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__media">
+      <img src="assets/img/hero-coast.jpg"
+           alt="A woman with red hair sitting on a blanket among tarot cards, on a grassy headland above the sea, with a stone circle behind her."
+           width="1024" height="526" fetchpriority="high">
+    </div>
+
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <h1 class="display" id="hero-title">Space to breathe.<br>Someone to listen.</h1>
+        <p class="hero__sub">Personal readings and meaningful conversation with real people, whenever you need them.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#consultants" data-online-cta data-min-count="3">
+            <span>Start a chat</span>
+            <span class="count" data-online-count>3</span>
+          </a>
+          <button class="btn btn--soft" type="button" data-drawer-open data-mode="signup">
+            Sign up free
+          </button>
+        </div>
+        <p class="hero__note">Free to join. Choose your reader and see their rate before you chat.</p>
+      </div>
+
+      <!-- Live availability card (v3 reference). Rows are buttons.
+           PLACEHOLDER DATA: wire to the real presence API, see README. -->
+      <aside class="now-card" aria-labelledby="now-title" data-now-card>
+        <div class="now-card__head">
+          <h2 class="now-card__title" id="now-title" data-now-title>Online now</h2>
+          <span class="status status--live" data-now-badge><span class="dot" aria-hidden="true"></span>Live</span>
+        </div>
+        <ul class="now-card__list" data-now-list>
+          <li>
+            <button class="now-card__row" type="button" data-book="isabel" data-now-row="isabel">
+              <img class="avatar" src="assets/img/avatar-isabel.webp" alt="" width="44" height="44" loading="lazy">
+              <span class="now-card__meta">
+                <span class="now-card__name">Isabel</span>
+                <span class="now-card__spec">Intuitive guidance · 3.0 credits/min</span>
+              </span>
+              <span class="status status--online"><span class="dot" aria-hidden="true"></span><span class="sr-only">Online. </span>Now</span>
+            </button>
+          </li>
+          <li>
+            <button class="now-card__row" type="button" data-book="zach" data-now-row="zach">
+              <img class="avatar" src="assets/img/avatar-zach.webp" alt="" width="44" height="44" loading="lazy">
+              <span class="now-card__meta">
+                <span class="now-card__name">Zach</span>
+                <span class="now-card__spec">Patterns and direction · 3.0 credits/min</span>
+              </span>
+              <span class="status status--online"><span class="dot" aria-hidden="true"></span><span class="sr-only">Online. </span>Now</span>
+            </button>
+          </li>
+        </ul>
+
+        <!-- The nobody-free state. Hidden by default and shown by
+             initAvailability when the presence count is zero, so the markup
+             still reads correctly with scripts off. The two links are the two
+             things that work regardless of who is online. -->
+        <div class="now-card__empty" data-now-empty hidden>
+          <p class="now-card__empty-count">0 readers available</p>
+          <p class="now-card__empty-body">
+            Our readers are away just now.
+            <a href="#pricing">Book a session</a> or explore
+            <a href="#consultants">their profiles</a> below.
+          </p>
+        </div>
+
+        <p class="now-card__foot"><a href="#consultants">See all consultants</a></p>
+      </aside>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       BREATHING
+       First section under the hero, so the page opens with a pause
+       rather than a choice. Nothing is asked for yet.
+       ============================================================ -->
+  <section class="section section--calm" id="pause" aria-labelledby="pause-title">
+    <div class="container pause">
+      <div class="pause__copy">
+        <p class="eyebrow">Before anything else</p>
+        <h2 class="h2" id="pause-title">Breathe.</h2>
+        <p class="section__lede">Follow the circle for a moment. There is no rush here.</p>
+        <p class="pause__aside">Everything on this page can wait. Start when you are ready.</p>
+      </div>
+
+      <div class="breath" data-breath="pause">
+        <div class="breath__stage">
+          <div class="breath__circle" data-breath-circle>
+            <span class="breath__ring"></span>
+            <span class="breath__ring breath__ring--inner"></span>
+          </div>
+        </div>
+        <p class="breath__label" data-breath-label aria-live="polite">Ready when you are</p>
+        <p class="breath__count" data-breath-count>Four breaths · about 40 seconds</p>
+        <div class="breath__actions">
+          <button class="btn btn--primary" type="button" data-breath-start>Begin</button>
+          <button class="link-quiet" type="button" data-breath-skip hidden>Skip this</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       READERS
+       ============================================================ -->
+  <section class="section section--tint" id="consultants" aria-labelledby="consultants-title">
+    <div class="container">
+      <div class="section__head">
+        <p class="eyebrow">Our consultants</p>
+        <h2 class="h2" id="consultants-title">People who listen for a living</h2>
+      </div>
+
+      <ul class="consultant-list" data-consultant-list>
+        <li class="ccard" data-consultant-id="isabel" data-status="online">
+          <a class="ccard__link" href="consultant.html?id=isabel" aria-label="Isabel, read more">
+            <div class="ccard__media">
+              <span class="ccard__disc">
+                <span class="ccard__disc-art">
+                  <img src="assets/img/portrait-isabel.webp" alt="Isabel, a reader and healer, smiling." width="1000" height="1000" loading="lazy">
+                </span>
+              </span>
+              <span class="status status--online ccard__status"><span class="dot" aria-hidden="true"></span>Online now</span>
+            </div>
+            <div class="ccard__body">
+              <h3 class="ccard__name">Isabel</h3>
+              <p class="ccard__skill">Psychic · Medium · Tarot and Angel Cards · Reiki Master</p>
+              <p class="ccard__pitch">An Indigenous reader and healer who works with what you already half know.</p>
+              <ul class="ccard__helps">
+                <li>A decision you keep circling</li>
+                <li>A loss you are still carrying</li>
+                <li>Wanting to trust your own knowing</li>
+              </ul>
+            </div>
+          </a>
+          <div class="ccard__foot">
+            <p class="ccard__rate"><span class="ccard__amount">3.0</span><span class="ccard__unit">credits/min</span></p>
+            <div class="ccard__acts">
+              <button class="btn btn--primary btn--sm" type="button" data-book="isabel">Chat now</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-letter="isabel">Written consultation</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="ccard" data-consultant-id="zach" data-status="online">
+          <a class="ccard__link" href="consultant.html?id=zach" aria-label="Zach, read more">
+            <div class="ccard__media">
+              <span class="ccard__disc">
+                <span class="ccard__disc-art">
+                  <img src="assets/img/portrait-zach.webp" alt="Zach, calm expression, in a light shirt." width="1000" height="1000" loading="lazy">
+                </span>
+              </span>
+              <span class="status status--online ccard__status"><span class="dot" aria-hidden="true"></span>Online now</span>
+            </div>
+            <div class="ccard__body">
+              <h3 class="ccard__name">Zach</h3>
+              <p class="ccard__skill">Tarot · Oracle cards · Energy readings</p>
+              <p class="ccard__pitch">Reads the pattern underneath a situation, then says it plainly.</p>
+              <ul class="ccard__helps">
+                <li>A situation with no clear shape</li>
+                <li>The same story, playing again</li>
+                <li>A relationship you cannot read</li>
+              </ul>
+            </div>
+          </a>
+          <div class="ccard__foot">
+            <p class="ccard__rate"><span class="ccard__amount">3.0</span><span class="ccard__unit">credits/min</span></p>
+            <div class="ccard__acts">
+              <button class="btn btn--primary btn--sm" type="button" data-book="zach">Chat now</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-letter="zach">Written consultation</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="ccard" data-consultant-id="trudy" data-status="busy">
+          <a class="ccard__link" href="consultant.html?id=trudy" aria-label="Trudy, read more">
+            <div class="ccard__media">
+              <span class="ccard__disc">
+                <span class="ccard__disc-art">
+                  <img src="assets/img/portrait-trudy.webp" alt="Trudy, smiling, in a tan jacket." width="1000" height="1000" loading="lazy">
+                </span>
+              </span>
+              <span class="status status--busy ccard__status"><span class="dot" aria-hidden="true"></span>Back at 18:30</span>
+            </div>
+            <div class="ccard__body">
+              <h3 class="ccard__name">Trudy</h3>
+              <p class="ccard__skill">Tarot · Medium · Clairvoyant · Claircognizant · Clairsentient</p>
+              <p class="ccard__pitch">A Native Seer carrying a two-hundred-year lineage of medicine healers.</p>
+              <ul class="ccard__helps">
+                <li>Hearing from someone who has died</li>
+                <li>A recurring dream you cannot read</li>
+                <li>Feeling unseen inside your family</li>
+              </ul>
+            </div>
+          </a>
+          <div class="ccard__foot">
+            <p class="ccard__rate"><span class="ccard__amount">3.0</span><span class="ccard__unit">credits/min</span></p>
+            <div class="ccard__acts">
+              <button class="btn btn--warm btn--sm" type="button" data-notify="trudy">Notify me</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-letter="trudy">Written consultation</button>
+            </div>
+          </div>
+        </li>
+
+        <li class="ccard" data-consultant-id="clarke" data-status="offline">
+          <a class="ccard__link" href="consultant.html?id=clarke" aria-label="Clarke, read more">
+            <div class="ccard__media">
+              <span class="ccard__disc">
+                <span class="ccard__disc-art">
+                  <img src="assets/img/portrait-clarke.webp" alt="Clarke, in a tan suit, looking towards the camera." width="1000" height="1000" loading="lazy">
+                </span>
+              </span>
+              <span class="status status--offline ccard__status"><span class="dot" aria-hidden="true"></span>Offline</span>
+            </div>
+            <div class="ccard__body">
+              <h3 class="ccard__name">Clarke</h3>
+              <p class="ccard__skill">Korean Hand Therapy · Long-distance healing</p>
+              <p class="ccard__pitch">Works at a distance, through the hands, on what the body has been holding.</p>
+              <ul class="ccard__helps">
+                <li>A body that will not settle</li>
+                <li>Worry with no obvious cause</li>
+                <li>Wanting quiet after a long stretch</li>
+              </ul>
+            </div>
+          </a>
+          <div class="ccard__foot">
+            <p class="ccard__rate"><span class="ccard__amount">3.0</span><span class="ccard__unit">credits/min</span></p>
+            <div class="ccard__acts">
+              <button class="btn btn--warm btn--sm" type="button" data-notify="clarke">Notify me</button>
+              <button class="btn btn--ghost btn--sm" type="button" data-letter="clarke">Written consultation</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <p class="consultant-inline-trust">
+        Every consultant is interviewed, background checked and observed in live sessions.
+        <a href="#about">How we choose them</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PRICING
+       ============================================================ -->
+  <section class="section section--dark" id="pricing" aria-labelledby="pricing-title">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <p class="eyebrow eyebrow--light">Pricing</p>
+        <h2 class="h2" id="pricing-title">Know what a conversation costs before it starts</h2>
+        <p class="pricing__lede">Choose a credit package. Every reader's rate is shown before you connect, and one credit is one US dollar at the base rate.</p>
+      </div>
+
+      <div class="packages">
+        <div class="packages__list">
+          <article class="pack">
+            <p class="pack__tag">A first conversation</p>
+            <p class="pack__credits"><span class="pack__amount">25</span> credits</p>
+            <p class="pack__price">$25.00 <span aria-hidden="true">·</span> $1.00 per credit</p>
+            <button class="btn btn--primary btn--block pack__buy" type="button" data-buy-credits="25">Buy credits</button>
+          </article>
+
+          <article class="pack pack--featured">
+            <p class="pack__tag">20% package saving</p>
+            <p class="pack__credits"><span class="pack__amount">100</span> credits</p>
+            <p class="pack__price">$80.00 <span aria-hidden="true">·</span> $0.80 per credit</p>
+            <button class="btn btn--primary btn--block pack__buy" type="button" data-buy-credits="100">Buy credits</button>
+          </article>
+
+          <article class="pack">
+            <p class="pack__tag">25% package saving</p>
+            <p class="pack__credits"><span class="pack__amount">200</span> credits</p>
+            <p class="pack__price">$150.00 <span aria-hidden="true">·</span> $0.75 per credit</p>
+            <button class="btn btn--primary btn--block pack__buy" type="button" data-buy-credits="200">Buy credits</button>
+          </article>
+        </div>
+
+        <aside class="promo" aria-labelledby="promo-title">
+          <p class="promo__eyebrow" id="promo-title">A little extra</p>
+          <p class="promo__text">Try <span class="promo__code">SAGE20</span> for 20% off Silver Sage's credit rate. You can combine this with your package savings.</p>
+        </aside>
+      </div>
+
+      <ul class="promises">
+        <li>
+          <h3 class="promises__title">Charged by the minute</h3>
+          <p>Each reader's rate is shown in credits per minute, and the clock only runs while you are connected. Not before, not after.</p>
+        </li>
+        <li>
+          <h3 class="promises__title">No connection, no charge</h3>
+          <p>Waiting for your reader to accept does not use credits, and if they never answer nothing is taken from your balance.</p>
+        </li>
+        <li>
+          <h3 class="promises__title">Balance does not expire</h3>
+          <p>One credit is US$1, so the total in credits is the price you pay. Whatever is left stays in your account, for whenever you come back.</p>
+        </li>
+        <li>
+          <h3 class="promises__title">A bill you can check</h3>
+          <p>End the conversation and the minute-by-minute breakdown appears at once.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       BIRTHDAY TAROT
+       Month and day in, two cards out. The pair is derived arithmetically
+       from the date, never from a prediction: it names a pattern, as the
+       rest of the deck names a situation. See main.js section 05b.
+
+       The section is staged in the order the stakeholder asked for:
+       enter a date, see the result, understand it, explore it, and only
+       then learn more. The arithmetic is behind a disclosure at the end,
+       so the first screen is a result rather than a lesson.
+       ============================================================ -->
+  <section class="section birth" id="birth" aria-labelledby="birth-name">
+    <h2 class="sr-only" id="birth-name">Your birth cards</h2>
+    <div class="container">
+      <!-- Stage one. Only this is on screen until a date is entered, so the
+           first thing a visitor meets is a form, not a wall of explanation. -->
+      <div class="birth__intro" data-birth-intro>
+        <div class="birth__intro-grid">
+          <figure class="birth__photo">
+            <img src="assets/img/birth-portrait.jpg"
+                 alt="A woman with red hair sitting on a blanket with tarot cards spread in front of her, a stone circle on the headland behind."
+                 width="760" height="950" loading="lazy">
+          </figure>
+
+          <div class="birth__copy">
+            <p class="eyebrow">Find your birth tarot card</p>
+            <h2 class="h2 birth__title" id="birth-title">The two cards you were <em>born</em> under.</h2>
+            <p class="birth__lede">Your birth date points to two cards. One shows how you meet the world. One shows what sits underneath. Free to look, no account needed.</p>
+
+            <form class="birth__form" data-birth-form novalidate>
+              <div class="field field--flush birth__field">
+                <label class="field__label" for="birth-date">Your date of birth</label>
+                <div class="birth__row">
+                  <div class="birth__input-wrap">
+                    <input class="input input--date" id="birth-date" type="date" name="birthdate"
+                           placeholder="mm/dd/yyyy" autocomplete="bday" required
+                           aria-describedby="birth-error">
+                    <svg class="birth__cal" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                      <rect x="2.5" y="4" width="15" height="13.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                      <path d="M2.5 8h15M6.5 2.5v3M13.5 2.5v3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <button class="btn btn--primary" type="submit">Show my cards</button>
+                </div>
+                <p class="field__error" data-birth-error role="alert" id="birth-error"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage two onwards. Hidden until a date is accepted. -->
+      <div class="birth__stage" data-birth-stage hidden>
+        <div class="birth__stage-head">
+          <p class="eyebrow" data-birth-eyebrow>Your cards</p>
+          <h2 class="h2 birth__stage-title" data-birth-heading>These are the cards your date points to.</h2>
+          <p class="birth__stage-lede" data-birth-sub>Born 14 March. Two cards, and what each one is saying.</p>
+        </div>
+
+        <div class="birth__pair" data-birth-pair>
+          <div class="bpair" data-birth-card-order="personality">
+            <button class="bcard" type="button" data-birth-card="personality" aria-pressed="false" aria-label="Turn over the personality card">
+              <span class="bcard__inner">
+                <span class="bcard__face bcard__face--back" aria-hidden="true">
+                  <span class="bcard__frame"></span>
+                  <span class="bcard__sigil"><img src="assets/img/logo-mark.png" alt="" width="288" height="288" loading="lazy"></span>
+                </span>
+                <span class="bcard__face bcard__face--front">
+                  <span class="bcard__num" data-birth-num></span>
+                  <span class="bcard__glyph" aria-hidden="true" data-birth-glyph></span>
+                  <span class="bcard__name" data-birth-card-name></span>
+                </span>
+              </span>
+            </button>
+            <p class="bcard__label">Personality card</p>
+            <p class="bcard__hint" data-birth-hint>How you meet the world.</p>
+          </div>
+
+          <div class="bpair" data-birth-card-order="soul">
+            <button class="bcard" type="button" data-birth-card="soul" aria-pressed="false" aria-label="Turn over the soul card">
+              <span class="bcard__inner">
+                <span class="bcard__face bcard__face--back" aria-hidden="true">
+                  <span class="bcard__frame"></span>
+                  <span class="bcard__sigil"><img src="assets/img/logo-mark.png" alt="" width="288" height="288" loading="lazy"></span>
+                </span>
+                <span class="bcard__face bcard__face--front">
+                  <span class="bcard__num" data-birth-num></span>
+                  <span class="bcard__glyph" aria-hidden="true" data-birth-glyph></span>
+                  <span class="bcard__name" data-birth-card-name></span>
+                </span>
+              </span>
+            </button>
+            <p class="bcard__label">Soul card</p>
+            <p class="bcard__hint" data-birth-hint>What sits underneath.</p>
+          </div>
+
+          <!-- Only a month and day that total exactly 19 produce a third
+               card, so this slot is off the page for every other date. -->
+          <div class="bpair" data-birth-destiny-wrap hidden>
+            <button class="bcard" type="button" data-birth-card="destiny" aria-pressed="false" aria-label="Turn over the destiny card">
+              <span class="bcard__inner">
+                <span class="bcard__face bcard__face--back" aria-hidden="true">
+                  <span class="bcard__frame"></span>
+                  <span class="bcard__sigil"><img src="assets/img/logo-mark.png" alt="" width="288" height="288" loading="lazy"></span>
+                </span>
+                <span class="bcard__face bcard__face--front">
+                  <span class="bcard__num" data-birth-num></span>
+                  <span class="bcard__glyph" aria-hidden="true" data-birth-glyph></span>
+                  <span class="bcard__name" data-birth-card-name></span>
+                </span>
+              </span>
+            </button>
+            <p class="bcard__label">Destiny card</p>
+            <p class="bcard__hint" data-birth-hint>The turning point between the two.</p>
+          </div>
+        </div>
+
+        <p class="birth__reveal" data-birth-reveal hidden></p>
+
+        <div class="birth__reading" data-birth-reading hidden>
+          <div class="birth__read">
+            <p class="birth__read-kicker">What it means</p>
+            <p class="birth__read-body" data-birth-mean></p>
+          </div>
+          <div class="birth__read">
+            <p class="birth__read-kicker">What it says about you</p>
+            <p class="birth__read-body" data-birth-says></p>
+          </div>
+        </div>
+
+        <div class="birth__more" data-birth-more hidden>
+          <div class="birth__mail">
+            <h3 class="birth__mail-title">Want the longer version?</h3>
+            <p class="birth__mail-body" data-birth-mail-body>We can send your cards with a longer reading, written for your date. Enter your email and we will send it to you.</p>
+            <form class="birth__mail-form" data-birth-mail-form novalidate>
+              <label class="sr-only" for="birth-email">Email address</label>
+              <input class="input" id="birth-email" type="email" name="email"
+                     placeholder="you@example.com" autocomplete="email" required>
+              <button class="btn btn--primary" type="submit" data-birth-mail-btn>Email me my reading</button>
+              <p class="field__error" data-birth-mail-msg role="alert"></p>
+            </form>
+            <p class="birth__mail-alt">
+              Or talk it through with someone.
+              <a href="#consultants">Start a chat</a>
+            </p>
+          </div>
+
+          <details class="birth__how" data-birth-how>
+            <summary class="birth__how-summary">
+              <span>How we worked it out</span>
+              <svg class="birth__how-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </summary>
+            <div class="birth__how-body">
+              <p>Add your birth month to your birth day. If the number is above 22, add its digits together and keep going until it is 22 or lower.</p>
+              <p data-birth-math></p>
+              <p>The birth year is not used. Everyone born on the same day of the same month shares your pair, so the cards describe a pattern rather than a moment.</p>
+              <p class="birth__how-aside">Two cards is the usual result. A total of exactly 19 turns three, and a total of 22 pairs The Fool with The Emperor. Both are handled above.</p>
+            </div>
+          </details>
+
+          <button class="birth__again" type="button" data-birth-again>Try another date</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       HOW IT WORKS
+       ============================================================ -->
+  <section class="section" id="how-it-works" aria-labelledby="steps-title">
+    <div class="container steps">
+      <div class="steps__head">
+        <p class="eyebrow">How it works</p>
+        <h2 class="h2" id="steps-title">Three unhurried steps</h2>
+        <p class="section__lede">Nothing renews. Nothing is bundled. You can stop in the middle of a sentence and nothing is lost.</p>
+      </div>
+
+      <ol class="steps__list">
+        <li class="step">
+          <span class="step__num" aria-hidden="true">1</span>
+          <h3 class="h3">Choose a consultant</h3>
+          <p>Read their profile and find an approach that feels right for you.</p>
+        </li>
+        <li class="step">
+          <span class="step__num" aria-hidden="true">2</span>
+          <h3 class="h3">Add credits</h3>
+          <p>Create your free account and choose a credit package. See your consultant's rate before you begin.</p>
+        </li>
+        <li class="step">
+          <span class="step__num" aria-hidden="true">3</span>
+          <h3 class="h3">Talk privately</h3>
+          <p>Your chat starts when your consultant accepts. You can end the conversation at any time.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       VETTING
+       ============================================================ -->
+  <section class="section" id="about" aria-labelledby="vet-title">
+    <div class="container">
+      <div class="section__head section__head--center">
+        <p class="eyebrow">Real people, carefully chosen</p>
+        <h2 class="h2" id="vet-title">How we choose our consultants</h2>
+      </div>
+
+      <div class="isnot">
+        <div class="isnot__card isnot__card--is">
+          <h3 class="isnot__title">What Willow is</h3>
+          <ul class="isnot__list">
+            <li>A place to talk things through with a real person</li>
+            <li>Guidance, reflection and comfort</li>
+            <li>Private and confidential, always</li>
+            <li>Here when you need us, never chasing you</li>
+          </ul>
+        </div>
+
+        <div class="isnot__card isnot__card--isnot">
+          <h3 class="isnot__title">What Willow isn't</h3>
+          <ul class="isnot__list isnot__list--dash">
+            <li>Medical, legal, financial or psychological advice</li>
+            <li>A promise of certainty about the future</li>
+            <li>Curses, spells or "removal" fees. Ever.</li>
+          </ul>
+          <p class="isnot__note">If you are in crisis or feel unsafe, please contact local emergency services or a support line in your country.</p>
+        </div>
+      </div>
+
+      <div class="join" id="join">
+        <div class="join__copy">
+          <h2 class="join__title" id="join-title">Are you a consultant?</h2>
+          <p class="join__text">We are always glad to meet thoughtful, kind practitioners.</p>
+        </div>
+        <button class="btn btn--ghost join__cta" type="button" data-drawer-open data-mode="apply">Apply as a consultant</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS
+       ============================================================ -->
+  <section class="section" id="voices" aria-labelledby="voices-title">
+    <div class="container">
+      <div class="voices__head">
+        <p class="eyebrow">Voices</p>
+        <h2 class="voices__title" id="voices-title">"I felt heard."</h2>
+        <p class="voices__sub">What people tell us after their first conversation.</p>
+      </div>
+
+      <div class="voices__grid">
+        <figure class="voice-card">
+          <span class="voice-card__mark" aria-hidden="true">"</span>
+          <blockquote class="voice-card__quote">I came in with a knot in my chest after my mum passed. Nobody rushed me once. I left lighter than I have felt in months.</blockquote>
+          <figcaption class="voice-card__foot">
+            <cite class="voice-card__cite">Aoife · Galway</cite>
+            <span class="voice-card__tag">Loss and grief</span>
+          </figcaption>
+        </figure>
+
+        <figure class="voice-card">
+          <span class="voice-card__mark" aria-hidden="true">"</span>
+          <blockquote class="voice-card__quote">She helped me look at the job decision from the side I had been avoiding. Calm, honest, no drama. Exactly what I needed.</blockquote>
+          <figcaption class="voice-card__foot">
+            <cite class="voice-card__cite">Pieter · Utrecht</cite>
+            <span class="voice-card__tag">Work and direction</span>
+          </figcaption>
+        </figure>
+
+        <figure class="voice-card">
+          <span class="voice-card__mark" aria-hidden="true">"</span>
+          <blockquote class="voice-card__quote">Honestly, I just needed someone to listen at two in the morning. That is what I got, and it was kind.</blockquote>
+          <figcaption class="voice-card__foot">
+            <cite class="voice-card__cite">Mhairi · Inverness</cite>
+            <span class="voice-card__tag">Just to talk</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FAQ
+       ============================================================ -->
+  <section class="section section--calm" id="faq" aria-labelledby="faq-title">
+    <div class="container faq">
+      <div class="faq__head">
+        <p class="eyebrow">Good to know</p>
+        <h2 class="h2" id="faq-title">The questions people ask before their first one</h2>
+      </div>
+
+      <div class="accordion" data-accordion>
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">
+              Are my conversations private?
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion__panel" id="faq-1" role="region" aria-labelledby="faq-1-btn" hidden>
+            <p>Yes. Your privacy is very important to us. All chats are securely stored and treated with the utmost confidentiality. We never share your information or session details with anyone outside of Willow.</p>
+          </div>
+        </div>
+
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">
+              Can I get a refund if I am not satisfied?
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion__panel" id="faq-2" role="region" aria-labelledby="faq-2-btn" hidden>
+            <p>If you feel that your experience didn't meet our standards of care and authenticity, please contact us. We genuinely care about your experience and will do our best to resolve the situation with fairness and heart.</p>
+          </div>
+        </div>
+
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-btn">
+              Can I remain anonymous during sessions?
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion__panel" id="faq-3" role="region" aria-labelledby="faq-3-btn" hidden>
+            <p>Yes, you can use a username and share only what you're comfortable with. What matters most to us is that you feel safe and respected.</p>
+          </div>
+        </div>
+
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-btn">
+              Do I need to believe in this to make it work?
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion__panel" id="faq-4" role="region" aria-labelledby="faq-4-btn" hidden>
+            <p>You don't have to believe in anything specific - just come with an open mind and heart. Healing, clarity, and insight have a way of finding us when we're ready. Willow is here to support you, wherever you are on your journey.</p>
+          </div>
+        </div>
+
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-5-btn">
+              Do I need to book a session in advance?
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion__panel" id="faq-5" role="region" aria-labelledby="faq-5-btn" hidden>
+            <p>No. You can browse our available advisors, choose someone who feels right to you, and start a session directly through the website when they are online. If you would rather plan ahead, you can also book a time in advance from the booking page.</p>
+          </div>
+        </div>
+
+        <div class="accordion__item">
+          <h3 class="accordion__heading">
+            <button class="accordion__trigger" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-6-btn">
+              How do I choose the right advisor for me?
+              <span class="accordion__icon" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="accordion__panel" id="faq-6" role="region" aria-labelledby="faq-6-btn" hidden>
+            <p>We encourage you to take your time and read the profiles of our practitioners. Each advisor has a unique energy and approach. Trust your intuition - the right one will resonate with you. And if you ever feel unsure, you're always welcome to reach out to us for guidance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     FLOATING AVAILABILITY DOCK
+     Appears once the hero has scrolled away, so the page does not
+     repeat "who is online" while the hero's own card is still on
+     screen. Dismissing it collapses it to a tab rather than hiding
+     it outright: a widget that can be closed and never reopened is
+     a dead end, and this one carries the only live presence on the
+     page once the hero is gone.
+     ============================================================ -->
+<aside class="dock" id="dock" hidden aria-labelledby="dock-title">
+  <div class="dock__panel">
+    <div class="dock__head">
+      <h2 class="dock__title" id="dock-title">Available now</h2>
+      <a class="dock__all" href="#consultants">See everyone
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="dock__min" type="button" data-dock-min aria-label="Minimise availability panel">
+        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <p class="dock__count" data-dock-count>No one is free right now</p>
+    <p class="dock__body" data-dock-body></p>
+
+    <ul class="dock__list" data-dock-list></ul>
+  </div>
+
+  <button class="dock__tab" type="button" data-dock-open aria-label="Show who is available now">
+    <span class="dock__tab-dot" aria-hidden="true"></span>
+    <span class="dock__tab-text">See who is free</span>
+    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+</aside>
+
+<!-- ============================================================
+     FOOTER
+     One structure, used by every page. Keep the markup and the
+     class names byte-identical across pages: the CSS keys off
+     them alone, so a page that drops a column or renames a block
+     drifts silently.
+
+     The footer's own colour carries all of the text, and the
+     closing photograph sits below it rather than behind it. That
+     is the whole reason for the split: the photograph's brightness
+     runs from 0.13 to 0.93, so cream text over it measured 1.1:1
+     against its bright water. Nothing above the band has to be
+     legible over a picture, so no scrim is spent on it.
+
+     The copyright is the one exception, in white along the
+     picture's foot, and it earned that by being measured: its rows
+     came to 2.4:1, which is why it sits on a soft forest wash
+     rather than straight on the water.
+
+     On this page the band above is sage, so the footer's arc, which
+     is painted in the band above, has something to be seen against.
+     Pages whose last band is cream pass no modifier and the arc is
+     cream too, which means it is invisible - that is the reference's
+     own arrangement, where only the FAQ-to-footer seam curves.
+     ============================================================ -->
+<footer class="site-foot site-foot--after-sage">
+  <div class="container site-foot__inner">
+
+    <!-- Left: who this is, and every way into the site. -->
+    <div class="site-foot__left">
+      <a class="site-foot__brand" href="#top">Willow Whispers</a>
+
+      <nav class="site-foot__cols" aria-label="Footer">
+        <ul>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#join">Contact</a></li>
+          <li><a href="#birth">Birth tarot cards</a></li>
+        </ul>
+        <ul>
+          <li><a href="#faq">Terms</a></li>
+          <li><a href="#faq">Privacy</a></li>
+          <li><a href="#faq">Cookie settings</a></li>
+        </ul>
+      </nav>
+
+      <p class="site-foot__disclaimer">For adults 18+. Readings offer guidance and reflection; they are not a substitute for professional medical, legal, financial or psychological advice.</p>
+    </div>
+
+    <!-- Right: the letter. A card on the cream, not a band across it. -->
+    <div class="site-foot__news">
+      <h2 class="site-foot__letter-title">Willow's seasonal letter</h2>
+      <p class="site-foot__letter-text">Eight short letters a year, one for each turn of the Celtic wheel. A reflection, a question to sit with, nothing to sell.</p>
+      <form class="news-form" data-news-form novalidate>
+        <label class="sr-only" for="news-email">Your email address</label>
+        <input class="input" id="news-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+        <button class="btn btn--primary news-form__submit" type="submit">Subscribe</button>
+        <p class="news-form__msg" data-news-msg role="status"></p>
+      </form>
+      <p class="site-foot__letter-note">Unsubscribe any time. We never share your address.</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       THE WATER
+       The photograph is the footer's floor, not its background: the
+       cream above it is real content space, and the picture is a band
+       beneath everything, running the full width of the window.
+
+       The band's height is one number, --foot-water-h, so the text
+       above it can never drift into the picture. The file is already
+       cream along its top edge, which is what makes the join read as
+       a shoreline rather than a pasted strip.
+       ============================================================ -->
+  <div class="site-foot__water">
+    <img src="assets/img/water-footer-1600.jpg"
+         srcset="assets/img/water-footer-1600.jpg 1600w, assets/img/water-footer-2400.jpg 2400w"
+         sizes="100vw"
+         alt="" width="2400" height="782" loading="lazy" decoding="async">
+    <div class="container site-foot__base">
+      <p>© 2026 Willow Whispers.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     BOOKING DRAWER
+     ============================================================ -->
+<div class="drawer" id="booking-drawer" hidden>
+  <div class="drawer__scrim" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer__head">
+      <p class="drawer__step" data-drawer-step>Booking</p>
+      <button class="icon-btn" type="button" data-drawer-close aria-label="Close">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer__scroll">
+      <h2 class="h2 drawer__title" id="drawer-title" data-drawer-title>Talk with Isabel</h2>
+      <p class="drawer__lede" data-drawer-lede></p>
+
+      <div class="drawer__consultant" data-drawer-consultant>
+        <img class="avatar avatar--lg" data-drawer-avatar src="assets/img/avatar-isabel.webp" alt="" width="56" height="56">
+        <div>
+          <p class="drawer__consultant-name" data-drawer-name>Isabel</p>
+          <p class="drawer__consultant-meta" data-drawer-meta>3.0 credits/min</p>
+        </div>
+      </div>
+
+      <!-- STEP: choose a consultant (the entry point from "Book a chat") -->
+      <div class="dstep" data-step="choose" hidden>
+        <ul class="dchoose" data-drawer-choices>
+          <li>
+            <button class="dchoose__row" type="button" data-dchoose="isabel">
+              <img class="avatar" src="assets/img/avatar-isabel.webp" alt="" width="44" height="44" loading="lazy">
+              <span class="dchoose__meta">
+                <span class="dchoose__name">Isabel</span>
+                <span class="dchoose__spec">Intuitive guidance · 3.0 credits/min</span>
+              </span>
+              <span class="status status--online"><span class="dot" aria-hidden="true"></span>Online</span>
+            </button>
+          </li>
+          <li>
+            <button class="dchoose__row" type="button" data-dchoose="zach">
+              <img class="avatar" src="assets/img/avatar-zach.webp" alt="" width="44" height="44" loading="lazy">
+              <span class="dchoose__meta">
+                <span class="dchoose__name">Zach</span>
+                <span class="dchoose__spec">Patterns and direction · 3.0 credits/min</span>
+              </span>
+              <span class="status status--online"><span class="dot" aria-hidden="true"></span>Online</span>
+            </button>
+          </li>
+          <li>
+            <button class="dchoose__row" type="button" data-dchoose="trudy">
+              <img class="avatar" src="assets/img/avatar-trudy.webp" alt="" width="44" height="44" loading="lazy">
+              <span class="dchoose__meta">
+                <span class="dchoose__name">Trudy</span>
+                <span class="dchoose__spec">Spirit and lineage · 3.0 credits/min</span>
+              </span>
+              <span class="status status--busy"><span class="dot" aria-hidden="true"></span>Back at 18:30</span>
+            </button>
+          </li>
+          <li>
+            <button class="dchoose__row" type="button" data-dchoose="clarke">
+              <img class="avatar" src="assets/img/avatar-clarke.webp" alt="" width="44" height="44" loading="lazy">
+              <span class="dchoose__meta">
+                <span class="dchoose__name">Clarke</span>
+                <span class="dchoose__spec">Energy healing · 3.0 credits/min</span>
+              </span>
+              <span class="status status--offline"><span class="dot" aria-hidden="true"></span>Offline</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- STEP: details -->
+      <div class="dstep" data-step="details">
+        <fieldset class="field field--flush">
+          <legend class="field__label">How long would you like?</legend>
+          <div class="chips" data-drawer-minutes role="group" aria-label="How long would you like">
+            <button class="chip" type="button" data-dminutes="10">10 min</button>
+            <button class="chip" type="button" data-dminutes="20" aria-pressed="true">20 min</button>
+            <button class="chip" type="button" data-dminutes="30">30 min</button>
+          </div>
+        </fieldset>
+
+        <div class="dsum">
+          <div class="dsum__row">
+            <span data-drawer-math>20 minutes at 3.0 credits/min</span>
+            <strong data-drawer-total>60.0 credits</strong>
+          </div>
+          <p class="dsum__note" data-drawer-balance>A $100 top-up covers this session</p>
+        </div>
+
+        <div class="field field--flush">
+          <label class="field__label" for="drawer-msg">Your first message <span class="field__hint">optional</span></label>
+          <textarea class="input input--area" id="drawer-msg" rows="2" maxlength="240" placeholder="You do not have to explain it well. A sentence is enough."></textarea>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="button" data-drawer-next="account">Continue</button>
+
+        <!-- The refund promise belongs here, where the money is being decided,
+             not buried under the button. -->
+        <div class="promise">
+          <p class="promise__line">End the conversation whenever you like.</p>
+          <p class="promise__line">You are charged only for the minutes you use, and anything you do not use goes straight back to your credit balance.</p>
+        </div>
+      </div>
+
+      <!-- STEP: account -->
+      <div class="dstep" data-step="account" hidden>
+        <div class="oauth">
+          <button class="btn btn--ghost btn--block" type="button" data-oauth="google" data-mode-target="book">
+            <svg class="oauth__icon" viewBox="0 0 18 18" aria-hidden="true"><path d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5Z" fill="#226B70"/><path d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18Z" fill="#164D43"/><path d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8l3-2.3Z" fill="#A48B59"/><path d="M9 3.6c1.3 0 2.5.5 3.4 1.3l2.6-2.6A9 9 0 0 0 .9 5L4 7.3c.7-2.2 2.7-3.7 5-3.7Z" fill="#226B70"/></svg>
+            Continue with Google
+          </button>
+          <button class="btn btn--ghost btn--block" type="button" data-oauth="apple" data-mode-target="book">Continue with Apple</button>
+        </div>
+
+        <p class="divider"><span>or use email</span></p>
+
+        <form class="dform" data-account-form novalidate>
+          <div class="field field--flush">
+            <label class="field__label" for="drawer-email">Email address</label>
+            <input class="input" id="drawer-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+            <p class="field__error" data-email-error role="alert"></p>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">Continue</button>
+        </form>
+        <p class="drawer__fine">No password. We send a link, and nothing else.</p>
+      </div>
+
+      <!-- STEP: profile. The cards now link to consultant.html instead, so this
+           is only reached if a caller opens it directly. -->
+      <div class="dstep" data-step="profile" hidden>
+        <p class="profile__label" data-profile-focus>Love and relationships</p>
+        <p class="profile__pitch" data-profile-pitch></p>
+
+        <dl class="profile__facts">
+          <div>
+            <dt>Rate</dt>
+            <dd>3.0 credits a minute</dd>
+          </div>
+        </dl>
+
+        <p class="profile__note" data-profile-note></p>
+
+        <button class="btn btn--primary btn--block" type="button" data-profile-book>Chat now</button>
+
+        <!-- The other two ways to work with someone. Available whether or not
+             they are online, so these are never hidden behind availability. -->
+        <div class="profile__ways">
+          <button class="profile__way" type="button" data-session="">
+            <span class="profile__way-name">Book a session</span>
+            <span class="profile__way-meta">Pick a time in the next two weeks</span>
+          </button>
+          <button class="profile__way" type="button" data-letter="">
+            <span class="profile__way-name">Write a letter</span>
+            <span class="profile__way-meta">20 credits an answer, no time pressure</span>
+          </button>
+        </div>
+
+        <p class="drawer__fine">You will not be charged until your consultant connects.</p>
+      </div>
+
+      <!-- STEP: notify -->
+      <div class="dstep" data-step="notify" hidden>
+        <p class="drawer__lede" data-notify-lede>Leave an address and we send one message when this consultant is free. No reminders after that.</p>
+        <form class="dform" data-notify-form novalidate>
+          <div class="field field--flush">
+            <label class="field__label" for="notify-email">Email address</label>
+            <input class="input" id="notify-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+            <p class="field__error" data-email-error role="alert"></p>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">Tell me when they are free</button>
+        </form>
+      </div>
+
+      <!-- STEP: apply to join as a consultant -->
+      <div class="dstep" data-step="apply" hidden>
+        <p class="drawer__lede">Tell us where you practise and how to reach you. We read every one ourselves, and we answer either way.</p>
+        <form class="dform" data-apply-form novalidate>
+          <div class="field field--flush">
+            <label class="field__label" for="apply-name">Your name</label>
+            <input class="input" id="apply-name" type="text" name="name" autocomplete="name" placeholder="How we should address you" required>
+          </div>
+          <div class="field field--flush">
+            <label class="field__label" for="apply-email">Email address</label>
+            <input class="input" id="apply-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+            <p class="field__error" data-email-error role="alert"></p>
+          </div>
+          <div class="field field--flush">
+            <label class="field__label" for="apply-practice">What kind of work do you do?</label>
+            <textarea class="input input--area" id="apply-practice" name="practice" rows="3" maxlength="400" placeholder="A sentence or two is enough. Where you trained, and who you usually sit with."></textarea>
+          </div>
+          <button class="btn btn--primary btn--block" type="submit">Send my application</button>
+          <p class="drawer__fine">No password, and nothing charged. If it is not a fit, we tell you why.</p>
+        </form>
+      </div>
+
+      <!-- STEP: write a letter (an answer, on your own time) -->
+      <div class="dstep" data-step="letter" hidden>
+        <p class="drawer__lede">Write as much or as little as you like. One answer comes back within two days, and you can read it as often as you want.</p>
+
+        <div class="field field--flush">
+          <label class="field__label" for="letter-body">Your letter</label>
+          <textarea class="input input--area letter__body" id="letter-body" rows="8" maxlength="2000"
+                    placeholder="Start anywhere. You do not have to explain it well."></textarea>
+          <p class="field__hint letter__count"><span data-letter-count>0</span> of 2000 characters</p>
+        </div>
+
+        <div class="dsum">
+          <div class="dsum__row">
+            <span>One written answer</span>
+            <strong>20.0 credits</strong>
+          </div>
+          <p class="dsum__note">Charged once, when you send it. No per minute cost.</p>
+        </div>
+
+        <button class="btn btn--primary btn--block" type="button" data-letter-send>Send my letter</button>
+        <p class="drawer__fine">If the answer does not reach you, the credits come back.</p>
+      </div>
+
+      <!-- STEP: signed in -->
+      <div class="dstep" data-step="signedin" hidden>
+        <p class="drawer__lede">Signed in as <strong data-signedin-email>you</strong>. Your balance and past conversations are where you left them.</p>
+        <a class="btn btn--primary btn--block" href="#consultants" data-drawer-close>Find a consultant</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
